@@ -21,19 +21,25 @@
 
 | 来源 | 数量 | 文件 | 出处 |
 |---|---|---|---|
-| 手写精简知识库(按章节切分) | 10 chunks | `BRAIN_考试知识库.md` | 自有整理(平台学习笔记 + 真题复盘) |
+| 手写精简知识库(按章节切分) | ~80 chunks | `BRAIN_考试知识库.md`(19 章) | 自有整理(平台学习笔记 + 真题复盘 + How BRAIN Works 教程) |
 | 课程蒸馏笔记 - 要点合集 | 14 chunks | `transcripts_distilled/*.distilled.md` 的 `## 要点` 段 | 课程口语转写经豆包 chat 提炼成结构化陈述句 |
 | 课程蒸馏笔记 - QA | 399 chunks | 同上 `## QA` 段,每个 Q+A 一个 chunk | 同上;原始录播来源:零基础学量化 4 讲、带你读论文 3 讲、Super Alpha 入门、Consultant Training 2 讲、用户到顾问衔接课、Brain Lab 数据探索、AIAC 等;音频先经火山方舟 AUC 转写(`transcripts/*.auc.md` / `*.merged.md`,留作原材料不入库) |
 | BRAIN 官方 FAQ | 173 chunks | `brain_official_cache.json` | `GET https://api.worldquantbrain.com/faqs`(需登录 cookie) |
 | BRAIN 官方 Operator | 66 chunks | 同上 | `GET https://api.worldquantbrain.com/operators` |
 | BRAIN 官方 Tutorial | 24 chunks | 同上 | `GET https://api.worldquantbrain.com/tutorial-pages/{id}`(先 `/tutorials` 拿索引) |
-| **合计** | **686** | | |
+| **BRAIN Data Fields 全量详情** | **4367 chunks** | `brain_datafields_cache.json` + `brain_datafields_vectors.npy` | `GET /data-fields?instrumentType=EQUITY&region=USA&universe=TOP3000&delay=1` 遍历 14 个 dataset |
+| BRAIN Competitions | 已并入手写 KB 章节十九 | — | `GET /competitions` (277 场) |
+| **合计** | **~5118** | | |
 
-> 拉取脚本:`fetch_brain_official.py`,凭据走 `brain_credentials.txt`(`BRAIN_CRED` 可覆盖路径)。
+> 拉取脚本:
+> - `fetch_brain_official.py` — 官方 FAQ/Operator/Tutorial 缓存
+> - `fetch_brain_datafields.py` — 4367 data field 详情批量抓取 + 向量化(带断点续跑、DNS fallback、429 重试)
+> - `incremental_index.py` — KB.md 只 embed 新增/修改的 chunk,增量合并进 `kb_index.json + kb_vectors.npy`
+> 凭据走 `brain_credentials.txt`(`BRAIN_CRED` 可覆盖路径)。
 > 课程蒸馏脚本:`distill_transcripts.py`,读 `transcripts/` 输出 `transcripts_distilled/`;转写稿原文**不入向量库**,只把 LLM 提炼后的要点 + QA 入库,避免口语化噪音稀释检索分。
 > 私有/受限内容仅做本地知识沉淀,不在仓库内分发原文。
 
-向量:doubao-embedding-vision-251215,2048 维,余弦相似度暴搜(无 FAISS)。
+向量:doubao-embedding-vision-251215,2048 维,余弦相似度暴搜(无 FAISS)。所有向量文件已入仓,新 client 无需重新 embed。
 
 ---
 
