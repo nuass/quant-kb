@@ -19,6 +19,8 @@ tmp/
 *.part
 *.part-*
 *.ytdl
+*.partial.npy
+brain_datafields_progress.json
 
 # Screenshots (temporary)
 *.png

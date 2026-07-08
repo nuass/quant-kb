@@ -14,6 +14,32 @@ from typing import Any
 
 import numpy as np
 import requests
+import time as _time
+
+_SESSION = requests.Session()
+_SESSION.trust_env = False  # ignore macOS system proxy; go direct to ARK
+
+def _post_retry(url, *, headers, json, timeout=30, retries=3, backoff=3):
+    last = None
+    for i in range(retries):
+        try:
+            return _SESSION.post(url, headers=headers, json=json, timeout=timeout)
+        except (requests.ConnectionError, requests.Timeout) as e:
+            last = e
+            if i < retries - 1:
+                _time.sleep(backoff * (i + 1))
+    raise last
+
+def _get_retry(url, *, headers=None, params=None, timeout=30, retries=3, backoff=3):
+    last = None
+    for i in range(retries):
+        try:
+            return _SESSION.get(url, headers=headers, params=params, timeout=timeout)
+        except (requests.ConnectionError, requests.Timeout) as e:
+            last = e
+            if i < retries - 1:
+                _time.sleep(backoff * (i + 1))
+    raise last
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
@@ -25,6 +51,8 @@ INDEX_PATH = Path(__file__).parent / "kb_index.json"
 VECTORS_PATH = Path(__file__).parent / "kb_vectors.npy"
 OFFICIAL_CACHE_PATH = Path(__file__).parent / "brain_official_cache.json"
 OFFICIAL_VECTORS_PATH = Path(__file__).parent / "brain_official_vectors.npy"
+DATAFIELDS_CACHE_PATH = Path(__file__).parent / "brain_datafields_cache.json"
+DATAFIELDS_VECTORS_PATH = Path(__file__).parent / "brain_datafields_vectors.npy"
 
 ARK_EMB_API = "https://ark.cn-beijing.volces.com/api/v3/embeddings/multimodal"
 ARK_EMB_MODEL = "doubao-embedding-vision-251215"
@@ -163,7 +191,7 @@ def load_chunks() -> list[dict[str, Any]]:
 
 
 def get_embedding(text: str) -> list[float]:
-    resp = requests.post(
+    resp = _post_retry(
         ARK_EMB_API,
         headers={
             "Authorization": f"Bearer {ARK_EMB_KEY}",
@@ -207,7 +235,7 @@ def looks_unknown(answer: str) -> bool:
 def bing_search(query: str, top_n: int = 5) -> list[dict[str, str]]:
     """抓 cn.bing.com/search 前几条结果（标题+摘要+url）。无 key 免费。"""
     try:
-        resp = requests.get(
+        resp = _get_retry(
             "https://cn.bing.com/search",
             params={"q": query, "ensearch": "0", "FORM": "BESBTB"},
             headers={
@@ -282,7 +310,7 @@ def web_fallback_answer(question: str) -> dict[str, Any]:
             "web_results": hits,
         }
     try:
-        resp = requests.post(
+        resp = _post_retry(
             ARK_CHAT_API,
             headers={
                 "Authorization": f"Bearer {ARK_API_KEY}",
@@ -425,13 +453,33 @@ _official_vectors: np.ndarray | None = None
 
 
 def load_official_cache() -> tuple[list[dict[str, Any]], np.ndarray | None]:
-    if not OFFICIAL_CACHE_PATH.exists() or not OFFICIAL_VECTORS_PATH.exists():
-        print("[official] cache not found, official fallback disabled")
+    parts_chunks: list[dict[str, Any]] = []
+    parts_vecs: list[np.ndarray] = []
+
+    if OFFICIAL_CACHE_PATH.exists() and OFFICIAL_VECTORS_PATH.exists():
+        c = json.loads(OFFICIAL_CACHE_PATH.read_text(encoding="utf-8"))
+        v = np.load(OFFICIAL_VECTORS_PATH)
+        parts_chunks.extend(c)
+        parts_vecs.append(v)
+        print(f"[official] loaded {len(c)} chunks, vectors={v.shape}")
+    else:
+        print("[official] cache not found")
+
+    if DATAFIELDS_CACHE_PATH.exists() and DATAFIELDS_VECTORS_PATH.exists():
+        c = json.loads(DATAFIELDS_CACHE_PATH.read_text(encoding="utf-8"))
+        v = np.load(DATAFIELDS_VECTORS_PATH)
+        # 长度对齐（embedding 可能未跑完）
+        n = min(len(c), v.shape[0])
+        parts_chunks.extend(c[:n])
+        parts_vecs.append(v[:n])
+        print(f"[datafields] loaded {n} chunks, vectors={v.shape}")
+    else:
+        print("[datafields] cache not found (skipped)")
+
+    if not parts_chunks or not parts_vecs:
         return [], None
-    chunks = json.loads(OFFICIAL_CACHE_PATH.read_text(encoding="utf-8"))
-    vectors = np.load(OFFICIAL_VECTORS_PATH)
-    print(f"[official] loaded {len(chunks)} chunks, vectors={vectors.shape}")
-    return chunks, vectors
+    vectors = np.vstack(parts_vecs)
+    return parts_chunks, vectors
 
 
 @app.on_event("startup")
@@ -469,7 +517,7 @@ def official_fallback_answer(question: str, q_emb: np.ndarray, top_k: int = 5) -
     if not ARK_API_KEY:
         return {"answer": f"[no ARK key]\n\n{ctx}", "hits": hits, "ok": True}
     try:
-        resp = requests.post(
+        resp = _post_retry(
             ARK_CHAT_API,
             headers={"Authorization": f"Bearer {ARK_API_KEY}", "Content-Type": "application/json"},
             json={
@@ -560,7 +608,7 @@ async def query(request: Request) -> dict[str, Any]:
     user_prompt = f"知识库内容：\n\n{context_text}\n\n用户问题：{question}"
 
     if ARK_API_KEY:
-        resp = requests.post(
+        resp = _post_retry(
             ARK_CHAT_API,
             headers={
                 "Authorization": f"Bearer {ARK_API_KEY}",
@@ -741,7 +789,7 @@ async def exam_answer(request: Request) -> dict[str, Any]:
     )
     user = f"上下文：\n\n{ctx}\n\n{prompt}"
     try:
-        resp = requests.post(
+        resp = _post_retry(
             ARK_CHAT_API,
             headers={"Authorization": f"Bearer {ARK_API_KEY}", "Content-Type": "application/json"},
             json={
