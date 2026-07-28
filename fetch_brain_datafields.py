@@ -33,7 +33,7 @@ def _patched_gai(host, port, *a, **kw):
 socket.getaddrinfo = _patched_gai
 
 ROOT = Path(__file__).parent
-CRED = Path("./brain_credentials.txt")
+CRED = Path(__file__).resolve().parent.parent / 'brain_credentials.txt'
 CACHE_JSON = ROOT / "brain_datafields_cache.json"
 CACHE_VEC = ROOT / "brain_datafields_vectors.npy"
 PROGRESS = ROOT / "brain_datafields_progress.json"

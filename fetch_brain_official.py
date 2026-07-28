@@ -12,7 +12,7 @@ import requests
 from requests.auth import HTTPBasicAuth
 
 ROOT = Path(__file__).parent
-CRED = Path(os.getenv("BRAIN_CRED", "./brain_credentials.txt"))
+CRED = Path(os.getenv('BRAIN_CRED', str(Path(__file__).resolve().parent.parent / 'brain_credentials.txt')))
 CACHE_JSON = ROOT / "brain_official_cache.json"
 CACHE_VECTORS = ROOT / "brain_official_vectors.npy"
 

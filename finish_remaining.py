@@ -129,8 +129,8 @@ def upload_with_ssh(local_path: Path, remote_target: str, remote_dir: str, remot
 
 
 def main() -> None:
-    seg_root = Path('./knowledge/volc_auc/segments')
-    raw_root = Path('./knowledge/volc_auc/raw')
+    seg_root = Path(__file__).resolve().parent / 'volc_auc/segments'
+    raw_root = Path(__file__).resolve().parent / 'volc_auc/raw'
     env_file = "/root/xingsi-api/.env.stt"
     url_prefix = f"http://{KB_HOST}:8000/api/v1/audio"
     remote_dir = "/root/xingsi-api/audio_temp"

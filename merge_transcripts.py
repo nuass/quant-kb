@@ -3,8 +3,8 @@
 import json
 from pathlib import Path
 
-RAW_DIR = Path('./knowledge/volc_auc/raw')
-OUT_DIR = Path('./knowledge/transcripts')
+RAW_DIR = Path(__file__).resolve().parent / 'volc_auc/raw'
+OUT_DIR = Path(__file__).resolve().parent / 'transcripts'
 
 
 def fmt_time(seconds: float) -> str:

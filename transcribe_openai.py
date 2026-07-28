@@ -6,8 +6,8 @@ from pathlib import Path
 
 from openai import OpenAI
 
-AUDIO_PATH = Path("./knowledge/audio/带你读论文第三课_2025_01_15.mp3")
-OUT_PATH = Path("./knowledge/transcripts/带你读论文第三课_2025_01_15.auc.md")
+AUDIO_PATH = Path(__file__).resolve().parent / 'audio/带你读论文第三课_2025_01_15.mp3'
+OUT_PATH = Path(__file__).resolve().parent / 'transcripts/带你读论文第三课_2025_01_15.auc.md'
 
 def fmt_time(seconds: float) -> str:
     s = int(seconds)

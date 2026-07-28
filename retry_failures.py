@@ -112,7 +112,7 @@ def run_remote_auc(audio_url: str, env_file: str, max_poll: int, poll_int: int) 
 
 
 def main() -> None:
-    raw = Path('./knowledge/volc_auc/raw')
+    raw = Path(__file__).resolve().parent / 'volc_auc/raw'
     env_file = "/root/xingsi-api/.env.stt"
     max_poll = 600
     poll_int = 5

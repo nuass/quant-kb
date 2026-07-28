@@ -1936,19 +1936,11 @@
     "content": "Q: 目前正在进行的 competition（ACCEPTED 状态）有哪些？\nA: 只有一个：\n- **id=`challenge`**，name=`Challenge`，`scoring=CHALLENGE`，无起止日期（长期常驻），FAQ 链接：`https://support.worldquantbrain.com/hc/en-us/articles/21210168520855`\n- 每天凌晨 3 AM EST 刷新积分，累积到 10000 触发 Consultant 邀请入口"
   },
   {
-    "title": "十九、Competitions / 比赛体系（来自 GET /competitions API） - 用户 REDACTED_UID 当前在 Challenge 榜单上的状态？",
-    "content": "Q: 用户 REDACTED_UID 当前在 Challenge 榜单上的状态？\nA: - **Rank**: 11440（全球）\n- **Level**: **GOLD** ✅（已达顾问邀请门槛 10000 分）\n- **Score**: 13763 分（超过 Gold 阈值 3763 分）\n- **Accepted Alphas**: 15 个\n- **Country**: CN\n- **Sign-up Date**: 2026-06-02\n- **状态**: 顾问申请材料可发送"
-  },
-  {
     "title": "十九、Competitions / 比赛体系（来自 GET /competitions API） - 2025-2026 年 BRAIN 上都办过哪些 PERFORMANCE 竞赛？",
     "content": "Q: 2025-2026 年 BRAIN 上都办过哪些 PERFORMANCE 竞赛？\nA: 按时间倒序（近 14 场）：\n| 起止日期 | 竞赛名称 |\n|---|---|\n| 2026-06-01 → 2026-07-12 | Python Alphas Competition 2026（PAC 2026） |\n| 2026-05-26 → 2026-06-22 | International Quant Championship 2026 Stage 2 |\n| 2026-03-17 → 2026-05-18 | International Quant Championship 2026 Stage 1 |\n| 2026-02-23 → 2026-04-05 | Data Creation Challenge 2026（DCC） |\n| 2026-01-19 → 2026-02-15 | AI Alphas Competition 2.0（AIAC 2.0） |\n| 2025-12-15 → 2026-01-04 | Osmosis Competition 2025 |\n| 2025-10-13 → 2025-11-23 | AI Alphas Competition 2025 |\n| 2025-09-08 → 2025-10-05 | Merged Alpha Performance Competition 2025 |\n| 2025-07-22 → 2025-09-15 | International Quant Championship 2025 Stage 3 |\n| 2025-06-02 → 2025-07-13 | Super Alpha Competition 2025 |\n| 2025-05-27 → 2025-06-23 | International Quant Championship 2025 Stage 2 |\n| 2025-03-24 → 2025-05-04 | Power Pool Alphas Competition 2025 |\n| 2025-03-18 → 2025-05-19 | International Quant Championship 2025 Stage 1 |\n| 2025-01-20 → 2025-02-23 | High Capacity Alphas Competition 2025 |\n节奏规律：**IQC 每年 3 个 Stage（3/5/9 月）**，穿插 PAC/DCC/AIAC/Osmosis 等主题赛，每场持续 4-8 周。"
   },
   {
     "title": "十九、Competitions / 比赛体系（来自 GET /competitions API） - BRAIN 竞赛体系里 CHALLENGE vs PERFORMANCE 有什么本质区别？",
     "content": "Q: BRAIN 竞赛体系里 CHALLENGE vs PERFORMANCE 有什么本质区别？\nA: - **CHALLENGE**：长期常驻，无起止日期，只按 Challenge 积分打分（cumulative，无负分），Gold 10000 分 → Consultant 邀请。这是主线。\n- **PERFORMANCE**：限时（4-8 周），按提交 alpha 的实际 IS/OS 表现排名，通常有明确主题（Python、AI 生成、Super Alpha、高容量、数据创造等）。这是活动线，冠军多有奖金或直接顾问 offer。"
-  },
-  {
-    "title": "十九、Competitions / 比赛体系（来自 GET /competitions API） - 用户 REDACTED_UID 账号的注册与激活状态？",
-    "content": "Q: 用户 REDACTED_UID 账号的注册与激活状态？\nA: - **User ID**: REDACTED_UID\n- **Full Name**: REDACTED_NAME\n- **Country**: CN\n- **注册日期**: 2026-06-02\n- **实名认证**: verified=true, approved=true (2026-06-02 当天完成)\n- **Onboarding**: QUESTIONNAIRE_RECEIVED（问卷阶段）\n- **推荐来源**: Individual referral (campaign=\"Brain\")\n- **University**: not applicable（非在校生路径）\n- **登录方式**: HTTPBasicAuth (email + password)，API 根路径 `https://api.worldquantbrain.com/authentication`"
   }
 ]

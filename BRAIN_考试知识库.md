@@ -647,16 +647,6 @@ A: 只有一个：
 - **id=`challenge`**，name=`Challenge`，`scoring=CHALLENGE`，无起止日期（长期常驻），FAQ 链接：`https://support.worldquantbrain.com/hc/en-us/articles/21210168520855`
 - 每天凌晨 3 AM EST 刷新积分，累积到 10000 触发 Consultant 邀请入口
 
-### Q: 用户 REDACTED_UID 当前在 Challenge 榜单上的状态？
-A:
-- **Rank**: 11440（全球）
-- **Level**: **GOLD** ✅（已达顾问邀请门槛 10000 分）
-- **Score**: 13763 分（超过 Gold 阈值 3763 分）
-- **Accepted Alphas**: 15 个
-- **Country**: CN
-- **Sign-up Date**: 2026-06-02
-- **状态**: 顾问申请材料可发送
-
 ### Q: 2025-2026 年 BRAIN 上都办过哪些 PERFORMANCE 竞赛？
 A: 按时间倒序（近 14 场）：
 | 起止日期 | 竞赛名称 |
@@ -682,16 +672,4 @@ A: 按时间倒序（近 14 场）：
 A:
 - **CHALLENGE**：长期常驻，无起止日期，只按 Challenge 积分打分（cumulative，无负分），Gold 10000 分 → Consultant 邀请。这是主线。
 - **PERFORMANCE**：限时（4-8 周），按提交 alpha 的实际 IS/OS 表现排名，通常有明确主题（Python、AI 生成、Super Alpha、高容量、数据创造等）。这是活动线，冠军多有奖金或直接顾问 offer。
-
-### Q: 用户 REDACTED_UID 账号的注册与激活状态？
-A:
-- **User ID**: REDACTED_UID
-- **Full Name**: REDACTED_NAME
-- **Country**: CN
-- **注册日期**: 2026-06-02
-- **实名认证**: verified=true, approved=true (2026-06-02 当天完成)
-- **Onboarding**: QUESTIONNAIRE_RECEIVED（问卷阶段）
-- **推荐来源**: Individual referral (campaign="Brain")
-- **University**: not applicable（非在校生路径）
-- **登录方式**: HTTPBasicAuth (email + password)，API 根路径 `https://api.worldquantbrain.com/authentication`
 
