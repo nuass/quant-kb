@@ -852,13 +852,24 @@ def get_kb() -> dict[str, Any]:
 @app.get("/api/v1/brain-kb/full")
 def get_full_kb() -> dict[str, Any]:
     """全量知识库目录：精简 KB + 课程转写 + BRAIN 官方 cache。"""
+    # 用 transcripts_distilled/ 下的文件名反推 lesson_name，作为「课程转写」桶的归属依据
+    lesson_names: set[str] = set()
+    for md_path in TRANSCRIPT_DIR.glob("*.distilled.md"):
+        name = md_path.stem.replace(".distilled", "")
+        name = name.split("_X")[0] if "_X" in name else name
+        lesson_names.add(name.replace("-", " "))
+
     handwritten: list[dict[str, str]] = []
     transcripts: list[dict[str, str]] = []
     for c in _chunks:
         title = c.get("title", "")
         item = {"title": title, "content": c.get("content", "")}
-        # 课程转写的 title 含时间戳 [HH:MM:SS - ...]
-        if re.search(r"\[\d{2}:\d{2}:\d{2}", title):
+        # 属于任一课程 lesson_name（前缀完全匹配 `{lesson_name}` 或 `{lesson_name} - ...`）→ 转写桶
+        lesson_hit = any(
+            title == ln or title.startswith(ln + " - ") or title.startswith(ln + " -")
+            for ln in lesson_names
+        )
+        if lesson_hit or re.search(r"\[\d{2}:\d{2}:\d{2}", title):
             transcripts.append(item)
         else:
             handwritten.append(item)

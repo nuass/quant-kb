@@ -214,7 +214,7 @@ def main() -> None:
         print("ARK_API_KEY not set", file=sys.stderr)
         sys.exit(1)
 
-    files = sorted(list(SRC.glob("*.auc.md")) + list(SRC.glob("*.merged.md")))
+    files = sorted(list(SRC.glob("*.auc.md")) + list(SRC.glob("*.merged.md")) + list(SRC.glob("video-*.md")))
     print(f"Found {len(files)} transcripts under {SRC}")
     only = sys.argv[1] if len(sys.argv) > 1 else None
     if only:

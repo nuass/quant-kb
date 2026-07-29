@@ -1,0 +1,604 @@
+[
+  {
+    "id": "competitors-returns",
+    "title": "Competitors & Returns",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 3955,
+    "status": "ok",
+    "file": "video-Data-Competitors_Returns.md"
+  },
+  {
+    "id": "alpha",
+    "title": "What is an Alpha?",
+    "cat": "Getting Started",
+    "lang": "en",
+    "chars": 3612,
+    "status": "ok",
+    "file": "video-Getting_Started-What_is_an_Alpha.md"
+  },
+  {
+    "id": "financial-ratios",
+    "title": "Financial Ratios",
+    "cat": "Available Data and Operators",
+    "lang": "en",
+    "chars": 3508,
+    "status": "ok",
+    "file": "video-Available_Data_and_Operators-Financial_Ratios.md"
+  },
+  {
+    "id": "product-rank-signed-power-operators",
+    "title": "Product Rank & Signed Power Operators",
+    "cat": "Operators",
+    "lang": "en",
+    "chars": 5530,
+    "status": "ok",
+    "file": "video-Operators-Product_Rank_Signed_Power_Operators.md"
+  },
+  {
+    "id": "ts-operators-max-min",
+    "title": "Max & Min Operators",
+    "cat": "Operators",
+    "lang": "en",
+    "chars": 6284,
+    "status": "ok",
+    "file": "video-Operators-Max_Min_Operators.md"
+  },
+  {
+    "id": "correlation-rank-operators",
+    "title": "Correlation & Rank Operators",
+    "cat": "Operators",
+    "lang": "en",
+    "chars": 6162,
+    "status": "ok",
+    "file": "video-Operators-Correlation_Rank_Operators.md"
+  },
+  {
+    "id": "ts-regression-operator",
+    "title": "TS Regression Operator",
+    "cat": "Operators",
+    "lang": "en",
+    "chars": 4769,
+    "status": "ok",
+    "file": "video-Operators-TS_Regression_Operator.md"
+  },
+  {
+    "id": "pasteurize-log-covariance-stddev-operators",
+    "title": "Pasteurize, Log, Covariance & StdDev Operators",
+    "cat": "Operators",
+    "lang": "en",
+    "chars": 4037,
+    "status": "ok",
+    "file": "video-Operators-Pasteurize_Log_Covariance_StdDev_Operators.md"
+  },
+  {
+    "id": "tradewhen-argmax-argmin-operators",
+    "title": "TradeWhen, ArgMax & ArgMin Operators",
+    "cat": "Operators",
+    "lang": "en",
+    "chars": 6005,
+    "status": "ok",
+    "file": "video-Operators-TradeWhen_ArgMax_ArgMin_Operators.md"
+  },
+  {
+    "id": "scale-groupmean-operators",
+    "title": "Scale & GroupMean operators",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 5068,
+    "status": "ok",
+    "file": "video-Introduction-Scale_GroupMean_operators.md"
+  },
+  {
+    "id": "step-sum-indneutralize-operators",
+    "title": "Step sum & IndNeutralize operators",
+    "cat": "Operators",
+    "lang": "en",
+    "chars": 5219,
+    "status": "ok",
+    "file": "video-Operators-Step_sum_IndNeutralize_operators.md"
+  },
+  {
+    "id": "last-diff-value-conditional-operator",
+    "title": "Last Diff Value Conditional Operator",
+    "cat": "Operators",
+    "lang": "en",
+    "chars": 3969,
+    "status": "ok",
+    "file": "video-Operators-Last_Diff_Value_Conditional_Operator.md"
+  },
+  {
+    "id": "ostests-alpha",
+    "title": "OSTests in an Alpha",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 6277,
+    "status": "ok",
+    "file": "video-Introduction-OSTests_in_an_Alpha.md"
+  },
+  {
+    "id": "simulation-results",
+    "title": "Simulation Results",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 5706,
+    "status": "ok",
+    "file": "video-Introduction-Simulation_Results.md"
+  },
+  {
+    "id": "making-alpha-simulating-alpha",
+    "title": "Making an Alpha: Simulating an Alpha",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 2495,
+    "status": "ok",
+    "file": "video-Introduction-Making_an_Alpha_Simulating_an_Alpha.md"
+  },
+  {
+    "id": "making-alpha-simulation-settings",
+    "title": "Making an Alpha: Simulation Settings",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 3043,
+    "status": "ok",
+    "file": "video-Introduction-Making_an_Alpha_Simulation_Settings.md"
+  },
+  {
+    "id": "general-idea-using-fundamental-data",
+    "title": "General Idea Using Fundamental Data",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 4236,
+    "status": "ok",
+    "file": "video-Data-General_Idea_Using_Fundamental_Data.md"
+  },
+  {
+    "id": "fundamental-data-base-data",
+    "title": "Fundamental Data & Base Data",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 4930,
+    "status": "ok",
+    "file": "video-Data-Fundamental_Data_Base_Data.md"
+  },
+  {
+    "id": "inventory-turnover",
+    "title": "Inventory Turnover",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 4737,
+    "status": "ok",
+    "file": "video-Data-Inventory_Turnover.md"
+  },
+  {
+    "id": "group_neutralize-operator",
+    "title": "Group_Neutralize Operator",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 4731,
+    "status": "ok",
+    "file": "video-Data-Group_Neutralize_Operator.md"
+  },
+  {
+    "id": "general-idea-using-analyst-estimates",
+    "title": "General Idea Using Analyst Estimates",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 5308,
+    "status": "ok",
+    "file": "video-Data-General_Idea_Using_Analyst_Estimates.md"
+  },
+  {
+    "id": "analyst-base-data",
+    "title": "Analyst & Base Data",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 4586,
+    "status": "ok",
+    "file": "video-Data-Analyst_Base_Data.md"
+  },
+  {
+    "id": "delta-financial-ratios",
+    "title": "Delta in Financial Ratios",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 3822,
+    "status": "ok",
+    "file": "video-Data-Delta_in_Financial_Ratios.md"
+  },
+  {
+    "id": "analyst-data-value",
+    "title": "Analyst Data Value",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 3990,
+    "status": "ok",
+    "file": "video-Data-Analyst_Data_Value.md"
+  },
+  {
+    "id": "using-sentiment-base-data",
+    "title": "Using Sentiment & Base Data",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 3914,
+    "status": "ok",
+    "file": "video-Data-Using_Sentiment_Base_Data.md"
+  },
+  {
+    "id": "bullish-bearish-indicator",
+    "title": "Bullish & Bearish Indicator",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 4460,
+    "status": "ok",
+    "file": "video-Data-Bullish_Bearish_Indicator.md"
+  },
+  {
+    "id": "sentiment-strength",
+    "title": "Sentiment Strength",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 3977,
+    "status": "ok",
+    "file": "video-Data-Sentiment_Strength.md"
+  },
+  {
+    "id": "event-indicator",
+    "title": "Event Indicator",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 5446,
+    "status": "ok",
+    "file": "video-Data-Event_Indicator.md"
+  },
+  {
+    "id": "sentiment-data-overview-data-fields",
+    "title": "Sentiment Data Overview & Data Fields",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 5171,
+    "status": "ok",
+    "file": "video-Data-Sentiment_Data_Overview_Data_Fields.md"
+  },
+  {
+    "id": "customer-and-sentiment-data",
+    "title": "Customer & Sentiment Data",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 3665,
+    "status": "ok",
+    "file": "video-Data-Customer_Sentiment_Data.md"
+  },
+  {
+    "id": "how-to-avoid-overfitting",
+    "title": "How to Avoid Overfitting",
+    "cat": "Alpha Performance",
+    "lang": "en",
+    "chars": 5167,
+    "status": "ok",
+    "file": "video-Alpha_Performance-How_to_Avoid_Overfitting.md"
+  },
+  {
+    "id": "backtesting-and-potential-biases",
+    "title": "Backtesting & Potential Biases",
+    "cat": "Alpha Performance",
+    "lang": "en",
+    "chars": 3142,
+    "status": "ok",
+    "file": "video-Alpha_Performance-Backtesting_Potential_Biases.md"
+  },
+  {
+    "id": "worldquant-brain-sign-today",
+    "title": "WorldQuant BRAIN: Sign Up Today",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 659,
+    "status": "ok",
+    "file": "video-Introduction-WorldQuant_BRAIN_Sign_Up_Today.md"
+  },
+  {
+    "id": "introduction-brain-and-research-consultant-program",
+    "title": "Introduction to BRAIN and the Research consultant program",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 9521,
+    "status": "ok",
+    "file": "video-Introduction-Introduction_to_BRAIN_and_the_Research_consultant_program.md"
+  },
+  {
+    "id": "alpha-expression-to-pnl",
+    "title": "Alpha expression to PnL Chart",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 8974,
+    "status": "ok",
+    "file": "video-Introduction-Alpha_expression_to_PnL_Chart.md"
+  },
+  {
+    "id": "iqc-scoring-merged-alpha-performance-criteria",
+    "title": "IQC Scoring: Merged Alpha Performance criteria",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 9606,
+    "status": "ok",
+    "file": "video-Introduction-IQC_Scoring_Merged_Alpha_Performance_criteria.md"
+  },
+  {
+    "id": "test-period",
+    "title": "Test Period",
+    "cat": "Alpha Performance",
+    "lang": "en",
+    "chars": 3224,
+    "status": "ok",
+    "file": "video-Alpha_Performance-Test_Period.md"
+  },
+  {
+    "id": "a-beginners-guide-to-quantitative-finance-research-and-alpha-creation",
+    "title": "A Beginner’s Guide to Quantitative Finance Research and Alpha Creation",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 4879,
+    "status": "ok",
+    "file": "video-Introduction-A_Beginners_Guide_to_Quantitative_Finance_Research_and_Alpha_Creation.md"
+  },
+  {
+    "id": "creating-quant-alpha",
+    "title": "Creating a Quant Alpha",
+    "cat": "My Alphas",
+    "lang": "en",
+    "chars": 4994,
+    "status": "ok",
+    "file": "video-My_Alphas-Creating_a_Quant_Alpha.md"
+  },
+  {
+    "id": "how-good-your-alpha-metrics-based-approach",
+    "title": "How Good is Your Alpha? A Metrics-Based Approach",
+    "cat": "My Alphas",
+    "lang": "en",
+    "chars": 3564,
+    "status": "ok",
+    "file": "video-My_Alphas-How_Good_is_Your_Alpha_A_Metrics-Based_Approach.md"
+  },
+  {
+    "id": "alpha-examples-data-category-part-1",
+    "title": "Alpha Examples by Data Category: Part 1",
+    "cat": "Alpha Tutorials",
+    "lang": "en",
+    "chars": 6759,
+    "status": "ok",
+    "file": "video-Alpha_Tutorials-Alpha_Examples_by_Data_Category_Part_1.md"
+  },
+  {
+    "id": "alpha-examples-data-category-part-2",
+    "title": "Alpha Examples by Data Category: Part 2",
+    "cat": "Alpha Tutorials",
+    "lang": "en",
+    "chars": 5742,
+    "status": "ok",
+    "file": "video-Alpha_Tutorials-Alpha_Examples_by_Data_Category_Part_2.md"
+  },
+  {
+    "id": "alpha-examples-idea-type",
+    "title": "Alpha Examples by Idea Type",
+    "cat": "Alpha Tutorials",
+    "lang": "en",
+    "chars": 5032,
+    "status": "ok",
+    "file": "video-Alpha_Tutorials-Alpha_Examples_by_Idea_Type.md"
+  },
+  {
+    "id": "alphas-holding-frequencies-and-delays",
+    "title": "Alphas by Holding Frequencies and Delays",
+    "cat": "Getting Started",
+    "lang": "en",
+    "chars": 5364,
+    "status": "ok",
+    "file": "video-Getting_Started-Alphas_by_Holding_Frequencies_and_Delays.md"
+  },
+  {
+    "id": "power-diversity",
+    "title": "The Power of Diversity",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 6116,
+    "status": "ok",
+    "file": "video-Introduction-The_Power_of_Diversity.md"
+  },
+  {
+    "id": "risk-management",
+    "title": "Risk Management",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 4974,
+    "status": "ok",
+    "file": "video-Introduction-Risk_Management.md"
+  },
+  {
+    "id": "advanced-research-ideas",
+    "title": "Advanced Research Ideas",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 4861,
+    "status": "ok",
+    "file": "video-Introduction-Advanced_Research_Ideas.md"
+  },
+  {
+    "id": "learn2quant-and-brain",
+    "title": "Learn2Quant and BRAIN",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 2544,
+    "status": "ok",
+    "file": "video-Introduction-Learn2Quant_and_BRAIN.md"
+  },
+  {
+    "id": "introduction-about-international-quant-championship-2026",
+    "title": "Introduction about the International Quant Championship 2026",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 7008,
+    "status": "ok",
+    "file": "video-Introduction-Introduction_about_the_International_Quant_Championship_2026.md"
+  },
+  {
+    "id": "what-brain-genius-program",
+    "title": "What is the BRAIN Genius program?",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 1112,
+    "status": "ok",
+    "file": "video-Introduction-What_is_the_BRAIN_Genius_program.md"
+  },
+  {
+    "id": "what-alpha",
+    "title": "What is an Alpha",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "what-market-neutral-investing",
+    "title": "What is Market-Neutral Investing",
+    "cat": "Introduction",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "how-assess-alpha",
+    "title": "How to Assess an Alpha",
+    "cat": "Alpha Tutorials",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "price-volume-data",
+    "title": "Price Volume Data",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "types-alpha-ideas",
+    "title": "Types of Alpha Ideas",
+    "cat": "Brain and Alphas",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "company-fundamentals",
+    "title": "Company Fundamentals",
+    "cat": "Brain and Alphas",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "sentiment-data",
+    "title": "Sentiment Data",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "options-data",
+    "title": "Options Data",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "momentum-alphas",
+    "title": "Momentum Alphas",
+    "cat": "Brain and Alphas",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "seasonality",
+    "title": "Seasonality",
+    "cat": "Brain and Alphas",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "holding-periods",
+    "title": "Holding Periods",
+    "cat": "Brain and Alphas",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "why-use-delayed-data",
+    "title": "Why Use Delayed Data",
+    "cat": "Data",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "what-does-delay-0-alpha-look",
+    "title": "What Does a Delay-0 Alpha Look Like",
+    "cat": "Brain and Alphas",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "how-diversify-alphas",
+    "title": "How to Diversify Alphas",
+    "cat": "Brain and Alphas",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "diversity",
+    "title": "Diversity",
+    "cat": "Brain and Alphas",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "what-are-factor-risks",
+    "title": "What are Factor Risks",
+    "cat": "Brain and Alphas",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "why-eliminate-risk-exposure",
+    "title": "Why Eliminate Risk Exposure",
+    "cat": "Brain and Alphas",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "how-do-you-make-risk-neutral-alphas",
+    "title": "How Do You Make Risk Neutral Alphas",
+    "cat": "Brain and Alphas",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  },
+  {
+    "id": "how-quants-can-partner-ai",
+    "title": "How Quants Can Partner with AI",
+    "cat": "Brain and Alphas",
+    "lang": "en",
+    "chars": 0,
+    "status": "empty"
+  }
+]

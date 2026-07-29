@@ -1942,5 +1942,2821 @@
   {
     "title": "十九、Competitions / 比赛体系（来自 GET /competitions API） - BRAIN 竞赛体系里 CHALLENGE vs PERFORMANCE 有什么本质区别？",
     "content": "Q: BRAIN 竞赛体系里 CHALLENGE vs PERFORMANCE 有什么本质区别？\nA: - **CHALLENGE**：长期常驻，无起止日期，只按 Challenge 积分打分（cumulative，无负分），Gold 10000 分 → Consultant 邀请。这是主线。\n- **PERFORMANCE**：限时（4-8 周），按提交 alpha 的实际 IS/OS 表现排名，通常有明确主题（Python、AI 生成、Super Alpha、高容量、数据创造等）。这是活动线，冠军多有奖金或直接顾问 offer。"
+  },
+  {
+    "title": "video Alpha_Performance Backtesting_Potential_Biases - 要点",
+    "content": "- 量化人员的关键竞争优势之一是能通过回测策略算法在历史金融数据上的表现来评估过往绩效。\n- 回测是将策略算法应用于历史金融数据流以生成过往绩效的过程，可判断投资策略的盈亏、潜在风险、最大回撤、收益和成本。\n- 通常回测需程序员用交易平台的专有语言编写策略代码。\n- 回测过程中若操作不当会出现多种偏差，常见的有前瞻性偏差、生存偏差和心理偏差。\n- 前瞻性偏差指在模拟中意外使用了当时实际不可用的未来数据，实现时要确保代码不访问特定时间戳之前的数据。\n- 生存偏差会使某些策略类型的绩效被显著高估，发生于在不包含当时可能选择的全部资产，仅考虑存活到当前的资产的数据集上测试策略时。\n- 心理压力本身不是偏差，但可能导致偏差，回测中出现 2% 及以上的历史回撤时，实盘交易可能出现类似的回撤期。\n- 不应随意在回撤期停止策略交易，要有明确措施判断何时停止策略。"
+  },
+  {
+    "title": "video Alpha_Performance Backtesting_Potential_Biases - 什么是量化人员的关键竞争优势？",
+    "content": "Q: 什么是量化人员的关键竞争优势？\nA: 量化人员的关键竞争优势之一是能将策略算法应用于历史金融数据流进行回测，以生成策略的过往绩效。"
+  },
+  {
+    "title": "video Alpha_Performance Backtesting_Potential_Biases - 什么是回测？",
+    "content": "Q: 什么是回测？\nA: 回测是把策略算法暴露于历史金融数据流以生成其过去表现的过程，可用于评估投资策略的盈亏、潜在风险、最大回撤、收益和成本。"
+  },
+  {
+    "title": "video Alpha_Performance Backtesting_Potential_Biases - 回测通常如何进行？",
+    "content": "Q: 回测通常如何进行？\nA: 通常由程序员将策略想法用交易平台的专有语言进行编码，然后在平台上进行回测。"
+  },
+  {
+    "title": "video Alpha_Performance Backtesting_Potential_Biases - 回测过程中常见的偏差有哪些？",
+    "content": "Q: 回测过程中常见的偏差有哪些？\nA: 回测中常见的偏差有三种，分别是前瞻性偏差、生存偏差和心理偏差。"
+  },
+  {
+    "title": "video Alpha_Performance Backtesting_Potential_Biases - 什么是前瞻性偏差？",
+    "content": "Q: 什么是前瞻性偏差？\nA: 前瞻性偏差是在模拟中意外使用了当时实际不可用的未来数据。实现时要确保代码不访问特定时间戳之前的数据以避免该偏差。"
+  },
+  {
+    "title": "video Alpha_Performance Backtesting_Potential_Biases - 什么是生存偏差？",
+    "content": "Q: 什么是生存偏差？\nA: 生存偏差指在不包含当时可能选择的全部资产，仅考虑存活到当前的资产的数据集上测试策略，会导致某些策略绩效被高估。"
+  },
+  {
+    "title": "video Alpha_Performance Backtesting_Potential_Biases - 请举例说明生存偏差？",
+    "content": "Q: 请举例说明生存偏差？\nA: 例如在 2001 年市场崩溃前后对随机选择的股票进行策略测试，若只选择在回撤期挺过来的股票，就引入了生存偏差，因为这些股票已证明了其成功。"
+  },
+  {
+    "title": "video Alpha_Performance Backtesting_Potential_Biases - 心理偏差是如何产生的？",
+    "content": "Q: 心理偏差是如何产生的？\nA: 回测中出现 2% 及以上的历史回撤时，实盘交易可能出现类似回撤。因回撤令人不愉快、难以承受，可能会在回撤期停止原本成功的策略，导致与回测相比表现不佳。"
+  },
+  {
+    "title": "video Alpha_Performance Backtesting_Potential_Biases - 如何应对心理偏差导致的策略停止问题？",
+    "content": "Q: 如何应对心理偏差导致的策略停止问题？\nA: 不应随意在回撤期停止策略交易，要制定明确的措施，帮助判断何时是停止策略的正确时机。"
+  },
+  {
+    "title": "video Alpha_Performance How_to_Avoid_Overfitting - 要点",
+    "content": "- 本视频讨论量化因子开发中过拟合的概念，并提供三个减少过拟合的实用步骤。\n- 因子是金融市场的数学模型，没有确定方法可避免过拟合，但有减少过拟合程度的良好实践。\n- 过拟合指模型在未来未见数据上的表现与训练数据上的表现差异很大。\n- 避免过拟合的第一个好做法是改进信号背后的想法，而非引入随机条件和参数。\n- 第二个好做法是避免对因子实现进行使样本内表现差异很小的更改。\n- 第三个好做法是进行逻辑参数拟合，如训练因子时使用5天（一周）、10天（两周）等时间值。\n- 想法执行越简单、越可解释，样本内和样本外结果越可能相似。\n- 可通过分析因子在股票子集上的表现来测试其执行的稳健性或过拟合程度。\n- 在Websim平台，股票表达式正值表示做多，负值表示做空，值的大小代表资金分配比例。\n- 可通过去除信号幅度影响测试因子做多和做空的可预测性。\n- 可通过取表达式的排名测试因子的表现有多少由资金分配驱动。"
+  },
+  {
+    "title": "video Alpha_Performance How_to_Avoid_Overfitting - 什么是过拟合？",
+    "content": "Q: 什么是过拟合？\nA: 在因子开发中，量化人员在历史数据上运行策略算法以预测未来表现。若过度引入条件和参数使过去数据回测结果良好，但模型在未来未见数据上表现与训练数据差异大，就称为过拟合。"
+  },
+  {
+    "title": "video Alpha_Performance How_to_Avoid_Overfitting - 避免过拟合有哪些好做法？",
+    "content": "Q: 避免过拟合有哪些好做法？\nA: 一是改进信号背后的想法，而非引入随机条件和参数；二是避免对因子实现做使样本内表现差异小的更改；三是进行逻辑参数拟合，如使用5天、10天等时间值。"
+  },
+  {
+    "title": "video Alpha_Performance How_to_Avoid_Overfitting - 如何测试因子执行的稳健性或过拟合程度？",
+    "content": "Q: 如何测试因子执行的稳健性或过拟合程度？\nA: 可以分析因子在股票子集上的表现，如原信号基于美国前2000只流动性股票创建，可测试其在前500只流动性股票上的表现。若表现大幅下降，可能存在过拟合。"
+  },
+  {
+    "title": "video Alpha_Performance How_to_Avoid_Overfitting - 在Websim平台如何表示做多和做空？",
+    "content": "Q: 在Websim平台如何表示做多和做空？\nA: 在Websim平台，股票表达式的正值表示做多，负值表示做空，值的大小代表资金在不同股票间的分配比例。"
+  },
+  {
+    "title": "video Alpha_Performance How_to_Avoid_Overfitting - 怎样测试因子做多和做空的可预测性？",
+    "content": "Q: 怎样测试因子做多和做空的可预测性？\nA: 可通过去除信号幅度影响来测试，具体做法是取整个表达式的符号，使所有股票的资金相等，结果能反映因子预测多空方向的强度。"
+  },
+  {
+    "title": "video Alpha_Performance How_to_Avoid_Overfitting - 如何测试因子的表现有多少由资金分配驱动？",
+    "content": "Q: 如何测试因子的表现有多少由资金分配驱动？\nA: 可以取表达式的排名，这是一种更标准化的资金分配方式。若结果仍良好，表明因子未过拟合，并非仅从少数股票获取表现。"
+  },
+  {
+    "title": "video Alpha_Performance Test_Period - 要点",
+    "content": "- BRAIN平台的测试期功能可增强因子稳健性测试，避免因子过拟合。\n- 若因子的样本外表现与样本内表现相近，则认为该因子具有稳健性。\n- 以公司过去一年经营收益率改善为因子思路，用`TS rank`算子进行测试。\n- 经营收益率 = 公司营业收入 / 公司市值。\n- Brain用户可对因子思路进行五年样本内回测。\n- 模拟因子前需进入模拟设置，可设置一年测试期，将样本内期分为四年训练期和一年测试期。\n- 训练期用于开发因子，测试期用于验证因子。\n- 数据分析常用20%测试数据，也可尝试不同测试期。\n- 模拟因子后，可查看四年训练期的因子统计数据，判断是否产生有效信号。\n- 点击“Show Test Period”按钮评估测试期因子表现，测试期表现用累计盈亏图上的橙色线表示。\n- 若测试期因子表现良好，可增强对因子思路的信心，提交前进一步改进。\n- 点击“IS”按钮可查看因子五年样本内整体表现。\n- 因子需通过各项样本内测试才能在Brain上提交，若未通过需改进。\n- 点击“Hide Test Period”按钮可隐藏测试期，因子提交时测试期必须显示。\n- 测试期功能可帮助判断因子思路的取舍，优化资源分配以开发稳健因子。"
+  },
+  {
+    "title": "video Alpha_Performance Test_Period - 什么是因子的稳健性？",
+    "content": "Q: 什么是因子的稳健性？\nA: 若因子的样本外表现与样本内表现相近，则认为该因子具有稳健性。这是衡量因子质量的重要指标，稳健的因子更具可靠性。"
+  },
+  {
+    "title": "video Alpha_Performance Test_Period - 如何计算经营收益率？",
+    "content": "Q: 如何计算经营收益率？\nA: 经营收益率的计算公式为：经营收益率 = 公司营业收入 / 公司市值。通过该公式可得到公司经营收益的相对情况。"
+  },
+  {
+    "title": "video Alpha_Performance Test_Period - Brain平台上如何设置测试期？",
+    "content": "Q: Brain平台上如何设置测试期？\nA: 模拟因子前，需进入模拟设置，设置一年测试期，点击“Apply”，再点击“Simulate”。这样可将五年样本内期分为四年训练期和一年测试期。"
+  },
+  {
+    "title": "video Alpha_Performance Test_Period - 训练期和测试期分别有什么作用？",
+    "content": "Q: 训练期和测试期分别有什么作用？\nA: 训练期用于开发因子，在该阶段探索和构建因子思路；测试期用于验证因子，评估因子在特定时间段的表现，判断其是否有效。"
+  },
+  {
+    "title": "video Alpha_Performance Test_Period - 数据分析中常用的测试数据比例是多少？",
+    "content": "Q: 数据分析中常用的测试数据比例是多少？\nA: 数据分析中常用20%的测试数据。不过，用户也可根据实际情况尝试不同的测试期比例。"
+  },
+  {
+    "title": "video Alpha_Performance Test_Period - 如何查看训练期和测试期的因子表现？",
+    "content": "Q: 如何查看训练期和测试期的因子表现？\nA: 模拟因子后，滚动页面可查看四年训练期的因子统计数据；点击“Show Test Period”按钮，可查看测试期因子表现，在累计盈亏图上用橙色线表示。"
+  },
+  {
+    "title": "video Alpha_Performance Test_Period - 测试期因子表现良好意味着什么？",
+    "content": "Q: 测试期因子表现良好意味着什么？\nA: 若测试期因子表现良好，可增强对因子思路的信心，表明因子可能具有较好的稳健性。此时可在提交前进一步改进因子。"
+  },
+  {
+    "title": "video Alpha_Performance Test_Period - 如何查看因子五年样本内整体表现？",
+    "content": "Q: 如何查看因子五年样本内整体表现？\nA: 点击“IS”按钮，即可查看因子五年样本内的整体表现，了解因子在较长时间段的综合情况。"
+  },
+  {
+    "title": "video Alpha_Performance Test_Period - 因子在Brain平台上提交有什么要求？",
+    "content": "Q: 因子在Brain平台上提交有什么要求？\nA: 因子必须通过各项样本内测试才能在Brain平台上提交。若未通过，如未通过健身测试，需对因子思路进行迭代和改进。"
+  },
+  {
+    "title": "video Alpha_Performance Test_Period - 如何隐藏和显示测试期？",
+    "content": "Q: 如何隐藏和显示测试期？\nA: 点击“Hide Test Period”按钮可隐藏测试期；点击“Show Test Period”按钮可显示测试期，且因子提交时测试期必须显示。"
+  },
+  {
+    "title": "video Alpha_Performance Test_Period - 测试期功能对因子开发有什么帮助？",
+    "content": "Q: 测试期功能对因子开发有什么帮助？\nA: 测试期功能可帮助避免因子过拟合，评估因子思路的稳健性。通过分析测试期表现，可判断因子思路的取舍，优化资源分配以开发稳健因子。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_1 - 要点",
+    "content": "- 量化研究人员利用多种数据构建预测信号（alpha），即预测金融工具未来价格走势的数学模型，数据类别包括价量、基本面等。\n- WorldQuant Brain是模拟平台，提供数据集和工具，可实时测试想法并获得反馈。\n- 价量数据包括股票价格、开盘价、最高价、最低价、收盘价、交易量和市值等。\n- 若股票收盘价低于开盘价，可预期反转，采取多头头寸；若收盘价高于开盘价，预期价格回落，采取空头头寸。\n- 用WorldQuant Brain的专有表达式语言实现想法，`group rank`函数以收盘价与开盘价差值和子行业为输入，对差值在同子行业股票中排名，值在0 - 1之间。\n- 决定alpha使用的数据时机为`delay`，`delay 1`用昨日价格，`delay 0`用今日截至选定时间的价格。\n- `decay`考虑过去alpha值的加权和以平滑波动或异常值，有助于使用前几日alpha值或降低换手率。\n- 模拟中用`delay - 1`数据防前瞻偏差，按子行业中性化alpha，应用`decay`为10平滑信号，单只股票最大资本限制为1%，回测模拟运行五年。\n- 价量数据alpha结果显示夏普比率为1.7，对流动性前3000只美国股票覆盖良好。\n- 可通过控制换手率，在高波动条件交易、低波动时持有来改善价量数据alpha表现。\n- 基本面数据反映公司业务、财务和运营健康，通常每季度报告，可总结为资产负债表、利润表和现金流量表。\n- 现金流量表跟踪现金流入流出，反映公司流动性；资产负债表展示公司财务状况；利润表说明公司盈利能力。\n- 经营活动现金流量与市值之比可判断公司是否被合理估值，比值高可能被低估，未来回报高。\n- 若该比值随时间改善，公司股票可能跑赢，采取多头头寸；若比值下降，采取空头头寸。\n- `time series Z - score`函数显示经营活动现金流量与市值之比在过去60个交易日的变化。\n- 模拟基本面数据alpha表达式，对前3000只最具流动性美国股票进行市场中性化，结果显示夏普比率约为2，回报率9%，换手率29%，覆盖良好。\n- 用分析师对每只股票经营现金流的预测而非实际值，可提高基本面信号准确性。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_1 - 什么是量化研究中的alpha？",
+    "content": "Q: 什么是量化研究中的alpha？\nA: Alpha是由WorldQuant定义的数学模型，用于预测各种金融工具的未来价格走势，量化研究人员利用多种数据构建这些预测信号。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_1 - WorldQuant Brain是什么？",
+    "content": "Q: WorldQuant Brain是什么？\nA: WorldQuant Brain是一个模拟平台，它提供数据集和工具，能让用户测试自己的想法并实时获得反馈。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_1 - 价量数据包含哪些内容？",
+    "content": "Q: 价量数据包含哪些内容？\nA: 价量数据包括股票价格、开盘价、最高价、最低价、收盘价等价格信息，以及交易量、市值等交易相关信息。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_1 - 基于价量数据构建alpha的假设是什么？",
+    "content": "Q: 基于价量数据构建alpha的假设是什么？\nA: 若股票收盘价低于开盘价，预期反转，股票未来反弹并跑赢，采取多头头寸；若收盘价高于开盘价，预期价格回落，采取空头头寸。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_1 - WorldQuant Brain的`group rank`函数如何使用？",
+    "content": "Q: WorldQuant Brain的`group rank`函数如何使用？\nA: `group rank`函数以收盘价与开盘价差值为第一个输入，子行业为第二个输入，对差值在同子行业股票中排名，值在0 - 1之间，值越高排名越靠前。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_1 - 量化研究中的`delay`是什么？",
+    "content": "Q: 量化研究中的`delay`是什么？\nA: `delay`指决定alpha使用的数据时机，`delay 1`使用昨日价格，`delay 0`使用今日截至选定时间的价格。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_1 - 量化研究中的`decay`有什么作用？",
+    "content": "Q: 量化研究中的`decay`有什么作用？\nA: `decay`考虑过去alpha值的加权和，可平滑波动或异常值，有助于使用前几日alpha值或降低换手率。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_1 - 价量数据alpha模拟的参数设置是怎样的？",
+    "content": "Q: 价量数据alpha模拟的参数设置是怎样的？\nA: 使用`delay - 1`数据防止前瞻偏差，按子行业中性化alpha，应用`decay`为10平滑信号，单只股票最大资本限制为1%，回测模拟运行五年。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_1 - 如何改善价量数据alpha的表现？",
+    "content": "Q: 如何改善价量数据alpha的表现？\nA: 可通过控制换手率，只在更有利于反转的条件下交易，如在高波动条件交易、低波动时持有。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_1 - 基本面数据包含哪些内容？",
+    "content": "Q: 基本面数据包含哪些内容？\nA: 基本面数据反映公司业务、财务和运营健康，通常每季度报告，可总结为资产负债表、利润表和现金流量表。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_1 - 资产负债表、利润表和现金流量表分别有什么作用？",
+    "content": "Q: 资产负债表、利润表和现金流量表分别有什么作用？\nA: 资产负债表提供公司财务健康快照，展示资产、负债和权益；利润表说明公司盈利能力，显示收入如何转化为利润；现金流量表反映公司流动性，跟踪现金流入流出。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_1 - 经营活动现金流量与市值之比有什么意义？",
+    "content": "Q: 经营活动现金流量与市值之比有什么意义？\nA: 该比值可判断公司是否被合理估值，比值高表明公司可能被低估，未来可能有更高回报。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_1 - 基于基本面数据构建alpha的假设是什么？",
+    "content": "Q: 基于基本面数据构建alpha的假设是什么？\nA: 若经营活动现金流量与市值之比随时间改善，公司股票可能跑赢，采取多头头寸；若比值下降，预期表现不佳，采取空头头寸。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_1 - `time series Z - score`函数在基本面数据alpha中有什么作用？",
+    "content": "Q: `time series Z - score`函数在基本面数据alpha中有什么作用？\nA: `time series Z - score`函数用于显示经营活动现金流量与市值之比在过去60个交易日的变化，可辅助构建alpha。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_1 - 基本面数据alpha模拟的结果如何？",
+    "content": "Q: 基本面数据alpha模拟的结果如何？\nA: 对前3000只最具流动性美国股票模拟并市场中性化后，结果显示夏普比率约为2，回报率9%，换手率29%，覆盖良好。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_1 - 如何提高基本面数据alpha的准确性？",
+    "content": "Q: 如何提高基本面数据alpha的准确性？\nA: 考虑使用分析师对每只股票经营现金流的预测而非最后实际值，分析师估计可在实际季度财报发布前提供公司预期表现的见解。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 要点",
+    "content": "- 本视频继续按数据类别介绍 Alpha 示例，涉及情绪数据和期权数据。\n- 情绪数据量化大众对股票或市场的情绪，从社交媒体、新闻和博客等渠道获取。\n- 量化研究人员监测大众观点以预测股价走势和情绪强度，分析情绪热度。\n- WorldQuant 将 Alpha 定义为预测金融工具未来价格走势的数学模型。\n- 情绪数据 Alpha 假设：情绪热度较历史均值上升，股票可能被高估，预期未来回报低，应做空；反之做多。\n- 在 WorldQuant Brain 上实现该 Alpha，计算今日情绪热度与过去 10 个交易日均值的比率，大于 1 表示热度上升，加负号表达看跌。\n- 回测模拟运行前五年，对流动性前 200 只美国股票基于 delay - 1 数据模拟，行业中性化，应用 10 的衰减，单只股票最大资本限制为 1%。\n- 情绪数据 Alpha 结果：夏普比率 1.6，回报率超 9%，覆盖范围良好。\n- 期权是衍生品市场合约，赋予买卖标的证券的权利而非义务，本示例关注股票期权的隐含波动率。\n- 隐含波动率是标的股票未来价格的预期波动，由期权价格、到期时间、利率、执行价格等计算得出。\n- 当股价高于执行价格，看涨期权持有者获利；低于执行价格，看跌期权持有者获利。\n- 期权数据 Alpha 基于捕捉长期内平价看涨和看跌期权隐含波动率差异，以捕捉股价长期趋势。\n- 期权数据 Alpha 假设：未来两年内到期的看涨期权隐含波动率高于看跌期权，股票需求超供给，预期股价上涨，做多；反之做空。\n- 在 Brain 上实现该 Alpha，将看涨和看跌期权隐含波动率分别存储在 `IV_call` 和 `IV_put` 变量中，计算隐含波动率差值。\n- 对流动性前 3000 只美国股票基于 delay - 1 数据模拟，行业中性化，应用 7 的衰减，单只股票最大资本限制为 1%。\n- 期权数据 Alpha 结果：夏普比率约 2，回报率 14%，回报回撤比 3，换手率 25%，覆盖范围良好。\n- 可考虑期权交易中其他变量（如未平仓合约和期权成交量）趋势来提高 Alpha 性能。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 什么是情绪数据？",
+    "content": "Q: 什么是情绪数据？\nA: 情绪数据量化大众对股票或市场的情绪，从社交媒体、新闻和博客等多种渠道获取。量化研究人员用它预测股价走势和情绪强度，还会分析情绪热度。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - WorldQuant 如何定义 Alpha？",
+    "content": "Q: WorldQuant 如何定义 Alpha？\nA: 在 WorldQuant，Alpha 被定义为一个数学模型，其目的是预测各种金融工具的未来价格走势。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 情绪数据 Alpha 的假设是什么？",
+    "content": "Q: 情绪数据 Alpha 的假设是什么？\nA: 若股票的情绪热度较历史均值上升，意味着该股票近期吸引了更多投资者关注，可能被高估，预期未来回报低，应做空；若热度下降则做多。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 如何在 WorldQuant Brain 上实现情绪数据 Alpha？",
+    "content": "Q: 如何在 WorldQuant Brain 上实现情绪数据 Alpha？\nA: 计算今日股票情绪热度与过去 10 个交易日均值的比率，大于 1 表示热度上升，加负号表达看跌。回测模拟前五年，对流动性前 200 只美国股票基于 delay - 1 数据模拟，行业中性化，应用 10 的衰减，单只股票最大资本限制为 1%。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 情绪数据 Alpha 的回测结果如何？",
+    "content": "Q: 情绪数据 Alpha 的回测结果如何？\nA: 结果显示夏普比率为 1.6，回报率超过 9%，在所选股票范围内有良好的覆盖度。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 什么是期权？",
+    "content": "Q: 什么是期权？\nA: 期权是衍生品市场的合约，赋予持有者在特定执行价格买卖标的证券的权利，但不是义务。本示例主要关注股票期权。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 什么是隐含波动率？",
+    "content": "Q: 什么是隐含波动率？\nA: 隐含波动率是标的股票未来价格的预期波动，通过期权价格、到期时间、利率、执行价格等多个变量计算得出。较高的期权价格通常导致较高的隐含波动率。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 看涨和看跌期权何时获利？",
+    "content": "Q: 看涨和看跌期权何时获利？\nA: 当股票价格高于执行价格时，看涨期权持有者获利；当股票价格低于执行价格时，看跌期权持有者获利。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 期权数据 Alpha 的假设是什么？",
+    "content": "Q: 期权数据 Alpha 的假设是什么？\nA: 若未来两年内到期的看涨期权隐含波动率高于看跌期权，表明股票需求超过供给，预期股价上涨，应做多；若差值为负则做空。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 如何在 Brain 上实现期权数据 Alpha？",
+    "content": "Q: 如何在 Brain 上实现期权数据 Alpha？\nA: 将看涨和看跌期权隐含波动率分别存储在 `IV_call` 和 `IV_put` 变量中，计算隐含波动率差值。对流动性前 3000 只美国股票基于 delay - 1 数据模拟，行业中性化，应用 7 的衰减，单只股票最大资本限制为 1%。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 期权数据 Alpha 的回测结果如何？",
+    "content": "Q: 期权数据 Alpha 的回测结果如何？\nA: 结果显示夏普比率约为 2，回报率为 14%，回报回撤比为 3，换手率为 25%，在所选股票范围内覆盖度良好。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 如何提高 Alpha 性能？",
+    "content": "Q: 如何提高 Alpha 性能？\nA: 可以考虑期权交易中其他变量的趋势，如未平仓合约和期权成交量，它们能反映标的股票的需求情况。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 什么是情绪热度？",
+    "content": "Q: 什么是情绪热度？\nA: 情绪热度指投资者对某只特定股票的活动或关注程度，是量化研究人员分析情绪数据时会考虑的一个指标。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 什么是 at - the - money option（平价期权）？",
+    "content": "Q: 什么是 at - the - money option（平价期权）？\nA: 平价期权是指其标的资产价格非常接近期权执行价格的期权，本示例中分析使用的隐含波动率来自平价看涨和看跌期权。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 为什么要在模拟中使用 delay - 1 数据？",
+    "content": "Q: 为什么要在模拟中使用 delay - 1 数据？\nA: 使用 delay - 1 数据是为了防止任何前瞻性偏差，确保模拟结果更符合实际交易情况。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 行业中性化的作用是什么？",
+    "content": "Q: 行业中性化的作用是什么？\nA: 行业中性化可以消除行业因素对 Alpha 的影响，使 Alpha 表现更纯粹地反映股票自身的特征，提高 Alpha 的有效性和稳定性。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 应用衰减的目的是什么？",
+    "content": "Q: 应用衰减的目的是什么？\nA: 应用衰减（如情绪数据 Alpha 用 10，期权数据 Alpha 用 7）是为了平滑数据中的噪声，使信号更稳定、可靠。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 限制单只股票最大资本的意义是什么？",
+    "content": "Q: 限制单只股票最大资本的意义是什么？\nA: 限制单只股票最大资本为 1%，可以分散风险，避免因单只股票表现不佳而对整体投资组合造成过大损失。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 夏普比率代表什么？",
+    "content": "Q: 夏普比率代表什么？\nA: 夏普比率衡量投资组合在承担单位风险时所能获得的超过无风险收益的额外收益，比率越高，表明投资组合在同等风险下的回报越高。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 回报回撤比的含义是什么？",
+    "content": "Q: 回报回撤比的含义是什么？\nA: 回报回撤比是回报率与最大回撤的比值，反映了投资组合在获得回报时承受的回撤风险，比值越高，说明投资组合在控制回撤的情况下获得回报的能力越强。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Data_Category_Part_2 - 换手率的意义是什么？",
+    "content": "Q: 换手率的意义是什么？\nA: 换手率反映了投资组合的交易频繁程度，期权数据 Alpha 中换手率为 25%，表示一定时期内投资组合中股票的更换比例。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Idea_Type - 要点",
+    "content": "- WorldQuant创建Learn to Quant系列课程助力量化金融研究技能提升，借助WorldQuant Brain平台展示研究想法。\n- WorldQuant将alpha定义为预测金融工具未来价格走势的数学模型，其受多种不同模式和预测结果的想法驱动。\n- 常见的alpha想法类别包括均值回归、动量、季节性、领先 - 滞后关系和指数再平衡。\n- 均值回归假设今日上涨明日下跌，今日下跌明日上涨，可基于价格、成交量等指标构建。\n- 动量假设过去表现好的股票未来继续表现好，过去表现差的继续表现差，可通过跟踪股票成交量动量构建。\n- 季节性指特定月份、季度或年份会影响证券价格，如一月效应、季末效应等。\n- 领先 - 滞后关系假设某些股票价格领先，另一些滞后，如工业公司改善可能带动供应商改善。\n- 指数再平衡指股票被纳入指数时，跟踪该指数的基金可能买入，使股价可预测上涨。\n- 在WorldQuant Brain平台基于动量想法构建alpha，用排名和时间序列均值算子实现，结果显示夏普比率1.5、回报率6%、回报与回撤比1.25、换手率20%。\n- 一年中多个时段有季节性模式，如一月效应、季末效应、节前效应、“五月卖出离场”、事件驱动季节性。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Idea_Type - WorldQuant的Learn to Quant系列课程有什么作用？",
+    "content": "Q: WorldQuant的Learn to Quant系列课程有什么作用？\nA: WorldQuant创建Learn to Quant系列课程，旨在帮助开发者提升量化金融研究技能，借助WorldQuant Brain平台展示研究想法，让开发者测试自己的想法。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Idea_Type - WorldQuant对alpha的定义是什么？",
+    "content": "Q: WorldQuant对alpha的定义是什么？\nA: WorldQuant将alpha定义为一种数学模型，该模型用于预测各种金融工具的未来价格走势。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Idea_Type - 常见的alpha想法类别有哪些？",
+    "content": "Q: 常见的alpha想法类别有哪些？\nA: 常见的alpha想法类别包括均值回归、动量、季节性、领先 - 滞后关系和指数再平衡。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Idea_Type - 如何基于均值回归构建alpha？",
+    "content": "Q: 如何基于均值回归构建alpha？\nA: 均值回归假设今日上涨明日下跌，今日下跌明日上涨。若今日价格高于五天前，可假设明日价格下跌而做空；若低于五天前，可假设明日上涨而做多。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Idea_Type - 怎样基于动量构建alpha？",
+    "content": "Q: 怎样基于动量构建alpha？\nA: 动量假设过去表现好的股票未来继续表现好，过去表现差的继续表现差。可通过跟踪股票成交量动量构建，如对比上周成交量与过去一年平均成交量，若上周量大可考虑做多。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Idea_Type - 季节性在金融市场中有哪些体现？",
+    "content": "Q: 季节性在金融市场中有哪些体现？\nA: 季节性在金融市场的体现有一月效应（一月股价常上涨）、季末效应（季末最后一周基金可能调仓）、节前效应（年末假期市场常上涨）、“五月卖出离场”（五月一日卖出十月底回归）、事件驱动季节性（如财报公布前后）。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Idea_Type - 领先 - 滞后关系在金融市场是怎样的？",
+    "content": "Q: 领先 - 滞后关系在金融市场是怎样的？\nA: 领先 - 滞后关系假设某些股票价格领先，另一些滞后。例如工业公司改善后，其供应商的表现可能随后改善。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Idea_Type - 指数再平衡对股票价格有什么影响？",
+    "content": "Q: 指数再平衡对股票价格有什么影响？\nA: 当股票被纳入如标普500等指数时，跟踪该指数的基金可能买入该股票，从而使股价以可预测的方式上涨。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Idea_Type - 在WorldQuant Brain平台基于动量构建alpha的结果如何？",
+    "content": "Q: 在WorldQuant Brain平台基于动量构建alpha的结果如何？\nA: 在WorldQuant Brain平台基于动量构建alpha，结果显示夏普比率为1.5，回报率6%，回报与回撤比1.25，换手率20%，且在所选范围内有不错的覆盖度。"
+  },
+  {
+    "title": "video Alpha_Tutorials Alpha_Examples_by_Idea_Type - 如何在WorldQuant Brain平台实现基于动量的alpha？",
+    "content": "Q: 如何在WorldQuant Brain平台实现基于动量的alpha？\nA: 在WorldQuant Brain平台，使用排名和时间序列均值算子实现。时间序列均值计算股票过去五个交易日和240个交易日的平均成交量，计算两者比率并从0到1排名。"
+  },
+  {
+    "title": "video Available_Data_and_Operators Financial_Ratios - 要点",
+    "content": "- 公司运营融资方式有债务融资和股权融资，债务需偿还且有利息，成本可能更高。\n- 债务权益比为 1 意味着投资者和债权人对企业资产的权益相等。\n- 较低的债务权益比通常意味着企业财务更稳定，高债务权益比的公司对债权人和投资者而言风险更高。\n- 可构建策略，做多债务权益比低的公司股票，做空债务权益比高的公司股票来获取 Alpha。\n- 不同行业的债务权益比不同，有的倾向债务融资，有的倾向股权融资。\n- 使用 `Ts_rank` 计算负债务权益比 240 天的排名，输出 0 到 1 之间的数，1 代表高债务权益比，0 代表低债务权益比。\n- 负号表示要做空股票，中性化操作确保多空持仓投资金额相等。\n- 模拟策略为做空债务权益比高于组内平均的股票，做多低于平均的股票。\n- 模拟运行 5 年，衰减为 0，延迟为 1，在组市场上进行中性化。\n- 策略结果较稳定，夏普比率为 1.8，收益回撤比大于 2，换手率小于 10%。\n- 可将此策略与其他财务比率结合，纳入更多基本面信息，增强信号。"
+  },
+  {
+    "title": "video Available_Data_and_Operators Financial_Ratios - 公司运营有哪几种融资方式？",
+    "content": "Q: 公司运营有哪几种融资方式？\nA: 公司运营有两种融资方式，一是向银行等债权人或贷款人获取债务融资，二是从投资者或股东处获得股权融资。债务融资需偿还且有利息，成本可能更高。"
+  },
+  {
+    "title": "video Available_Data_and_Operators Financial_Ratios - 债务权益比为 1 代表什么？",
+    "content": "Q: 债务权益比为 1 代表什么？\nA: 债务权益比为 1 意味着投资者和债权人对企业资产拥有相等的权益，即两者在企业资产中的占比相同。"
+  },
+  {
+    "title": "video Available_Data_and_Operators Financial_Ratios - 债务权益比高低与企业风险有什么关系？",
+    "content": "Q: 债务权益比高低与企业风险有什么关系？\nA: 较低的债务权益比通常意味着企业财务更稳定，风险较低；而高债务权益比的公司，因投资者出资相对较少，对债权人和投资者而言风险更高。"
+  },
+  {
+    "title": "video Available_Data_and_Operators Financial_Ratios - 如何利用债务权益比构建获取 Alpha 的策略？",
+    "content": "Q: 如何利用债务权益比构建获取 Alpha 的策略？\nA: 可构建策略，做多债务权益比低的公司股票，做空债务权益比高的公司股票。同时要考虑不同行业债务权益比不同。"
+  },
+  {
+    "title": "video Available_Data_and_Operators Financial_Ratios - `Ts_rank` 计算负债务权益比的作用是什么？",
+    "content": "Q: `Ts_rank` 计算负债务权益比的作用是什么？\nA: `Ts_rank` 先将所有行业置于同一尺度，计算负债务权益比 240 天的排名。它能让我们了解当前债务权益比相对过去 240 个交易日的高低，输出 0 到 1 之间的数，1 代表高债务权益比，0 代表低债务权益比。"
+  },
+  {
+    "title": "video Available_Data_and_Operators Financial_Ratios - 负债务权益比前面的负号有什么含义？",
+    "content": "Q: 负债务权益比前面的负号有什么含义？\nA: 负号表示要做空股票，即当计算出负债务权益比后，意味着对相应股票采取做空操作。"
+  },
+  {
+    "title": "video Available_Data_and_Operators Financial_Ratios - 中性化操作在策略中有什么作用？",
+    "content": "Q: 中性化操作在策略中有什么作用？\nA: 中性化操作作用是确保在策略中，对多头持仓和空头持仓投入的资金量相等，使投资组合更加平衡。"
+  },
+  {
+    "title": "video Available_Data_and_Operators Financial_Ratios - 模拟策略的具体内容是什么？",
+    "content": "Q: 模拟策略的具体内容是什么？\nA: 模拟策略是做空债务权益比高于组内平均的股票，同时做多债务权益比低于组内平均的股票。模拟运行 5 年，衰减为 0，延迟为 1，在组市场上进行中性化。"
+  },
+  {
+    "title": "video Available_Data_and_Operators Financial_Ratios - 该模拟策略的表现指标如何？",
+    "content": "Q: 该模拟策略的表现指标如何？\nA: 该策略结果较稳定，夏普比率为 1.8，表明收益与风险的平衡较好；收益回撤比大于 2，说明收益相对回撤表现良好；换手率小于 10%，交易频率较低。"
+  },
+  {
+    "title": "video Available_Data_and_Operators Financial_Ratios - 如何进一步增强基于债务权益比的策略信号？",
+    "content": "Q: 如何进一步增强基于债务权益比的策略信号？\nA: 可以将基于债务权益比的策略与其他财务比率结合，纳入更多基本面信息，从而进一步增强信号，提高策略效果。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 要点",
+    "content": "- 视频展示了如何结合分析师预测、每股收益和价量数据创建阿尔法因子。\n- 数据字段 `<est_epsr>` 仅顾问可用，用户可用 `<eps>` 替代。\n- 视频中 04:34 开始的四个图形结果仅顾问可在 BRAIN 平台查看，“Max stock weight” 模拟设置已重命名为 “Truncation”。\n- 特定情况下，分析师数据可作为持仓的良好过滤器。\n- 分析师预测有修订时，投资者会根据新信息交易以更新股价。\n- 预计每股收益是分析师对公司每股收益的共识预测，会在未来季度、财年报告。\n- 若预计每股收益高于上一次分析师预测，视为利好，应推动股价上涨。\n- 若无上述情况，可使用周均值回归信号作为默认信号。\n- 实现该想法使用四个运算符：排名、条件、最后不同值、增量。\n- 排名运算符对股票输入参数在所有股票中排名，赋值在 0 到 1 均匀分布。\n- 条件运算符即 “if else” 运算符，根据条件使阿尔法等于不同表达式。\n- 最后不同值运算符返回输入参数与当前值不同的最近值，对更新不频繁数据集有用。\n- 增量运算符计算第一个参数当前值与 N 天前值的差值，N 为第二个参数。\n- 回测模拟运行过去五年，为每天生成阿尔法向量，负值卖空，正值做多。\n- 模拟使用流动性排名前 3000 的美国股票，单只股票最大资本占比 1%。\n- 使用 Delay - 1 数据防止前瞻偏差，阿尔法在子行业内中性化。\n- 条件运算符检查最新预计每股收益是否大于上一个不同值，是则做多赋值 1，否则取过去五天收盘价增量负值的排名。\n- 排名运算符平滑输入值，为所有股票返回 0 到 1 均匀分布的数。\n- 策略夏普比率约为 2，收益回撤比约为 3，换手率约为 40%。\n- 该想法覆盖度不错，但因分析师数据更新不频繁，覆盖度有波动。\n- 不同市值股票的盈亏分布均匀且分散，行业资本分布也均匀。\n- 该想法在各行业有不错的预测性。\n- 可通过纳入情绪数据和改进过滤条件来改进该想法。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 数据字段 `<est_epsr>` 和 `<eps>` 分别谁可以使用？",
+    "content": "Q: 数据字段 `<est_epsr>` 和 `<eps>` 分别谁可以使用？\nA: 数据字段 `<est_epsr>` 仅顾问可用，普通用户无法使用，用户可以使用字段 `<eps>` 来替代。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 视频中 04:34 开始的图形结果哪些人能看到？",
+    "content": "Q: 视频中 04:34 开始的图形结果哪些人能看到？\nA: 视频中 04:34 开始的四个图形结果（Alpha Coverage、Capital Distribution、PnL by Capitalization 和 Sharpe by Sector），仅顾问能在 BRAIN 平台上看到。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 模拟设置 “Max stock weight” 有什么变化？",
+    "content": "Q: 模拟设置 “Max stock weight” 有什么变化？\nA: 模拟设置 “Max stock weight” 已被重命名为 “Truncation”。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 分析师数据在投资中有什么作用？",
+    "content": "Q: 分析师数据在投资中有什么作用？\nA: 在特定情况下，分析师数据可作为持仓的良好过滤器。当分析师预测有修订时，投资者会依据新信息交易以更新股价。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 预计每股收益是如何定义的？",
+    "content": "Q: 预计每股收益是如何定义的？\nA: 预计每股收益是分析师对公司每股收益的共识预测，会在未来季度、财年或下一个财年进行报告。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 预计每股收益高于上次预测有什么影响？",
+    "content": "Q: 预计每股收益高于上次预测有什么影响？\nA: 若预计每股收益高于上一次分析师提供的预测，视为利好消息，应会为股票设定向上的价格动量。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 若无预计每股收益利好情况怎么办？",
+    "content": "Q: 若无预计每股收益利好情况怎么办？\nA: 在没有预计每股收益高于上次预测的情况时，可使用周均值回归信号作为默认信号。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 实现创建阿尔法的想法使用了哪些运算符？",
+    "content": "Q: 实现创建阿尔法的想法使用了哪些运算符？\nA: 实现该想法使用了四个运算符，分别是排名运算符、条件运算符、最后不同值运算符和增量运算符。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 排名运算符的作用是什么？",
+    "content": "Q: 排名运算符的作用是什么？\nA: 排名运算符会对股票的输入参数在所有股票组成的投资组合中进行排名，使分配的值在 0 到 1 之间均匀分布。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 条件运算符是如何工作的？",
+    "content": "Q: 条件运算符是如何工作的？\nA: 条件运算符即 “if else” 运算符。若条件为真，阿尔法等于表达式 1；若条件为假，阿尔法等于表达式 2。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 最后不同值运算符有什么用途？",
+    "content": "Q: 最后不同值运算符有什么用途？\nA: 该运算符返回输入参数与当前值不同的最近值，对于查找更新频率较低的数据集（如基本面和分析师数据）的最后不同值非常有用。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 增量运算符的计算方式是怎样的？",
+    "content": "Q: 增量运算符的计算方式是怎样的？\nA: 增量运算符计算第一个参数的当前值与 N 天前观察到的值之间的差值，其中 N 是第二个参数。若数据值随时间增加，返回正值；若减少，返回负值。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 回测模拟的时间范围和操作规则是什么？",
+    "content": "Q: 回测模拟的时间范围和操作规则是什么？\nA: 回测模拟运行过去五年，为每天生成阿尔法向量。若股票的阿尔法值为负，则卖空该股票；若为正，则做多。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 模拟使用了哪些股票，单只股票最大资本占比是多少？",
+    "content": "Q: 模拟使用了哪些股票，单只股票最大资本占比是多少？\nA: 模拟使用的是基于流动性排名的美国前 3000 只股票，单只股票所能占用的最大资本比例为 1%。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 使用 Delay - 1 数据和阿尔法中性化的目的是什么？",
+    "content": "Q: 使用 Delay - 1 数据和阿尔法中性化的目的是什么？\nA: 使用 Delay - 1 数据是为了防止任何前瞻偏差，阿尔法在子行业内进行中性化处理。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 条件运算符在表达式中的具体判断逻辑是什么？",
+    "content": "Q: 条件运算符在表达式中的具体判断逻辑是什么？\nA: 条件运算符检查最新预计每股收益是否大于上一个不同的预计每股收益值。若条件为真，做多该股票并赋值为 1；若为假，取过去五天收盘价增量负值的排名。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 策略的夏普比率、收益回撤比和换手率分别是多少？",
+    "content": "Q: 策略的夏普比率、收益回撤比和换手率分别是多少？\nA: 该策略的夏普比率约为 2，收益回撤比约为 3，换手率约为 40%。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 为什么策略覆盖度会有波动？",
+    "content": "Q: 为什么策略覆盖度会有波动？\nA: 由于分析师数据值更新频率较低，且在给定时间并非所有股票都有相关数据，所以会观察到策略覆盖度出现振荡。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 股票盈亏和资本在不同方面的分布情况如何？",
+    "content": "Q: 股票盈亏和资本在不同方面的分布情况如何？\nA: 不同市值股票的盈亏分布均匀且分散，行业间的资本分布看起来也较为均匀。"
+  },
+  {
+    "title": "video Data Analyst_Base_Data - 如何改进创建阿尔法的这个想法？",
+    "content": "Q: 如何改进创建阿尔法的这个想法？\nA: 可以通过在信号中纳入情绪数据来改进，因为预测修订通常与投资者对股票的情绪变化相关。还可以改进过滤条件，考虑负修订情况并分配不同信号。"
+  },
+  {
+    "title": "video Data Analyst_Data_Value - 要点",
+    "content": "- 视频展示基于分析师每股收益（EPS）估计生成阿尔法，及结合每股销售额等估计改善阿尔法。\n- 每股收益指公司每股产生的净收入，反映公司盈利能力，计算方式为优先股股息分配后的净收入除以一定时期内的平均流通股数。\n- 收盘价计算的每股收益估计值代表当前股价下公司未来每股预计利润，数值越高越适合买入。\n- 假设公司收盘价计算的每股收益估计值随时间改善，比率越高股票潜在回报越高，股价可能上涨；反之则股价可能下跌。\n- 实现使用排名算子和时间序列排名算子，排名算子对股票输入参数在全市场股票中排名，值分布在 0 到 1 之间。\n- 时间序列排名算子将第一个参数值与过去 N 天自身值排名，N 为第二个参数，返回值在 0 到 1 之间。\n- 回测模拟运行前五年，每天生成阿尔法向量，负值股票做空，正值股票做多。\n- 模拟使用流动性排名前 3000 的美国股票，单只股票最大资金占比 10%。\n- 使用 Delay - 1 数据防止前瞻偏差，阿尔法在子行业内中性化。\n- 时间序列排名算子比较当前收盘价计算的每股收益估计值与过去 40 天的值，股价下降或每股收益估计值上调，比率增加。\n- 40 天代表两个月交易周期，排名算子平滑时间序列排名算子返回值，使输出值在全市场股票中均匀分布。\n- 结果显示夏普比率约 1.9，收益回撤比约 2，换手率约 40%。\n- 该策略在所选市场有不错覆盖，损益在各市值组分布合理，行业资金分布均匀，不同板块夏普比率显示有一定预测性。\n- 可结合分析师提供的其他估计值，如每股销售额，改进该策略以获取公司营收表现更多信息。"
+  },
+  {
+    "title": "video Data Analyst_Data_Value - 什么是每股收益？",
+    "content": "Q: 什么是每股收益？\nA: 每股收益代表公司每股产生的净收入，反映公司盈利能力。其计算方式是将优先股股息分配后的净收入除以一定时期内的平均流通股数。"
+  },
+  {
+    "title": "video Data Analyst_Data_Value - 收盘价计算的每股收益估计值有什么意义？",
+    "content": "Q: 收盘价计算的每股收益估计值有什么意义？\nA: 它代表当前股价下公司未来每股预计利润。数值越高，股票越有吸引力适合买入；数值越低则反之。该值具有前瞻性，可用于生成阿尔法。"
+  },
+  {
+    "title": "video Data Analyst_Data_Value - 实现这个策略使用了哪些算子？",
+    "content": "Q: 实现这个策略使用了哪些算子？\nA: 使用了排名算子和时间序列排名算子。排名算子对股票输入参数在全市场股票中排名，值在 0 到 1 之间；时间序列排名算子将第一个参数值与过去 N 天自身值排名，返回值也在 0 到 1 之间。"
+  },
+  {
+    "title": "video Data Analyst_Data_Value - 回测模拟的时间和股票范围是怎样的？",
+    "content": "Q: 回测模拟的时间和股票范围是怎样的？\nA: 回测模拟运行前五年，使用流动性排名前 3000 的美国股票。单只股票最大资金占比为 10%。"
+  },
+  {
+    "title": "video Data Analyst_Data_Value - 如何防止回测的前瞻偏差？",
+    "content": "Q: 如何防止回测的前瞻偏差？\nA: 使用 Delay - 1 数据来防止前瞻偏差，同时将阿尔法在子行业内进行中性化处理。"
+  },
+  {
+    "title": "video Data Analyst_Data_Value - 时间序列排名算子比较的时间周期是多久？",
+    "content": "Q: 时间序列排名算子比较的时间周期是多久？\nA: 时间序列排名算子比较当前收盘价计算的每股收益估计值与过去 40 天的值，40 天代表两个月交易周期。"
+  },
+  {
+    "title": "video Data Analyst_Data_Value - 策略的主要结果指标有哪些？",
+    "content": "Q: 策略的主要结果指标有哪些？\nA: 策略的主要结果指标包括：夏普比率约 1.9，收益回撤比约 2，换手率约 40%。"
+  },
+  {
+    "title": "video Data Analyst_Data_Value - 该策略在市场中的表现如何？",
+    "content": "Q: 该策略在市场中的表现如何？\nA: 该策略在所选市场有不错覆盖，损益在各市值组分布合理，行业资金分布均匀，不同板块夏普比率显示有一定预测性。"
+  },
+  {
+    "title": "video Data Analyst_Data_Value - 如何改进这个策略？",
+    "content": "Q: 如何改进这个策略？\nA: 可以将每股收益的估计值与分析师提供的其他估计值结合，例如每股销售额，以获取公司营收表现更多信息。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 要点",
+    "content": "- 视频介绍基于情绪数据的指标构建 Alpha 因子，利用三种算子进一步开发，模拟设置“Max stock weight”已更名为“Truncation”。\n- 情绪数据代表投资者对证券未来价格趋势的整体感受，高情绪可能致证券高估，低情绪可能致低估。\n- 社交媒体上投资者对证券的讨论、帖子和评论量决定情绪数据量，投资者活动增强常伴随价格趋势反转。\n- 假设股票情绪高，未来价格可能因高估下跌；情绪低，未来价格可能因低估上涨。\n- 实现使用 rank、time series minimum、time series maximum 三种算子。\n- rank 算子将股票输入参数在全市场股票中排名，赋值在 0 到 1 均匀分布。\n- time series minimum 算子计算前 n 天第一个输入参数的最小值，n 为第二个参数。\n- time series maximum 算子计算前 n 天第一个输入参数的最大值，n 为第二个参数。\n- 回测模拟运行过去五年，为每天生成 Alpha 向量。\n- 股票值为负则做空，为正则做多，模拟使用流动性前 2000 只美国股票。\n- 单只股票最大资金占用为 1%，使用 Delay - 1 数据防止前瞻偏差。\n- Alpha 因子进行市场中性化处理。\n- 整体情绪通过第一个表达式中看涨情绪值减去看跌情绪值计算，结果赋给变量 Y。\n- 用 ts_min 算子计算 Y 前 10 天最小值，用 ts_max 算子计算最大值。\n- 用当前 Y 值减去最小值，再除以 Y 前 10 天最大最小值范围，结果用于衡量整体情绪水平。\n- 对表达式取负后排名实现反转，使高情绪股票中性化后被做空，低情绪股票被做多。\n- 结果显示 Sharpe 约为 1.9，收益回撤比约为 3，换手率约为 45%。\n- 该想法有不错的覆盖度，Alpha 覆盖度随时间增加反映情绪数据覆盖度增加。\n- PnL 在股票市值组间均匀分布，资金在行业间均匀分布。\n- 该想法在各行业有不错的可预测性，可通过不同方式结合价量数据的反转信号来改进。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 视频中基于情绪数据构建 Alpha 因子使用了哪些算子？",
+    "content": "Q: 视频中基于情绪数据构建 Alpha 因子使用了哪些算子？\nA: 使用了三种算子，分别是 rank 算子、time series minimum 算子和 time series maximum 算子。rank 算子用于排名，将输入参数赋值在 0 到 1 均匀分布；后两者分别用于计算前 n 天的最小值和最大值，n 为算子的第二个参数。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 如何根据股票的情绪数据判断其未来价格趋势？",
+    "content": "Q: 如何根据股票的情绪数据判断其未来价格趋势？\nA: 若股票情绪高，因可能过度买入致证券高估，未来价格可能下跌；若情绪低，因可能过度卖出致证券低估，未来价格可能上涨。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 回测模拟的设置是怎样的？",
+    "content": "Q: 回测模拟的设置是怎样的？\nA: 回测模拟运行过去五年，为每天生成 Alpha 向量。使用流动性前 2000 只美国股票，单只股票最大资金占用为 1%，使用 Delay - 1 数据防止前瞻偏差，且 Alpha 因子进行市场中性化处理。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 整体情绪是如何计算的？",
+    "content": "Q: 整体情绪是如何计算的？\nA: 通过第一个表达式，用看涨情绪值减去看跌情绪值得到整体情绪值，并将结果赋给变量 Y。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 如何通过计算结果实现股票的反转操作？",
+    "content": "Q: 如何通过计算结果实现股票的反转操作？\nA: 先用 ts_min 和 ts_max 算子计算 Y 前 10 天的最小和最大值，用当前 Y 值减去最小值再除以最大最小值范围，对该表达式取负后用 rank 算子排名，使高情绪股票中性化后被做空，低情绪股票被做多。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 该策略的绩效指标如何？",
+    "content": "Q: 该策略的绩效指标如何？\nA: Sharpe 约为 1.9，收益回撤比约为 3，换手率约为 45%。Alpha 覆盖度随时间增加，PnL 在股票市值组间、资金在行业间均匀分布，在各行业有不错的可预测性。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 怎样改进这个基于情绪数据构建 Alpha 因子的想法？",
+    "content": "Q: 怎样改进这个基于情绪数据构建 Alpha 因子的想法？\nA: 可以通过不同方式结合价量数据所指示的反转信号，来增强反转信号，进而改进该想法。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - rank 算子的作用是什么？",
+    "content": "Q: rank 算子的作用是什么？\nA: rank 算子将股票输入参数在全市场股票中进行排名，使分配的值在 0 到 1 之间均匀分布，用于后续对股票进行排序操作。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - time series minimum 算子和 time series maximum 算子的参数含义是什么？",
+    "content": "Q: time series minimum 算子和 time series maximum 算子的参数含义是什么？\nA: 这两个算子的第一个参数是要计算的值，第二个参数 n 表示计算前 n 天该值的最小或最大值。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 为什么要使用 Delay - 1 数据？",
+    "content": "Q: 为什么要使用 Delay - 1 数据？\nA: 使用 Delay - 1 数据是为了防止在回测模拟中出现前瞻偏差，确保策略的有效性和可靠性。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 如何通过整体情绪计算结果判断情绪水平？",
+    "content": "Q: 如何通过整体情绪计算结果判断情绪水平？\nA: 若当前值是前 10 天的最大值，表达式返回值为 1；若为最小值，表达式返回值为 0，通过该结果可衡量整体情绪在最大最小值范围内的水平。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 模拟使用的股票范围是什么？",
+    "content": "Q: 模拟使用的股票范围是什么？\nA: 模拟使用的是基于流动性的美国前 2000 只股票。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 单只股票的最大资金占用比例是多少？",
+    "content": "Q: 单只股票的最大资金占用比例是多少？\nA: 单只股票最大资金占用比例为 1%。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 该策略对不同市值股票的 PnL 分布如何？",
+    "content": "Q: 该策略对不同市值股票的 PnL 分布如何？\nA: PnL 在不同股票市值组间均匀分布。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 该策略的资金在不同行业的分布情况怎样？",
+    "content": "Q: 该策略的资金在不同行业的分布情况怎样？\nA: 资金在不同行业间呈现均匀分布的状态。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 如何理解 Alpha 因子进行市场中性化处理？",
+    "content": "Q: 如何理解 Alpha 因子进行市场中性化处理？\nA: 市场中性化处理是为了消除市场整体波动对 Alpha 因子的影响，使策略的收益更纯粹地反映因子本身的有效性。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 情绪数据的来源和重要性是什么？",
+    "content": "Q: 情绪数据的来源和重要性是什么？\nA: 情绪数据来源于社交媒体平台上投资者对证券的讨论、帖子和评论量。其重要性在于增强的投资者活动常伴随价格趋势反转，可用于构建投资策略。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 视频中提到的四个图形结果在哪里可见？",
+    "content": "Q: 视频中提到的四个图形结果在哪里可见？\nA: 视频中从 5:02 开始的四个图形结果（Alpha Coverage, Capital Distribution, PnL by Capitalization and Sharpe by Sector）仅在 BRAIN 平台上对顾问可见。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 模拟设置的名称有什么变化？",
+    "content": "Q: 模拟设置的名称有什么变化？\nA: 模拟设置“Max stock weight”已更名为“Truncation”。"
+  },
+  {
+    "title": "video Data Bullish_Bearish_Indicator - 该策略在不同行业的可预测性如何？",
+    "content": "Q: 该策略在不同行业的可预测性如何？\nA: 通过查看不同行业的 Sharpe 值，表明该策略在各行业有不错的可预测性。"
+  },
+  {
+    "title": "video Data Competitors_Returns - 要点",
+    "content": "- 可基于客户公司回报和竞争对手数量的关系数据构建 Alpha，客户公司回报对标的公司回报有显著影响。\n- 客户公司业务增长（高回报）可能使标的公司因订单增加而营收、利润和回报提高。\n- 公司竞争对手数量指与标的公司业务相似、竞争行业客户收入的公司总数。\n- 竞争对手越多，客户公司股票回报对标的公司影响越小。\n- 假设客户公司股票回报与竞争对手数量之比增长，标的公司股价可能上涨，反之则可能下降。\n- 实现该想法使用组排名运算符和 ArgMin 运算符。\n- 组排名运算符对分组内股票的第二输入参数进行排名，返回值在 0 到 1 之间均匀分布。\n- ArgMin 运算符返回前 N 天输入参数最小值的相对索引，若全为 NaN 则返回 0。\n- 回测模拟运行前五年，每天生成一个 Alpha 向量。\n- 股票值为负则做空，为正则做多。\n- 模拟使用流动性排名前 3000 的美国股票。\n- 单只股票最大持仓资本为 10%。\n- 使用延迟 1 期的数据防止前瞻偏差。\n- Alpha 进行行业中性化处理。\n- ArgMin 运算符计算客户平均回报与公司竞争对手数量之比在过去 15 天的变化并赋予相对索引。\n- 组排名运算符对 ArgMin 运算符输出在子行业内的股票进行排名，输出值在 0 到 1 之间均匀分布。\n- 结果显示夏普比率约为 1.9，回报 - 回撤比约为 3.5，换手率约为 15%。\n- 该策略在所选股票范围内有良好覆盖，PnL 在各市值组分布合理，资本在各行业分布均匀，各行业夏普比率显示有一定预测性。\n- 改进该想法可考虑纳入合作伙伴公司股票回报对标的公司的影响。"
+  },
+  {
+    "title": "video Data Competitors_Returns - 如何基于客户公司回报和竞争对手数量构建 Alpha？",
+    "content": "Q: 如何基于客户公司回报和竞争对手数量构建 Alpha？\nA: 通过分析客户公司回报与标的公司回报关系，以及竞争对手数量对这种关系的影响。使用组排名运算符和 ArgMin 运算符，回测模拟前五年数据生成 Alpha 向量，根据股票值正负进行多空操作。"
+  },
+  {
+    "title": "video Data Competitors_Returns - 客户公司回报对标的公司回报有什么影响？",
+    "content": "Q: 客户公司回报对标的公司回报有什么影响？\nA: 若客户公司业务因高回报而增长，标的公司可能因客户订单增加，营收、利润和回报提高。但竞争对手越多，这种影响越小。"
+  },
+  {
+    "title": "video Data Competitors_Returns - 组排名运算符的作用是什么？",
+    "content": "Q: 组排名运算符的作用是什么？\nA: 组排名运算符对分组内股票的第二输入参数进行排名，返回值在 0 到 1 之间均匀分布，用于在子行业内对股票进行相对排名。"
+  },
+  {
+    "title": "video Data Competitors_Returns - ArgMin 运算符的功能及返回值规则是什么？",
+    "content": "Q: ArgMin 运算符的功能及返回值规则是什么？\nA: ArgMin 运算符返回前 N 天输入参数最小值的相对索引。若当前天是最小值返回 0，前一天是最小值返回 1 等，若前 N 天值全为 NaN 则返回 0。"
+  },
+  {
+    "title": "video Data Competitors_Returns - 回测模拟的参数设置是怎样的？",
+    "content": "Q: 回测模拟的参数设置是怎样的？\nA: 回测模拟运行前五年，使用流动性排名前 3000 的美国股票，单只股票最大持仓资本为 10%，使用延迟 1 期的数据，Alpha 进行行业中性化处理。"
+  },
+  {
+    "title": "video Data Competitors_Returns - 如何根据 Alpha 向量进行交易操作？",
+    "content": "Q: 如何根据 Alpha 向量进行交易操作？\nA: 若股票的 Alpha 向量值为负，则做空该股票；若值为正，则做多该股票。"
+  },
+  {
+    "title": "video Data Competitors_Returns - ArgMin 运算符在策略中如何计算和应用？",
+    "content": "Q: ArgMin 运算符在策略中如何计算和应用？\nA: 计算客户平均回报与公司竞争对手数量之比在过去 15 天的变化，赋予相对索引。比值增加时，返回最小值的高索引，分配更多资本给股票，反之则减少。"
+  },
+  {
+    "title": "video Data Competitors_Returns - 该策略的表现指标如何？",
+    "content": "Q: 该策略的表现指标如何？\nA: 夏普比率约为 1.9，回报 - 回撤比约为 3.5，换手率约为 15%。在所选股票范围内有良好覆盖，PnL 在各市值组分布合理，资本在各行业分布均匀，各行业有一定预测性。"
+  },
+  {
+    "title": "video Data Competitors_Returns - 怎样改进这个构建 Alpha 的策略？",
+    "content": "Q: 怎样改进这个构建 Alpha 的策略？\nA: 可考虑纳入合作伙伴公司股票回报对标的公司的影响，因为合作伙伴在公司日常业务活动中也很重要。"
+  },
+  {
+    "title": "video Data Competitors_Returns - 为什么要使用延迟 1 期的数据？",
+    "content": "Q: 为什么要使用延迟 1 期的数据？\nA: 使用延迟 1 期的数据是为了防止前瞻偏差，确保策略在实际应用中基于历史可获取的数据进行决策。"
+  },
+  {
+    "title": "video Data Competitors_Returns - 单只股票最大持仓资本设置为 10% 有什么作用？",
+    "content": "Q: 单只股票最大持仓资本设置为 10% 有什么作用？\nA: 限制单只股票最大持仓资本为 10% 可以控制风险，避免因单只股票波动过大对整体组合造成严重影响。"
+  },
+  {
+    "title": "video Data Competitors_Returns - 行业中性化处理对 Alpha 有什么意义？",
+    "content": "Q: 行业中性化处理对 Alpha 有什么意义？\nA: 行业中性化处理可以消除行业因素对 Alpha 的影响，使策略更聚焦于公司自身基于客户回报和竞争对手数量的特征，提高策略的稳定性和有效性。"
+  },
+  {
+    "title": "video Data Competitors_Returns - 组排名运算符和 ArgMin 运算符在策略中的先后顺序是怎样的？",
+    "content": "Q: 组排名运算符和 ArgMin 运算符在策略中的先后顺序是怎样的？\nA: 先使用 ArgMin 运算符计算客户平均回报与竞争对手数量之比的变化并赋予索引，再使用组排名运算符对 ArgMin 运算符的输出在子行业内进行排名。"
+  },
+  {
+    "title": "video Data Competitors_Returns - 该策略所选股票范围是如何确定的？",
+    "content": "Q: 该策略所选股票范围是如何确定的？\nA: 选择流动性排名前 3000 的美国股票，这样可以保证所选股票具有较好的交易流动性，便于策略的实际执行。"
+  },
+  {
+    "title": "video Data Competitors_Returns - 夏普比率、回报 - 回撤比和换手率的含义是什么？",
+    "content": "Q: 夏普比率、回报 - 回撤比和换手率的含义是什么？\nA: 夏普比率衡量策略在承担单位风险时获得的超额回报；回报 - 回撤比反映策略回报与最大回撤的关系；换手率表示策略在一定时间内的交易频繁程度。"
+  },
+  {
+    "title": "video Data Competitors_Returns - 如何判断该策略在不同市值组和行业的表现？",
+    "content": "Q: 如何判断该策略在不同市值组和行业的表现？\nA: 通过观察 PnL 在各市值组的分布情况判断在不同市值组的表现，查看资本在各行业的分布情况以及各行业的夏普比率判断在不同行业的表现。"
+  },
+  {
+    "title": "video Data Customer_Sentiment_Data - 要点",
+    "content": "- 可基于公司客户数量和社交媒体产生的情绪量开发阿尔法策略。\n- 公司客户数量指公司产品和服务的不同终端用户总数，客户也可是上市公司。\n- 社会情绪量指公司在社交媒体上被讨论或发布的程度，反映人们或投资者对公司业务活动或股票的兴趣水平。\n- 需用公司客户数量对社会情绪量进行归一化处理。\n- 假设：若每位客户的社会情绪量增加，投资者对公司的兴趣增加，公司股价可能上涨，反之亦然。\n- 策略实现使用时间序列排名运算符，该运算符将第一个参数的当前值相对于其前 N 天的值进行排名，N 为第二个参数，返回值在 0 到 1 之间。\n- 回测模拟运行前五年，为每天生成一个阿尔法向量。\n- 若股票值为负则做空，正值则做多，模拟使用流动性排名前 3000 的美国股票。\n- 任何股票的最大资本占比为 1%，使用延迟 1 的数据防止前瞻偏差，阿尔法在市场上中性化。\n- 时间序列排名运算符衡量每位客户的社会情绪量在过去 60 天的趋势，值高表示情绪量增加，值低表示减少，该值作为股票权重对应资本分配。\n- 策略夏普比率约为 1.9，收益回撤比约为 4，换手率约为 30%。\n- 策略在所选股票池中覆盖良好，但因关系数据和情绪数据并非所有股票随时可用，存在覆盖振荡，在流动性较差的股票池中更明显。\n- 不同市值的损益表现良好，资本在各行业均匀分布，不同板块的夏普比率也不错。\n- 改进策略的潜在方法包括考虑特定时间股票的情绪是积极还是消极。\n- 视频中 03:58 开始的四个图形结果（阿尔法覆盖、资本分配、按市值的损益和按板块的夏普比率）仅咨询顾问可在 BRAIN 平台查看。\n- 模拟设置“最大股票权重”已更名为“截断”。"
+  },
+  {
+    "title": "video Data Customer_Sentiment_Data - 如何基于公司客户数量和社交媒体情绪量开发阿尔法策略？",
+    "content": "Q: 如何基于公司客户数量和社交媒体情绪量开发阿尔法策略？\nA: 先明确客户数量和社会情绪量的含义，对社会情绪量用客户数量归一化。使用时间序列排名运算符，回测前五年生成阿尔法向量，根据股票值正负做多或做空，使用流动性前 3000 的美国股票，控制最大资本占比，防止前瞻偏差并使阿尔法市场中性化。"
+  },
+  {
+    "title": "video Data Customer_Sentiment_Data - 公司客户数量和社会情绪量分别代表什么？",
+    "content": "Q: 公司客户数量和社会情绪量分别代表什么？\nA: 公司客户数量是公司产品和服务的不同终端用户总数，客户也可是上市公司。社会情绪量是公司在社交媒体上被讨论或发布的程度，反映人们或投资者对公司业务或股票的兴趣。"
+  },
+  {
+    "title": "video Data Customer_Sentiment_Data - 为什么要对社会情绪量进行归一化处理？",
+    "content": "Q: 为什么要对社会情绪量进行归一化处理？\nA: 因为随着公司客户数量的增加，社会情绪量也会增加，所以需要用公司客户数量对社会情绪量进行归一化，以便更准确地分析投资者对公司的兴趣。"
+  },
+  {
+    "title": "video Data Customer_Sentiment_Data - 时间序列排名运算符的作用是什么？",
+    "content": "Q: 时间序列排名运算符的作用是什么？\nA: 该运算符将第一个参数的当前值相对于其前 N 天的值进行排名，N 为第二个参数，返回值在 0 到 1 之间。它用于衡量每位客户的社会情绪量在过去 60 天的趋势，其值作为股票权重对应资本分配。"
+  },
+  {
+    "title": "video Data Customer_Sentiment_Data - 回测模拟的具体设置是怎样的？",
+    "content": "Q: 回测模拟的具体设置是怎样的？\nA: 回测模拟运行前五年，为每天生成一个阿尔法向量。使用流动性排名前 3000 的美国股票，任何股票的最大资本占比为 1%，使用延迟 1 的数据防止前瞻偏差，阿尔法在市场上中性化。"
+  },
+  {
+    "title": "video Data Customer_Sentiment_Data - 如何根据阿尔法向量进行交易操作？",
+    "content": "Q: 如何根据阿尔法向量进行交易操作？\nA: 如果股票的阿尔法向量值为负，则做空该股票；如果值为正，则做多该股票。"
+  },
+  {
+    "title": "video Data Customer_Sentiment_Data - 该策略的绩效指标如何？",
+    "content": "Q: 该策略的绩效指标如何？\nA: 夏普比率约为 1.9，收益回撤比约为 4，换手率约为 30%。在所选股票池中覆盖良好，不同市值的损益表现良好，资本在各行业均匀分布，不同板块的夏普比率也不错。"
+  },
+  {
+    "title": "video Data Customer_Sentiment_Data - 策略覆盖为什么会有振荡？",
+    "content": "Q: 策略覆盖为什么会有振荡？\nA: 因为关系数据和情绪数据并非所有股票在给定时间都可用，这种情况在流动性较差的股票池中更明显，所以会出现覆盖振荡。"
+  },
+  {
+    "title": "video Data Customer_Sentiment_Data - 如何改进这个阿尔法策略？",
+    "content": "Q: 如何改进这个阿尔法策略？\nA: 潜在方法包括考虑特定时间股票的情绪是积极还是消极，可通过使用不同种类的数据字段来实现。"
+  },
+  {
+    "title": "video Data Customer_Sentiment_Data - 视频中特定图形结果哪些人能查看？",
+    "content": "Q: 视频中特定图形结果哪些人能查看？\nA: 视频中 03:58 开始的四个图形结果（阿尔法覆盖、资本分配、按市值的损益和按板块的夏普比率）仅咨询顾问可在 BRAIN 平台查看。"
+  },
+  {
+    "title": "video Data Customer_Sentiment_Data - 模拟设置有什么变化？",
+    "content": "Q: 模拟设置有什么变化？\nA: 模拟设置“最大股票权重”已更名为“截断”。"
+  },
+  {
+    "title": "video Data Delta_in_Financial_Ratios - 要点",
+    "content": "- 视频展示如何利用分析师预测的财务比率（如每股收益 EPS 和市盈率 P/E）变化开发阿尔法策略。\n- 每股收益 EPS 是公司在给定时期内为每股流通股赚取的净收益，净收益在支付优先股股息后计算。\n- 估计每股收益是分析师对公司每股收益预测的共识，通常针对下一季度、本财年或下一财年构建。\n- 收盘价除以估计每股收益得到领先市盈率 P/E 比率，该比率表示投资者为公司每单位估计收益支付的价格，也叫溢价。\n- 市盈率本质上是均值回归比率，策略通过做多前五天领先 P/E 比率下降的股票，做空上升的股票捕捉每周均值回归元素。\n- 策略实现使用排名运算符和 delta 运算符，排名运算符将股票输入参数在所有股票中排名，值均匀分布在 0 到 1 之间；delta 运算符计算第一个参数当前值与 n 天前值的差值。\n- 回测模拟运行过去五年，为每天生成阿尔法向量，负值股票做空，正值股票做多。\n- 模拟使用流动性排名前 3000 的美国股票，单只股票最大资本占比 1%。\n- 使用延迟 1 期的数据防止前瞻性偏差，阿尔法在行业内中性化。\n- 表达式中 delta 运算符计算今日和五天前领先 P/E 比率的差值，负号实现反转思路。\n- 策略的夏普比率约为 1.8，收益回撤比约为 2，换手率约为 40%。\n- 策略在所选股票池中覆盖良好，损益在不同市值组均匀分布，资本在各行业均匀分布，在不同板块有较好的预测性。\n- 可通过纳入每股收益估计的离散度和成交量数据进一步改进策略。\n- 视频中 04:12 开始的四个图形结果（阿尔法覆盖、资本分布、按市值的损益和按板块的夏普比率）仅对 BRAIN 平台的顾问可见。\n- 模拟设置“最大股票权重”已重命名为“截断”。"
+  },
+  {
+    "title": "video Data Delta_in_Financial_Ratios - 什么是每股收益（EPS）？",
+    "content": "Q: 什么是每股收益（EPS）？\nA: 每股收益是公司在给定时期内为每股流通股赚取的净收益，净收益是在公司支付优先股股息后计算得出的。"
+  },
+  {
+    "title": "video Data Delta_in_Financial_Ratios - 估计每股收益是如何得到的？",
+    "content": "Q: 估计每股收益是如何得到的？\nA: 估计每股收益是分析师对公司每股收益预测的共识，这些估计通常是针对下一季度、本财年或下一财年构建的。"
+  },
+  {
+    "title": "video Data Delta_in_Financial_Ratios - 什么是领先市盈率（P/E）比率？",
+    "content": "Q: 什么是领先市盈率（P/E）比率？\nA: 领先市盈率比率是收盘价除以估计每股收益得到的结果，它表示投资者为公司每单位估计收益支付的价格，也被称为溢价，因其使用了未来时期的预期收益。"
+  },
+  {
+    "title": "video Data Delta_in_Financial_Ratios - 如何利用市盈率进行策略构建？",
+    "content": "Q: 如何利用市盈率进行策略构建？\nA: 由于市盈率是均值回归比率，可通过做多前五天领先 P/E 比率下降的股票，做空上升的股票来捕捉每周的均值回归元素。"
+  },
+  {
+    "title": "video Data Delta_in_Financial_Ratios - 策略实现使用了哪些运算符，分别有什么作用？",
+    "content": "Q: 策略实现使用了哪些运算符，分别有什么作用？\nA: 使用了排名运算符和 delta 运算符。排名运算符将股票输入参数在所有股票中排名，使分配的值在 0 到 1 之间均匀分布；delta 运算符计算第一个参数当前值与 n 天前值的差值。"
+  },
+  {
+    "title": "video Data Delta_in_Financial_Ratios - 回测模拟的设置是怎样的？",
+    "content": "Q: 回测模拟的设置是怎样的？\nA: 回测模拟运行过去五年，使用流动性排名前 3000 的美国股票，单只股票最大资本占比 1%，使用延迟 1 期的数据防止前瞻性偏差，阿尔法在行业内中性化。"
+  },
+  {
+    "title": "video Data Delta_in_Financial_Ratios - 表达式中负号在 delta 运算符前的作用是什么？",
+    "content": "Q: 表达式中负号在 delta 运算符前的作用是什么？\nA: 负号用于实现反转思路，即让前五天领先 P/E 比率上升的股票输出为负，下降的股票输出为正。"
+  },
+  {
+    "title": "video Data Delta_in_Financial_Ratios - 该策略的绩效参数如何？",
+    "content": "Q: 该策略的绩效参数如何？\nA: 策略的夏普比率约为 1.8，收益回撤比约为 2，换手率约为 40%，在所选股票池中覆盖良好，损益和资本分布均匀，在不同板块有较好预测性。"
+  },
+  {
+    "title": "video Data Delta_in_Financial_Ratios - 如何进一步改进这个策略？",
+    "content": "Q: 如何进一步改进这个策略？\nA: 可以通过纳入每股收益估计的离散度和成交量数据，来更好地捕捉比率的均值回归模式，从而改进策略。"
+  },
+  {
+    "title": "video Data Delta_in_Financial_Ratios - 视频中特定图形结果哪些人可见？",
+    "content": "Q: 视频中特定图形结果哪些人可见？\nA: 视频中从 04:12 开始的四个图形结果（Alpha Coverage、Capital Distribution、PnL by Capitalization 和 Sharpe by Sector）仅对 BRAIN 平台的顾问可见。"
+  },
+  {
+    "title": "video Data Delta_in_Financial_Ratios - 模拟设置中的“Max stock weight”有什么变化？",
+    "content": "Q: 模拟设置中的“Max stock weight”有什么变化？\nA: 模拟设置“Max stock weight”已被重命名为“Truncation”。"
+  },
+  {
+    "title": "video Data Event_Indicator - 要点",
+    "content": "- 视频介绍基于情绪数据量分析数据发现事件，构建阿尔法因子利用公司事件获利，模拟设置“Max stock weight”已更名为“Truncation”\n- 利用社交媒体情绪数据构建捕捉事件、对股票持仓的阿尔法因子\n- 社交媒体情绪数据量代表平台上讨论和帖子活动量，值越高活动越多，公司重大事件前后常出现高活动量\n- 社交媒体情绪值是对社交媒体情绪的归一化值，值越高为牛市情绪，越低为熊市情绪\n- 假设：若某股票当前社交媒体情绪数据量高于自身及其他股票，表明有事件发生\n- 比较近期社交媒体情绪值与过去季度最大情绪值，为比值高的股票分配更多资金，比值低的股票分配较少资金\n- 实现该想法使用六个算子：排名、分组排名、时间序列排名、条件、求和、时间序列最大值算子\n- 回测模拟运行过去五年，每天生成阿尔法向量，负值股票做空，正值股票做多\n- 模拟使用流动性排名前3000的美国股票，单只股票最大资金占比10%，使用延迟一天的数据防止前瞻偏差，阿尔法因子进行市场中性化处理\n- 社交媒体情绪数据量过去60天的时间序列排名反映过去季度情绪数据量趋势，排名算子将其输出在0到1之间均匀分布\n- 用条件算子识别情绪数据量高的股票，用近期情绪值与过去60天最大值的比值持仓，该比值代表股票近期情绪强度\n- 对该比值按子行业分组排名，为子行业内所有股票返回0到1之间均匀分布的权重\n- 结果显示夏普比率约2.2，收益回撤比约2.5，换手率约25%\n- 该想法有不错的覆盖率，因情绪数据并非所有股票随时可用，覆盖率会有波动\n- 损益在各市值组均匀分布，表明阿尔法因子表现分散，资金在各行业均匀分布，各行业夏普比率不错\n- 可通过为事件条件的假情况指定基于数据的持仓，以及纳入其他情绪数据字段信息来改进该想法"
+  },
+  {
+    "title": "video Data Event_Indicator - 视频中构建阿尔法因子利用了什么数据？",
+    "content": "Q: 视频中构建阿尔法因子利用了什么数据？\nA: 构建阿尔法因子利用了社交媒体的情绪数据，包括情绪数据量和情绪值，情绪数据量代表平台讨论和帖子活动量，情绪值是对情绪的归一化值。"
+  },
+  {
+    "title": "video Data Event_Indicator - 如何根据社交媒体情绪数据判断事件是否发生？",
+    "content": "Q: 如何根据社交媒体情绪数据判断事件是否发生？\nA: 若某股票当前社交媒体情绪数据量高于自身及其他股票，就表明有事件发生。同时结合近期社交媒体情绪值与过去季度最大情绪值的比较来持仓。"
+  },
+  {
+    "title": "video Data Event_Indicator - 实现构建阿尔法因子的想法使用了哪些算子？",
+    "content": "Q: 实现构建阿尔法因子的想法使用了哪些算子？\nA: 使用了六个算子，分别是排名、分组排名、时间序列排名、条件、求和、时间序列最大值算子，各算子有不同的功能和计算方式。"
+  },
+  {
+    "title": "video Data Event_Indicator - 回测模拟的参数设置是怎样的？",
+    "content": "Q: 回测模拟的参数设置是怎样的？\nA: 回测模拟运行过去五年，使用流动性排名前3000的美国股票，单只股票最大资金占比10%，使用延迟一天的数据防止前瞻偏差，阿尔法因子进行市场中性化处理。"
+  },
+  {
+    "title": "video Data Event_Indicator - 如何根据情绪数据量和情绪值为股票分配资金？",
+    "content": "Q: 如何根据情绪数据量和情绪值为股票分配资金？\nA: 比较近期社交媒体情绪值与过去60天最大情绪值，为比值高、表明牛市情绪的股票分配更多资金，比值低、表明熊市情绪的股票分配较少资金。"
+  },
+  {
+    "title": "video Data Event_Indicator - 构建阿尔法因子的结果指标如何？",
+    "content": "Q: 构建阿尔法因子的结果指标如何？\nA: 结果显示夏普比率约2.2，收益回撤比约2.5，换手率约25%，损益在各市值组均匀分布，资金在各行业均匀分布，各行业夏普比率不错。"
+  },
+  {
+    "title": "video Data Event_Indicator - 构建阿尔法因子的覆盖率有什么特点？",
+    "content": "Q: 构建阿尔法因子的覆盖率有什么特点？\nA: 该想法有不错的覆盖率，但因情绪数据并非所有股票随时可用，覆盖率会出现波动。"
+  },
+  {
+    "title": "video Data Event_Indicator - 怎样改进构建阿尔法因子的想法？",
+    "content": "Q: 怎样改进构建阿尔法因子的想法？\nA: 可以通过为事件条件的假情况指定基于数据的持仓，以及纳入其他情绪数据字段的信息来进一步增强信号，改进该想法。"
+  },
+  {
+    "title": "video Data Event_Indicator - 排名算子的作用是什么？",
+    "content": "Q: 排名算子的作用是什么？\nA: 排名算子将股票的输入参数在所有股票中进行排名，使分配的值在0到1之间均匀分布。"
+  },
+  {
+    "title": "video Data Event_Indicator - 分组排名算子如何工作？",
+    "content": "Q: 分组排名算子如何工作？\nA: 分组排名算子将股票的第二个输入参数在作为第一个参数提供的分组内的所有股票中进行排名，返回值在0到1之间均匀分布。"
+  },
+  {
+    "title": "video Data Event_Indicator - 时间序列排名算子的计算方式是怎样的？",
+    "content": "Q: 时间序列排名算子的计算方式是怎样的？\nA: 时间序列排名算子将第一个参数的当前值相对于其前N天的值进行排名，N为第二个参数，返回值在0到1之间。"
+  },
+  {
+    "title": "video Data Event_Indicator - 条件算子的功能是什么？",
+    "content": "Q: 条件算子的功能是什么？\nA: 条件算子是“if else算子”，若条件为真，阿尔法等于表达式一，否则等于表达式二。"
+  },
+  {
+    "title": "video Data Event_Indicator - 求和算子主要用于什么？",
+    "content": "Q: 求和算子主要用于什么？\nA: 求和算子将输入参数值在前n天进行求和，n为第二个参数，主要用于计算过去n天数据的简单平均值。"
+  },
+  {
+    "title": "video Data Event_Indicator - 时间序列最大值算子的作用是什么？",
+    "content": "Q: 时间序列最大值算子的作用是什么？\nA: 时间序列最大值算子返回第一个输入参数在前n天观察到的最大值，n为第二个参数。"
+  },
+  {
+    "title": "video Data Event_Indicator - 如何利用社交媒体情绪数据量判断股票的情绪趋势？",
+    "content": "Q: 如何利用社交媒体情绪数据量判断股票的情绪趋势？\nA: 社交媒体情绪数据量过去60天的时间序列排名可以反映过去季度情绪数据量趋势，排名算子将其输出在0到1之间均匀分布，可辅助判断趋势。"
+  },
+  {
+    "title": "video Data Event_Indicator - 怎样根据近期情绪值与过去60天最大值的比值持仓？",
+    "content": "Q: 怎样根据近期情绪值与过去60天最大值的比值持仓？\nA: 用条件算子识别情绪数据量高的股票，对于这些股票，使用该比值来持仓，该比值代表股票近期情绪强度。"
+  },
+  {
+    "title": "video Data Event_Indicator - 对比值进行分组排名有什么意义？",
+    "content": "Q: 对比值进行分组排名有什么意义？\nA: 对近期情绪值与过去60天最大值的比值按子行业分组排名，能为子行业内所有股票返回0到1之间均匀分布的权重。"
+  },
+  {
+    "title": "video Data Event_Indicator - 模拟使用的股票范围是怎样的？",
+    "content": "Q: 模拟使用的股票范围是怎样的？\nA: 模拟使用的是基于流动性排名的美国前3000只股票。"
+  },
+  {
+    "title": "video Data Event_Indicator - 为什么要使用延迟一天的数据？",
+    "content": "Q: 为什么要使用延迟一天的数据？\nA: 使用延迟一天的数据是为了防止任何前瞻偏差，保证数据的客观性和模拟的准确性。"
+  },
+  {
+    "title": "video Data Event_Indicator - 阿尔法因子进行市场中性化处理有什么作用？",
+    "content": "Q: 阿尔法因子进行市场中性化处理有什么作用？\nA: 阿尔法因子进行市场中性化处理可以减少市场整体波动对因子表现的影响，更准确地评估因子的选股能力。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 要点",
+    "content": "- 结合基本面数据（如每股销售额）和价格成交量数据可强化阿尔法因子，还可使用多种运算符进一步开发阿尔法因子。\n- 可将基本面数据作为筛选器，对基于价格成交量的信号进行股票持仓操作。\n- 每股销售额（也叫每股收益）计算一段时间（通常12个月）内每股赚取的总收入，通过财年总收入除以该财年流通股加权平均数得出。\n- 每股销售额比率用于对比公司股价评估其业务活动，比率越高公司越活跃。\n- 假设公司每股销售额高于上次报告值，股价会有上升势头，否则股价可能均值回归。\n- 实现该想法使用四个运算符：排名运算符、差值运算符、条件运算符和最后不同值运算符。\n- 排名运算符将股票输入参数在所有股票中排名，赋值在0到1之间均匀分布。\n- 差值运算符计算第一个参数当前值与N天前值的差值，N为第二个参数，数据值随时间增加返回正值，减少返回负值。\n- 条件运算符即“if else”运算符，条件为真时阿尔法等于表达式1，否则等于表达式2。\n- 最后不同值运算符返回输入参数与当前值不同的最近值，对查找更新不频繁的数据（如基本面数据和分析师数据）有用。\n- 回测模拟运行过去五年，每天生成一个阿尔法向量，股票值为负则做空，为正则做多。\n- 模拟使用流动性排名前3000的美国股票，单只股票最大持仓资金为1%。\n- 使用Delay - 1数据防止前瞻偏差，阿尔法在子行业内中性化。\n- 条件运算符检查公司每股销售额是否高于其最后不同值，满足条件则赋予股票权重1，表示强烈做多，不满足则使用周反转信号并排名。\n- 结果显示夏普比率约为2，收益回撤比约为2，换手率约为40%。\n- 该想法在选定范围内有不错的覆盖度，但因基本面数据按季度更新且并非所有股票都有数据，会有覆盖度波动。\n- 不同市值组的盈亏表现良好，各行业资金分布均匀，不同板块的夏普比率显示该想法在各板块有一定可预测性。\n- 可通过设定条件比较每股销售额与最后不同值的大小，以及采用更有创意的方式根据基本面或价格成交量数据分配股票权重来改进该想法。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 如何结合基本面数据和价格成交量数据强化阿尔法因子？",
+    "content": "Q: 如何结合基本面数据和价格成交量数据强化阿尔法因子？\nA: 可将基本面数据（如每股销售额）作为筛选器，对基于价格成交量的信号进行股票持仓操作。还可使用排名、差值、条件和最后不同值等运算符进一步开发阿尔法因子。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 每股销售额是如何计算的？",
+    "content": "Q: 每股销售额是如何计算的？\nA: 每股销售额计算一段时间（通常12个月）内每股赚取的总收入，通过财年总收入除以该财年流通股加权平均数得出。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 每股销售额比率有什么作用？",
+    "content": "Q: 每股销售额比率有什么作用？\nA: 用于对比公司股价评估其业务活动，比率越高，表明公司业务越活跃，投资者可能对销售数字增加的公司有积极反应，推动股价上涨。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 实现结合基本面和价格成交量数据的想法使用了哪些运算符？",
+    "content": "Q: 实现结合基本面和价格成交量数据的想法使用了哪些运算符？\nA: 使用了四个运算符，分别是排名运算符、差值运算符、条件运算符和最后不同值运算符。排名运算符将股票输入参数排名；差值运算符计算当前值与N天前值的差值；条件运算符是“if else”逻辑；最后不同值运算符返回与当前值不同的最近值。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 回测模拟的设置是怎样的？",
+    "content": "Q: 回测模拟的设置是怎样的？\nA: 回测模拟运行过去五年，每天生成一个阿尔法向量。使用流动性前3000的美国股票，单只股票最大持仓资金为1%，采用Delay - 1数据防止前瞻偏差，阿尔法在子行业内中性化。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 如何根据条件运算符对股票赋值？",
+    "content": "Q: 如何根据条件运算符对股票赋值？\nA: 条件运算符检查公司每股销售额是否高于其最后不同值，满足条件则赋予股票权重1，表示强烈做多；不满足则使用周反转信号并排名，使输出值在0到1之间均匀分布。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 该策略的回测结果如何？",
+    "content": "Q: 该策略的回测结果如何？\nA: 夏普比率约为2，收益回撤比约为2，换手率约为40%。在选定范围内有不错覆盖度，不同市值组盈亏表现良好，各行业资金分布均匀，各板块有一定可预测性。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 如何改进这个结合数据的想法？",
+    "content": "Q: 如何改进这个结合数据的想法？\nA: 可设定条件比较每股销售额与最后不同值的大小，还可采用更有创意的方式根据基本面或价格成交量数据分配股票权重，而非固定赋予权重1。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 排名运算符的作用是什么？",
+    "content": "Q: 排名运算符的作用是什么？\nA: 排名运算符将股票的输入参数在所有股票中进行排名，使得分配的值在0到1之间均匀分布。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 差值运算符的计算逻辑是怎样的？",
+    "content": "Q: 差值运算符的计算逻辑是怎样的？\nA: 差值运算符计算第一个参数当前值与N天前值的差值，N是第二个参数。若数据值随时间增加，返回正值；若减少，返回负值。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 条件运算符的具体规则是什么？",
+    "content": "Q: 条件运算符的具体规则是什么？\nA: 条件运算符即“if else”运算符，当条件为真时，阿尔法等于表达式1；当条件为假时，阿尔法等于表达式2。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 最后不同值运算符有什么用途？",
+    "content": "Q: 最后不同值运算符有什么用途？\nA: 最后不同值运算符返回输入参数与当前值不同的最近值，对于查找更新不频繁的数据，如基本面数据和分析师数据非常有用。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 为什么使用每股销售额作为基本面筛选指标？",
+    "content": "Q: 为什么使用每股销售额作为基本面筛选指标？\nA: 因为投资者通常对公司的销售数字感兴趣，如果公司每股销售额增加，投资者可能会有积极反应，从而推动股票价格上涨。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 模拟中使用Delay - 1数据的目的是什么？",
+    "content": "Q: 模拟中使用Delay - 1数据的目的是什么？\nA: 使用Delay - 1数据是为了防止任何前瞻偏差，确保在回测模拟中使用的是当时实际可获得的数据。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 阿尔法在子行业内中性化有什么作用？",
+    "content": "Q: 阿尔法在子行业内中性化有什么作用？\nA: 阿尔法在子行业内中性化可以减少子行业因素对策略表现的影响，使策略更聚焦于股票自身的特征和信号，提高策略的稳定性和有效性。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 该策略的持仓规则是怎样的？",
+    "content": "Q: 该策略的持仓规则是怎样的？\nA: 如果股票的阿尔法值为负，则做空该股票；如果阿尔法值为正，则做多该股票。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 为什么模拟使用流动性前3000的美国股票？",
+    "content": "Q: 为什么模拟使用流动性前3000的美国股票？\nA: 流动性好的股票交易成本相对较低，更易于买卖操作。选择前3000的美国股票可以保证样本具有一定的代表性和可操作性。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 单只股票最大持仓资金为1%有什么意义？",
+    "content": "Q: 单只股票最大持仓资金为1%有什么意义？\nA: 限制单只股票最大持仓资金为1%可以分散风险，避免因单只股票的大幅波动对整个投资组合造成过大影响，提高投资组合的稳定性。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 策略覆盖度出现振荡的原因是什么？",
+    "content": "Q: 策略覆盖度出现振荡的原因是什么？\nA: 策略覆盖度出现振荡是因为基本面数据按季度更新，且在给定时间并非所有股票都有可用的基本面数据。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 该策略在不同市值组的表现如何？",
+    "content": "Q: 该策略在不同市值组的表现如何？\nA: 该策略在不同市值组的盈亏表现良好，说明其业绩来源于各种不同的股权市值，具有一定的普适性。"
+  },
+  {
+    "title": "video Data Fundamental_Data_Base_Data - 该策略在各行业的资金分布情况怎样？",
+    "content": "Q: 该策略在各行业的资金分布情况怎样？\nA: 该策略在各行业的资金分布是均匀的，这有助于分散行业风险，避免因个别行业的波动对整个投资组合产生较大冲击。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 要点",
+    "content": "- 该视频展示如何基于存货占总资产比例和存货周转率生成阿尔法策略想法。\n- <est_tot_assets> 和 <est_tot_goodwill> 数据字段仅顾问可用，用户可用 <assets> 和 <goodwill> 替代。\n- 视频中 5:41 开始的四个图形结果仅顾问可在 BRAIN 平台查看。\n- 模拟设置 “Max stock weight” 已更名为 “Truncation”。\n- 分析存货价值与总资产的比率很重要，该比率高可能导致公司现金流问题或更高费用。\n- 商誉是与公司相关但未记录在资产负债表上的价值，计算时从总资产估计中移除商誉。\n- 存货周转率衡量公司销售和更换存货的速度，计算公式为销售除以平均存货，平均存货为（期初存货 + 期末存货）÷ 2。\n- 存货与调整后总资产比率增加可能导致公司效率低下和股价表现不佳，存货周转率增加可缓解此影响。\n- 实现策略使用排名运算符和时间序列排名运算符。\n- 排名运算符将股票输入参数在所有股票中排名，值分布在 0 到 1 之间。\n- 时间序列排名运算符将第一个参数值与过去 10 天自身值排名，值分布在 0 到 1 之间。\n- 回测模拟运行前五年，为每天生成阿尔法向量，负值股票做空，正值股票做多。\n- 模拟使用流动性排名前 3000 的美国股票，单只股票最大资本占比 1%。\n- 使用延迟 1 的数据防止前瞻偏差，阿尔法在行业内中性化。\n- 通过时间序列排名运算符处理存货与调整后总资产比率和存货周转率，再用排名运算符平滑，最后将两个表达式相乘得到每只股票的综合输出。\n- 第一个表达式排名输出小于 0.5 的公司做多，反之做空。\n- 用第二个表达式强化信号，存货与总资产比率下降且存货周转率上升的公司分配更多资本。\n- 策略夏普比率约 1.7，收益回撤比约 3，换手率约 15%。\n- 策略覆盖情况较好，但因分析师和基本面数据更新不频繁存在覆盖振荡。\n- 损益在各市值组股票中均匀分布且分散，资本在各行业分布均匀，策略在不同行业有一定预测性。\n- 改进策略的方法包括研究公司经营现金流和添加其他分析师数据。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 生成阿尔法策略想法基于哪些指标？",
+    "content": "Q: 生成阿尔法策略想法基于哪些指标？\nA: 基于存货占总资产的比例以及存货周转率。通过分析这两个指标来构建策略，评估公司运营情况和股价表现。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 哪些数据字段用户不能用，可用什么替代？",
+    "content": "Q: 哪些数据字段用户不能用，可用什么替代？\nA: <est_tot_assets> 和 <est_tot_goodwill> 数据字段用户不能用，用户可以使用 <assets> 和 <goodwill> 这两个数据字段替代。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 视频中特定图形结果哪些人能查看？",
+    "content": "Q: 视频中特定图形结果哪些人能查看？\nA: 视频中 5:41 开始的四个图形结果（Alpha Coverage、Capital Distribution、PnL by Capitalization 和 Sharpe by Sector），仅顾问可在 BRAIN 平台查看。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 模拟设置 “Max stock weight” 有什么变化？",
+    "content": "Q: 模拟设置 “Max stock weight” 有什么变化？\nA: 模拟设置 “Max stock weight” 已更名为 “Truncation”，在进行相关模拟时需注意名称的变更。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 为什么要分析存货价值与总资产的比率？",
+    "content": "Q: 为什么要分析存货价值与总资产的比率？\nA: 因为该比率较高时，可能会给公司带来现金流问题，还会因存货持有成本导致更高的费用，影响公司运营状况。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 计算时为什么要从总资产估计中移除商誉？",
+    "content": "Q: 计算时为什么要从总资产估计中移除商誉？\nA: 商誉是无形资产，不直接用于构建企业存货，且其价值不常进行减值测试，与总资产的关系可能被操纵，所以要移除。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 存货周转率如何计算？",
+    "content": "Q: 存货周转率如何计算？\nA: 存货周转率计算公式为销售除以平均存货，其中平均存货 =（期初存货 + 期末存货）÷ 2，该指标衡量公司销售和更换存货的速度。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 存货与调整后总资产比率和存货周转率对公司有什么影响？",
+    "content": "Q: 存货与调整后总资产比率和存货周转率对公司有什么影响？\nA: 存货与调整后总资产比率增加，可能导致公司效率低下和股价表现不佳；若存货周转率同时增加，可缓解前者带来的不利影响。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 实现策略使用了哪些运算符？",
+    "content": "Q: 实现策略使用了哪些运算符？\nA: 使用了排名运算符和时间序列排名运算符。排名运算符将股票输入参数在所有股票中排名，值分布在 0 到 1 之间；时间序列排名运算符将第一个参数值与过去 10 天自身值排名，值也分布在 0 到 1 之间。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 回测模拟的时间和范围是怎样的？",
+    "content": "Q: 回测模拟的时间和范围是怎样的？\nA: 回测模拟运行前五年，使用流动性排名前 3000 的美国股票，为每天生成阿尔法向量，负值股票做空，正值股票做多。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 模拟时单只股票的资本限制是多少？",
+    "content": "Q: 模拟时单只股票的资本限制是多少？\nA: 模拟时单只股票最大资本占比为 1%，以此控制单只股票在投资组合中的风险。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 如何防止回测模拟的前瞻偏差？",
+    "content": "Q: 如何防止回测模拟的前瞻偏差？\nA: 使用延迟 1 的数据来防止前瞻偏差，同时将阿尔法在行业内进行中性化处理，使策略更具可靠性。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 如何得到每只股票的综合输出？",
+    "content": "Q: 如何得到每只股票的综合输出？\nA: 先通过时间序列排名运算符处理存货与调整后总资产比率和存货周转率，再用排名运算符平滑，最后将两个表达式相乘得到每只股票的综合输出。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 第一个表达式如何确定买卖方向？",
+    "content": "Q: 第一个表达式如何确定买卖方向？\nA: 第一个表达式中，公司排名输出小于 0.5 时，代表存货与总资产比率较低，此时采取做多策略；反之则做空。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 如何强化策略信号？",
+    "content": "Q: 如何强化策略信号？\nA: 用第二个表达式强化信号，使存货与总资产比率下降且存货周转率上升的公司分配更多资本，增强策略的有效性。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 策略的主要绩效指标是多少？",
+    "content": "Q: 策略的主要绩效指标是多少？\nA: 策略的夏普比率约为 1.7，收益回撤比约为 3，换手率约为 15%，这些指标反映了策略的风险收益特征。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 策略的覆盖情况如何？",
+    "content": "Q: 策略的覆盖情况如何？\nA: 策略覆盖情况较好，但存在覆盖振荡，原因是分析师和基本面数据更新不频繁，且并非所有股票在给定时间都有可用数据。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 策略在不同市值和行业的表现怎样？",
+    "content": "Q: 策略在不同市值和行业的表现怎样？\nA: 损益在各市值组股票中均匀分布且分散，资本在各行业分布均匀，策略在不同行业有一定的预测性。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Analyst_Estimates - 有哪些方法可以改进这个策略？",
+    "content": "Q: 有哪些方法可以改进这个策略？\nA: 可以研究公司的经营现金流，查看其随时间的表现以及与存货水平的关系；还可以添加其他分析师数据，从流动性、盈利能力等其他参数评估公司表现。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Fundamental_Data - 要点",
+    "content": "- 视频介绍结合两个基本面比率预测股票表现的思路，及实现方法和模拟结果。\n- 第一个比率是销货成本除以财产、厂房和设备，衡量公司用固定资产生产商品的效率。\n- 第二个比率是存货周转率，即销售除以平均存货（首尾存货之和除以 2），衡量公司销售和替换库存的速度。\n- 若两个比率随时间改善，股价可能上涨；若两者下降，股价可能下跌。\n- 实现思路使用排名算子和时间序列排名算子。\n- 排名算子将股票输入参数在全市场股票中排名，赋值在 0 到 1 之间均匀分布。\n- 时间序列排名算子将第一个参数值与过去 N 天自身值比较排名，返回值在 0 到 1 之间。\n- 回测模拟运行过去五年，为每天生成 Alpha 向量。\n- 股票值为负则做空，为正则做多，模拟使用流动性前 3000 只美国股票。\n- 单只股票最大资金占比 1%，使用延迟 1 天的数据防前瞻偏差，Alpha 按子行业中性化。\n- 时间序列排名算子比较销货成本与财产、厂房和设备比率的当前值和过去 240 天值。\n- 排名算子平滑时间序列排名算子返回值，使输出在 0 到 1 之间均匀分布。\n- 最终将两个比率相乘结合信息、强化信号。\n- 模拟结果：夏普比率约 1.8，收益回撤比约 3.5，换手率约 7%。\n- 该思路在所选市场有不错覆盖度，因基本面数据按季度更新有覆盖度波动。\n- 不同市值组的盈亏表现好，各行业资金分布均匀，各板块夏普比率不错。\n- 可结合更多基本面比率（如盈利能力比率）或使用技术指标作为交易进出点改进思路。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Fundamental_Data - 视频中提到的两个基本面比率是什么？",
+    "content": "Q: 视频中提到的两个基本面比率是什么？\nA: 第一个是销货成本除以财产、厂房和设备，衡量公司用固定资产生产商品的效率；第二个是存货周转率，即销售除以平均存货（平均存货为首尾存货之和除以 2），衡量公司销售和替换库存的速度。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Fundamental_Data - 如何根据两个基本面比率判断股价走势？",
+    "content": "Q: 如何根据两个基本面比率判断股价走势？\nA: 若销货成本与财产、厂房和设备比率以及存货周转率随时间改善，股价可能上涨；若两个比率随时间下降，股价可能下跌。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Fundamental_Data - 实现思路使用了哪些算子？",
+    "content": "Q: 实现思路使用了哪些算子？\nA: 使用了排名算子和时间序列排名算子。排名算子将股票输入参数在全市场股票中排名，赋值在 0 到 1 之间均匀分布；时间序列排名算子将第一个参数值与过去 N 天自身值比较排名，返回值在 0 到 1 之间。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Fundamental_Data - 回测模拟的设置是怎样的？",
+    "content": "Q: 回测模拟的设置是怎样的？\nA: 回测模拟运行过去五年，为每天生成 Alpha 向量。使用流动性前 3000 只美国股票，单只股票最大资金占比 1%，使用延迟 1 天的数据防前瞻偏差，Alpha 按子行业中性化。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Fundamental_Data - 如何结合两个比率强化信号？",
+    "content": "Q: 如何结合两个比率强化信号？\nA: 先使用时间序列排名算子比较比率当前值和过去 240 天值，再用排名算子平滑其返回值，使输出在 0 到 1 之间均匀分布，最后将两个比率相乘结合信息、强化信号。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Fundamental_Data - 模拟结果的各项指标是多少？",
+    "content": "Q: 模拟结果的各项指标是多少？\nA: 夏普比率约 1.8，收益回撤比约 3.5，换手率约 7%。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Fundamental_Data - 该思路的覆盖度情况如何？",
+    "content": "Q: 该思路的覆盖度情况如何？\nA: 在所选市场有不错覆盖度，但因基本面数据按季度更新，并非所有股票在给定时间都有数据，所以存在覆盖度波动。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Fundamental_Data - 该思路在不同市值和行业的表现怎样？",
+    "content": "Q: 该思路在不同市值和行业的表现怎样？\nA: 不同市值组的盈亏表现好，意味着业绩在不同股权市值上分散；各行业资金分布均匀，各板块有不错的夏普比率，表明从各板块获得业绩。"
+  },
+  {
+    "title": "video Data General_Idea_Using_Fundamental_Data - 有哪些方法可以改进这个思路？",
+    "content": "Q: 有哪些方法可以改进这个思路？\nA: 可以结合更多基本面比率，如盈利能力比率，来捕捉公司业务表现的其他方面；也可以使用各种技术指标作为股票交易的进出点。"
+  },
+  {
+    "title": "video Data Group_Neutralize_Operator - 要点",
+    "content": "- 视频探讨利用公司债务与总资产比例变化作为信号生成 Alpha，及该比例对股价表现的影响。\n- 债务融资是公司从债权人获取资本，需偿还本金和利息。\n- 债务比率是衡量公司杠杆程度的财务比率，定义为总债务与总资产之比，可用小数或百分比表示。\n- 债务比率越高，公司杠杆越高，财务风险越大，同时杠杆也是公司增长的重要工具。\n- 假设公司债务相对总资产比例较上一季度下降，其财务杠杆降低，应做多该股票；反之则做空。\n- 实现该想法使用 rank、delta 和 industry neutralize（现更名为 group_neutralize）三个算子。\n- rank 算子将股票输入参数在所有股票中排名，使赋值在 0 到 1 之间均匀分布。\n- delta 算子计算第一个参数当前值与 N 天前值的差值，N 为第二个参数。\n- industry neutralize 算子对第一个参数表达式进行中性化处理，同时考虑第二个参数的分组，用于行业中性化。\n- 回测模拟运行前五年，每天生成 Alpha 向量，负值股票做空，正值股票做多。\n- 模拟使用流动性排名前 3000 的美国股票，单只股票最大资金占比 1%，使用延迟 1 天的数据防止前瞻偏差。\n- 表达式计算公司当前债务与 60 天前债务差值的负值除以总资产，60 天约为一个季度的交易日数。\n- 结果显示 Sharpe 约为 2.1，收益回撤比约为 4，换手率约为 6%。\n- 该想法在所选股票池中覆盖良好，因基本面数据按季度更新且并非所有股票都有数据，存在覆盖波动。\n- 不同市值组的 PnL 良好，行业资金分布均匀，各行业 Sharpe 显示该想法有一定可预测性。\n- 改进该想法的潜在方法是结合财务杠杆变化和公司流动性状况变化。"
+  },
+  {
+    "title": "video Data Group_Neutralize_Operator - 什么是债务比率？",
+    "content": "Q: 什么是债务比率？\nA: 债务比率是衡量公司杠杆程度的财务比率，定义为总债务与总资产之比，可用小数或百分比表示，可理解为公司资产中由债务融资的比例。"
+  },
+  {
+    "title": "video Data Group_Neutralize_Operator - 如何根据公司债务变化进行股票操作？",
+    "content": "Q: 如何根据公司债务变化进行股票操作？\nA: 若公司债务相对总资产比例较上一季度下降，其财务杠杆降低，应做多该股票；若债务比例上升，则做空该股票。"
+  },
+  {
+    "title": "video Data Group_Neutralize_Operator - 实现该策略使用了哪些算子？",
+    "content": "Q: 实现该策略使用了哪些算子？\nA: 使用了 rank、delta 和 industry neutralize（现更名为 group_neutralize）三个算子。rank 算子用于排名，delta 算子计算差值，industry neutralize 算子进行行业中性化。"
+  },
+  {
+    "title": "video Data Group_Neutralize_Operator - rank 算子的作用是什么？",
+    "content": "Q: rank 算子的作用是什么？\nA: rank 算子将股票的输入参数在所有股票中进行排名，使赋值在 0 到 1 之间均匀分布。"
+  },
+  {
+    "title": "video Data Group_Neutralize_Operator - delta 算子的计算方法是怎样的？",
+    "content": "Q: delta 算子的计算方法是怎样的？\nA: delta 算子计算第一个参数当前值与 N 天前值的差值，N 为第二个参数。若数据值随时间增加，返回正值；若减少，则返回负值。"
+  },
+  {
+    "title": "video Data Group_Neutralize_Operator - industry neutralize 算子的用途是什么？",
+    "content": "Q: industry neutralize 算子的用途是什么？\nA: industry neutralize 算子对第一个参数表达式进行中性化处理，同时考虑第二个参数的分组，用于实现行业中性化。"
+  },
+  {
+    "title": "video Data Group_Neutralize_Operator - 回测模拟的时间范围和股票选择是怎样的？",
+    "content": "Q: 回测模拟的时间范围和股票选择是怎样的？\nA: 回测模拟运行前五年，使用流动性排名前 3000 的美国股票，单只股票最大资金占比 1%，使用延迟 1 天的数据防止前瞻偏差。"
+  },
+  {
+    "title": "video Data Group_Neutralize_Operator - 表达式的计算内容是什么？",
+    "content": "Q: 表达式的计算内容是什么？\nA: 表达式计算公司当前债务与 60 天前债务差值的负值除以总资产，60 天约为一个季度的交易日数，目的是捕捉公司财务杠杆的变化。"
+  },
+  {
+    "title": "video Data Group_Neutralize_Operator - 该策略的结果指标如何？",
+    "content": "Q: 该策略的结果指标如何？\nA: Sharpe 约为 2.1，收益回撤比约为 4，换手率约为 6%，在所选股票池中覆盖良好，不同市值组 PnL 良好，行业资金分布均匀，各行业有一定可预测性。"
+  },
+  {
+    "title": "video Data Group_Neutralize_Operator - 为什么会出现覆盖波动？",
+    "content": "Q: 为什么会出现覆盖波动？\nA: 因为基本面数据按季度更新，且并非所有股票都有数据，所以会出现覆盖波动。"
+  },
+  {
+    "title": "video Data Group_Neutralize_Operator - 如何改进该策略？",
+    "content": "Q: 如何改进该策略？\nA: 潜在的改进方法是结合公司财务杠杆变化和公司流动性状况变化。因为随着财务杠杆和支付义务增加，公司流动性会受到压力。"
+  },
+  {
+    "title": "video Data Inventory_Turnover - 要点",
+    "content": "- 视频展示公司库存随时间的变化对其股票表现的影响，以及如何利用此生成阿尔法信号。\n- 库存周转率是一种活动比率，衡量公司销售和替换库存的速度，计算公式为销售额除以平均库存。\n- 平均库存计算公式为（期初库存 + 期末库存）÷ 2。\n- 公司销售库存的速度是衡量业务绩效的关键指标，高库存水平与存储成本、保险和损耗等费用相关。\n- 假设公司库存周转率随时间改善，股票表现会更好；反之则更差。\n- 实现该想法使用排名算子和Z分数算子。\n- 排名算子将股票的输入参数在所有股票中排名，赋值在0到1之间均匀分布。\n- Z分数算子返回今日输入参数值在过去N天的Z分数，计算公式为（今日输入值 - 过去N天输入值的均值）÷ 过去N天输入值的标准差。\n- 回测模拟运行前五年，为每天生成阿尔法向量。\n- 若股票值为负则做空，正值则做多，模拟使用流动性排名前1000的美国股票。\n- 任何股票的最大资本占比为10%。\n- 使用特定时间戳之前的数据，在该时间戳之后开始交易以防止前瞻性偏差，通过设置延迟0实现。\n- 阿尔法在行业内进行中性化处理。\n- 时间序列Z分数算子计算当前库存周转率在过去240天的Z分数。\n- 较低的库存周转率意味着销售疲软和库存过剩，较高的比率意味着销售强劲或库存较少。\n- 库存周转率增加的公司Z分数较高，会分配更多资本到其股票，反之亦然。\n- 选择240天作为Z分数算子的参数是因为它约为一年的总交易日数。\n- 排名算子平滑Z分数算子返回的值，防止对少量股票分配过多权重。\n- 夏普比率约为2.5，回报 - 回撤比率约为5，换手率约为6%。\n- 该想法在所选范围内有不错的覆盖率，因库存周转率数据按季度更新，会观察到覆盖率波动。\n- 不同市值组产生的损益良好，资本在各行业分布均匀，该想法在各行业有不错的预测性。\n- 可通过将库存周转率数据与其他基本面信息结合来改进该想法，如盈利和商品成本数据。"
+  },
+  {
+    "title": "video Data Inventory_Turnover - 什么是库存周转率？",
+    "content": "Q: 什么是库存周转率？\nA: 库存周转率是一种活动比率，衡量公司销售和替换库存的速度。计算公式为销售额除以平均库存，平均库存 =（期初库存 + 期末库存）÷ 2。"
+  },
+  {
+    "title": "video Data Inventory_Turnover - 库存周转率与公司业务绩效有什么关系？",
+    "content": "Q: 库存周转率与公司业务绩效有什么关系？\nA: 公司销售库存的速度是衡量业务绩效的关键指标。高库存水平与存储成本、保险和损耗等费用相关，若公司库存周转率随时间改善，股票表现会更好；反之则更差。"
+  },
+  {
+    "title": "video Data Inventory_Turnover - 实现基于库存周转率的想法使用了哪些算子？",
+    "content": "Q: 实现基于库存周转率的想法使用了哪些算子？\nA: 使用了排名算子和Z分数算子。排名算子将股票输入参数在所有股票中排名，赋值在0到1之间均匀分布；Z分数算子返回今日输入参数值在过去N天的Z分数。"
+  },
+  {
+    "title": "video Data Inventory_Turnover - Z分数是如何计算的？",
+    "content": "Q: Z分数是如何计算的？\nA: Z分数计算公式为（今日输入值 - 过去N天输入值的均值）÷ 过去N天输入值的标准差，能有效检测输入值相对于其历史值的显著变化。"
+  },
+  {
+    "title": "video Data Inventory_Turnover - 回测模拟的设置是怎样的？",
+    "content": "Q: 回测模拟的设置是怎样的？\nA: 回测模拟运行前五年，为每天生成阿尔法向量。使用流动性排名前1000的美国股票，任何股票的最大资本占比为10%，使用特定时间戳前的数据，在该时间戳后交易，通过设置延迟0防止前瞻性偏差。"
+  },
+  {
+    "title": "video Data Inventory_Turnover - 如何根据阿尔法向量进行交易？",
+    "content": "Q: 如何根据阿尔法向量进行交易？\nA: 若股票的阿尔法向量值为负，则做空该股票；若为正，则做多该股票。"
+  },
+  {
+    "title": "video Data Inventory_Turnover - 时间序列Z分数算子中为什么选择240天作为参数？",
+    "content": "Q: 时间序列Z分数算子中为什么选择240天作为参数？\nA: 240天约为一年的总交易日数，该算子计算当前库存周转率在过去240天的Z分数，用于判断公司库存情况。"
+  },
+  {
+    "title": "video Data Inventory_Turnover - 排名算子的作用是什么？",
+    "content": "Q: 排名算子的作用是什么？\nA: 排名算子平滑Z分数算子返回的值，使赋值在0到1之间均匀分布，防止对少量股票分配过多权重。"
+  },
+  {
+    "title": "video Data Inventory_Turnover - 该策略的绩效指标如何？",
+    "content": "Q: 该策略的绩效指标如何？\nA: 夏普比率约为2.5，回报 - 回撤比率约为5，换手率约为6%。在所选范围内有不错的覆盖率，不同市值组损益良好，资本在各行业分布均匀，在各行业有不错的预测性。"
+  },
+  {
+    "title": "video Data Inventory_Turnover - 如何改进基于库存周转率的想法？",
+    "content": "Q: 如何改进基于库存周转率的想法？\nA: 可将库存周转率数据与其他基本面信息结合，如盈利和商品成本数据，以纳入公司层面其他信息对多空仓位决策的影响。"
+  },
+  {
+    "title": "video Data Sentiment_Data_Overview_Data_Fields - 要点",
+    "content": "- 情绪数据可通过识别股票的市场情绪，帮助更好地预测市场行为。\n- 视频讨论的12个数据字段中，看跌、看涨和比率数据字段已不在平台上，不支持Python表达式，可模拟`rank(snt_social_value)`。\n- 情绪代表股票的总体市场情绪，股价上涨与积极或看涨情绪相关，下跌与消极或看跌情绪相关。\n- 情绪强度表示情绪的强弱，强市场波动时存在高情绪强度。\n- 社交媒体情绪价值数据字段捕捉社交媒体上关于股票价格走势的讨论、帖子和预测。\n- 可在0到4的共同尺度上单独衡量看涨或看跌情绪值。\n- 情绪数据有助于预测市场行为，改善价格方向、波动性和交易量的预测。\n- 情绪值大于零表示总体看涨情绪，负值表示总体看跌情绪。\n- 情绪热度值大于1表示高强度，小于1表示低强度。\n- 情绪热度回填数据在数据缺失时用平均值1替代。\n- 情绪热度回报率是情绪热度值较前一日的百分比变化。\n- 看跌和看涨情绪在0到4的尺度上衡量。\n- 情绪比率通过看涨与看跌情绪值的比率评估市场总体情绪。\n- 社会情绪价值表示从社交媒体信息得出的标准化情绪值。\n- 社会情绪交易量表示社交媒体上观察到的活动量。\n- 在Python框架中使用数据字段时，导入`sentiment social value`到变量`social_snt_value`，创建`generate`函数进行相关操作。"
+  },
+  {
+    "title": "video Data Sentiment_Data_Overview_Data_Fields - 情绪数据有什么作用？",
+    "content": "Q: 情绪数据有什么作用？\nA: 情绪数据可识别股票的市场情绪，帮助更好地预测市场行为，还能改善价格方向、波动性和交易量的预测。"
+  },
+  {
+    "title": "video Data Sentiment_Data_Overview_Data_Fields - 股价涨跌与情绪有什么关系？",
+    "content": "Q: 股价涨跌与情绪有什么关系？\nA: 股价上涨与积极或看涨情绪相关，股价下跌与消极或看跌情绪相关，二者共同构成股票的整体市场情绪。"
+  },
+  {
+    "title": "video Data Sentiment_Data_Overview_Data_Fields - 情绪强度在什么情况下存在？",
+    "content": "Q: 情绪强度在什么情况下存在？\nA: 当出现强市场波动时，无论情绪的方向如何，都会存在高情绪强度。例如，积极市场情绪结合高情绪强度通常是价格强劲看涨走势的特征。"
+  },
+  {
+    "title": "video Data Sentiment_Data_Overview_Data_Fields - 如何衡量看涨和看跌情绪值？",
+    "content": "Q: 如何衡量看涨和看跌情绪值？\nA: 可以在0到4的共同尺度上单独衡量看涨或看跌情绪值。"
+  },
+  {
+    "title": "video Data Sentiment_Data_Overview_Data_Fields - 情绪值的数据含义是什么？",
+    "content": "Q: 情绪值的数据含义是什么？\nA: 情绪值代表整体情绪的状态，大于零表示总体看涨情绪，负值表示总体看跌情绪。"
+  },
+  {
+    "title": "video Data Sentiment_Data_Overview_Data_Fields - 情绪热度数据有哪些类型？",
+    "content": "Q: 情绪热度数据有哪些类型？\nA: 包括情绪热度、情绪热度回填和情绪热度回报率。情绪热度代表情绪的强度，值大于1为高强度，小于1为低强度；情绪热度回填在数据缺失时用平均值1替代；情绪热度回报率是情绪热度值较前一日的百分比变化。"
+  },
+  {
+    "title": "video Data Sentiment_Data_Overview_Data_Fields - 情绪比率是如何计算的？",
+    "content": "Q: 情绪比率是如何计算的？\nA: 情绪比率通过评估看涨与看跌情绪值的比率来衡量市场的总体情绪，它由原始值创建，与看涨和看跌情绪数据字段的比率不同。"
+  },
+  {
+    "title": "video Data Sentiment_Data_Overview_Data_Fields - 社会情绪价值和社会情绪交易量分别表示什么？",
+    "content": "Q: 社会情绪价值和社会情绪交易量分别表示什么？\nA: 社会情绪价值表示从社交媒体信息得出的标准化情绪值；社会情绪交易量表示社交媒体上观察到的活动量，交易量越高表明活动越多。"
+  },
+  {
+    "title": "video Data Sentiment_Data_Overview_Data_Fields - 如何在Python框架中使用社会情绪价值数据？",
+    "content": "Q: 如何在Python框架中使用社会情绪价值数据？\nA: 先将社会情绪价值导入变量`social_snt_value`，创建`generate`函数，其输入参数为日期索引`di`和权重向量`Alpha`，将社会情绪价值变量的排名赋值给`Alpha`向量，最后使用`mask factor`存储有效矩阵的条目，将标记为`false`的股票设为`NaN`。"
+  },
+  {
+    "title": "video Data Sentiment_Strength - 要点",
+    "content": "- 视频讲解基于股票情绪强度构建 Alpha，介绍其对股价影响及信号使用方法，部分图形结果仅顾问可见，“Max stock weight” 模拟设置已更名为 “Truncation”\n- 牛市情绪时多数投资者预期股价上涨，熊市情绪时预期股价下跌\n- 熊市情绪数据字段在股价下跌趋势时值高，牛市情绪数据字段在股价上涨时值高\n- 情绪成交量表示市场中关于股票的信息流量，越高表明情绪价值信号越强\n- 牛市与熊市情绪数据字段的比率是整体市场情绪的代理，大于 1 时牛市情绪主导，小于 1 时熊市情绪主导\n- 假设市场中牛市与熊市情绪比率高且社交媒体捕捉的情绪成交量上升，股价可能上涨；两者值低时，股价可能下跌\n- 实现使用组排名算子和时间序列排名算子，前者对股票在组内排名并返回 0 到 1 之间的值，后者将当前值与前 n 天自身值排名并返回 0 到 1 之间的值\n- 回测模拟运行前五年，为每天生成 Alpha 向量，负值股票做空，正值股票做多\n- 模拟使用流动性排名前 3000 的美国股票，单只股票最大资本占比 10%\n- 使用延迟 1 的数据防止前瞻偏差，Alpha 进行市场中性化处理\n- 牛市与熊市情绪比率反映股票整体情绪，组排名算子对其在组内排名并赋值 0 到 1 之间\n- 社交媒体情绪成交量过去 254 天的时间序列排名基于全年趋势返回 0 到 1 之间的值\n- 结果显示夏普比率约 1.9，收益回撤比约 3，换手率约 35%\n- 该想法在选定范围内有不错覆盖度，Alpha 覆盖度随时间增加因情绪数据覆盖增加\n- PnL 在各市值组分布较好，中盘和小盘股贡献稍多\n- 资本在各行业均匀分布，各行业夏普比率表现良好\n- 改进方法包括检查高情绪成交量是否带来高交易活动，利用社交媒体情绪值进一步分散情绪强度信号来源"
+  },
+  {
+    "title": "video Data Sentiment_Strength - 如何根据股票的情绪强度判断市场整体情绪？",
+    "content": "Q: 如何根据股票的情绪强度判断市场整体情绪？\nA: 可通过牛市与熊市情绪数据字段的比率判断。当该比率大于 1 时，牛市情绪主导市场；当比率小于 1 时，市场由熊市情绪主导。"
+  },
+  {
+    "title": "video Data Sentiment_Strength - 构建 Alpha 的模拟使用了哪些算子？",
+    "content": "Q: 构建 Alpha 的模拟使用了哪些算子？\nA: 使用了组排名算子和时间序列排名算子。组排名算子对股票在组内排名，返回 0 到 1 之间的值；时间序列排名算子将当前值与前 n 天自身值排名，也返回 0 到 1 之间的值。"
+  },
+  {
+    "title": "video Data Sentiment_Strength - 回测模拟的时间范围和数据使用有哪些要求？",
+    "content": "Q: 回测模拟的时间范围和数据使用有哪些要求？\nA: 回测模拟运行前五年。使用流动性排名前 3000 的美国股票，单只股票最大资本占比 10%，使用延迟 1 的数据防止前瞻偏差，Alpha 要进行市场中性化处理。"
+  },
+  {
+    "title": "video Data Sentiment_Strength - 模拟结果的各项指标表现如何？",
+    "content": "Q: 模拟结果的各项指标表现如何？\nA: 夏普比率约 1.9，收益回撤比约 3，换手率约 35%。该想法在选定范围内覆盖度不错，PnL 在各市值组分布较好，资本在各行业均匀分布，各行业夏普比率表现良好。"
+  },
+  {
+    "title": "video Data Sentiment_Strength - 有哪些方法可以改进基于股票情绪强度构建 Alpha 的想法？",
+    "content": "Q: 有哪些方法可以改进基于股票情绪强度构建 Alpha 的想法？\nA: 一是检查高情绪成交量是否带来高交易活动或交易量；二是利用社交媒体得到的情绪值进一步分散情绪强度信号的来源，以强化信号。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 要点",
+    "content": "- 该视频讲解如何结合社交媒体生成的情绪数据和基础数据，使用排名和时间序列排名运算符构建阿尔法因子。\n- 社交媒体平台上有很多关于未来股价走势的讨论，社交情绪成交量数据字段会捕捉这些活动的数量，值越高表明投资者活动越频繁。\n- 假设：若某股票收盘价低于当日高低价区间中点，次日股价可能上涨；反之则可能下跌，若社交情绪成交量显示投资者活动增加，反转可能性更高。\n- 实现该想法使用排名和时间序列排名两个运算符。\n- 排名运算符对股票输入参数在所有股票中排名，赋值均匀分布在 0 到 1 之间。\n- 时间序列排名运算符将第一个参数当前值相对于前 n 天自身值排名，n 为第二个参数，返回值在 0 到 1 之间。\n- 回测模拟运行前五年，每天生成一个阿尔法向量。\n- 若股票值为负则做空，为正则做多，模拟使用流动性排名前 3000 的美国股票。\n- 单只股票最大持仓比例为 10%。\n- 使用延迟 1 数据防止前瞻偏差，阿尔法因子在子行业内中性化。\n- 社交情绪成交量前 40 天的时间序列排名根据社交媒体捕捉的情绪成交量随时间的趋势输出结果。\n- 排名运算符将时间序列排名输出均匀分布在 0 到 1 之间。\n- 用高低价平均值减去收盘价捕捉反转信号，结果除以当日高低价区间进行归一化。\n- 夏普比率约为 2.3，收益回撤比约为 3，换手率约为 40%。\n- 该想法在所选股票池中覆盖度较好，但因情绪数据覆盖度随时间变化有波动。\n- 不同市值组的盈亏分布合理，小市值和中市值股票贡献更多业绩。\n- 资金在各行业分布均匀，各行业夏普比率表现良好。\n- 可使用 tradewhen 运算符控制换手率，根据波动率、交易量等设置交易触发条件。\n- 可在现有信号中融入证券情绪价值的见解来改进该想法。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 如何结合社交媒体情绪数据和基础数据构建阿尔法因子？",
+    "content": "Q: 如何结合社交媒体情绪数据和基础数据构建阿尔法因子？\nA: 使用排名和时间序列排名运算符。先通过社交情绪成交量数据捕捉投资者活动，结合股票收盘价与当日高低价区间中点的关系形成假设，再用运算符处理数据生成阿尔法向量。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 排名运算符和时间序列排名运算符的作用分别是什么？",
+    "content": "Q: 排名运算符和时间序列排名运算符的作用分别是什么？\nA: 排名运算符对股票输入参数在所有股票中排名，赋值均匀分布在 0 到 1 之间；时间序列排名运算符将第一个参数当前值相对于前 n 天自身值排名，返回值在 0 到 1 之间，n 为第二个参数。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 回测模拟的设置是怎样的？",
+    "content": "Q: 回测模拟的设置是怎样的？\nA: 回测模拟运行前五年，使用流动性排名前 3000 的美国股票，单只股票最大持仓比例为 10%，使用延迟 1 数据防止前瞻偏差，阿尔法因子在子行业内中性化。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 如何捕捉股票价格的反转信号？",
+    "content": "Q: 如何捕捉股票价格的反转信号？\nA: 用当日高低价的平均值减去收盘价，若收盘价大于高低价中点值，表达式结果为负，反之则为正，再将结果除以当日高低价区间进行归一化。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 该策略的业绩指标如何？",
+    "content": "Q: 该策略的业绩指标如何？\nA: 夏普比率约为 2.3，收益回撤比约为 3，换手率约为 40%，在所选股票池覆盖度较好，不同市值组盈亏分布合理，资金在各行业分布均匀。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 怎样改进该策略？",
+    "content": "Q: 怎样改进该策略？\nA: 可使用 tradewhen 运算符，根据波动率、交易量等设置交易触发条件来控制换手率；还可在现有信号中融入证券情绪价值的见解。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 社交情绪成交量数据有什么作用？",
+    "content": "Q: 社交情绪成交量数据有什么作用？\nA: 社交媒体平台上关于股价走势的讨论活动量会被社交情绪成交量数据捕捉，值越高表明投资者活动越频繁，可用于判断股票价格反转的可能性。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 为什么使用延迟 1 数据？",
+    "content": "Q: 为什么使用延迟 1 数据？\nA: 使用延迟 1 数据是为了防止前瞻偏差，确保在模拟交易时不使用未来信息。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 阿尔法因子在子行业内中性化有什么意义？",
+    "content": "Q: 阿尔法因子在子行业内中性化有什么意义？\nA: 可以减少行业因素对阿尔法因子的影响，使策略更关注股票自身的特征，提高策略的稳定性和有效性。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 时间序列排名中 n 的取值是多少？",
+    "content": "Q: 时间序列排名中 n 的取值是多少？\nA: 在社交情绪成交量的时间序列排名中，n 取值为 40，即计算前 40 天的排名。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 股票值正负与交易操作有什么关系？",
+    "content": "Q: 股票值正负与交易操作有什么关系？\nA: 若股票的阿尔法向量值为负，则做空该股票；若值为正，则做多该股票。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 该策略在不同市值股票上的表现如何？",
+    "content": "Q: 该策略在不同市值股票上的表现如何？\nA: 该策略在各市值组的盈亏分布合理，但小市值和中市值股票贡献了相对更多的业绩。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 资金在行业间是如何分布的？",
+    "content": "Q: 资金在行业间是如何分布的？\nA: 资金在各行业间呈现均匀分布的状态。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 策略的覆盖度有什么特点？",
+    "content": "Q: 策略的覆盖度有什么特点？\nA: 该策略在所选股票池中覆盖度较好，但由于情绪数据覆盖度随时间变化，会出现覆盖度的振荡情况。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 夏普比率约为 2.3 说明了什么？",
+    "content": "Q: 夏普比率约为 2.3 说明了什么？\nA: 夏普比率约为 2.3 表明该策略在承担单位风险时能够获得相对较好的回报，具有一定的盈利能力和风险调整后的收益表现。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 收益回撤比约为 3 意味着什么？",
+    "content": "Q: 收益回撤比约为 3 意味着什么？\nA: 收益回撤比约为 3 表示策略的收益相对回撤的幅度较大，在一定程度上说明策略在控制回撤的同时能够取得较好的收益。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 换手率约为 40% 反映了什么？",
+    "content": "Q: 换手率约为 40% 反映了什么？\nA: 换手率约为 40% 反映了该策略的交易活跃程度，有一定的交易频率，但也可能带来一定的交易成本。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - tradewhen 运算符如何控制换手率？",
+    "content": "Q: tradewhen 运算符如何控制换手率？\nA: 可以根据波动率、交易量等设置交易触发条件，当满足条件时才进行交易，从而在可能的情况下减少交易活动，控制换手率。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 如何在现有信号中融入证券情绪价值的见解？",
+    "content": "Q: 如何在现有信号中融入证券情绪价值的见解？\nA: 可进一步分析证券的情绪数据，将其与现有信号结合，例如在构建阿尔法因子的表达式中加入与情绪价值相关的参数。"
+  },
+  {
+    "title": "video Data Using_Sentiment_Base_Data - 为什么要对表达式进行归一化处理？",
+    "content": "Q: 为什么要对表达式进行归一化处理？\nA: 对表达式进行归一化处理是为了避免给高价股票分配过大的权重，使不同价格的股票在策略中具有更合理的影响。"
+  },
+  {
+    "title": "video Getting_Started Alphas_by_Holding_Frequencies_and_Delays - 要点",
+    "content": "- WorldQuant定义的alpha是预测金融工具未来价格走势的数学模型。\n- 持有频率指投资者预期持有投资组合或证券的总时长，影响风险、回报和交易成本。\n- 数据延迟指alpha在回测中被允许使用数据前的时间，可避免前视偏差。\n- 延迟-1 alpha使用回测日期前一天的数据，延迟-0 alpha使用当天截至选定时间的数据。\n- 按持有期，alpha可分为中低频alpha（持有期从几天到数月甚至更长）、日内交易alpha（持仓更新频繁）和高频交易（HFT）alpha（持仓从纳秒到几秒）。\n- 前视偏差指在分析中使用当时未知或不可用的未来信息，会导致过度乐观的绩效预测。\n- 量化分析师通过使用延迟数据避免前视偏差，理论上延迟-0 alpha表现更好，但交易容量更低。\n- 示例使用四个月内到期的平价看涨期权的隐含波动率和帕金森波动率构建延迟-0 alpha。\n- 帕金森波动率用日内高低价衡量已实现波动率，能捕捉日内大幅价格波动。\n- 平价隐含波动率汇总行权价等于股票当前价格、四个月内到期的看涨期权的隐含波动率。\n- 当隐含波动率与帕金森波动率之比高时，预期股票未来回报高，反之亦然。\n- 在WorldQuant Brain平台用其专有表达式语言实现该alpha，结果显示夏普比率约为2，总回报14%，回报回撤比1.2%，换手率29%，覆盖范围良好。"
+  },
+  {
+    "title": "video Getting_Started Alphas_by_Holding_Frequencies_and_Delays - WorldQuant对alpha的定义是什么？",
+    "content": "Q: WorldQuant对alpha的定义是什么？\nA: WorldQuant定义的alpha是一个数学模型，其目的是预测各种金融工具的未来价格走势。"
+  },
+  {
+    "title": "video Getting_Started Alphas_by_Holding_Frequencies_and_Delays - 持有频率的含义是什么，有什么影响？",
+    "content": "Q: 持有频率的含义是什么，有什么影响？\nA: 持有频率是投资者预期持有投资组合或证券的总时长。它对风险、回报和交易成本有影响。"
+  },
+  {
+    "title": "video Getting_Started Alphas_by_Holding_Frequencies_and_Delays - 数据延迟的定义和作用是什么？",
+    "content": "Q: 数据延迟的定义和作用是什么？\nA: 数据延迟指alpha在回测中被允许使用数据前的时间。作用是避免前视偏差，确保分析结果更可靠。"
+  },
+  {
+    "title": "video Getting_Started Alphas_by_Holding_Frequencies_and_Delays - 什么是延迟-1 alpha和延迟-0 alpha？",
+    "content": "Q: 什么是延迟-1 alpha和延迟-0 alpha？\nA: 延迟-1 alpha使用回测日期前一天的数据；延迟-0 alpha使用当天截至选定时间的数据进行模拟。"
+  },
+  {
+    "title": "video Getting_Started Alphas_by_Holding_Frequencies_and_Delays - 按持有期alpha分为哪几类？",
+    "content": "Q: 按持有期alpha分为哪几类？\nA: 分为三类：中低频alpha（持有期几天到数月甚至更长）、日内交易alpha（持仓更新频繁）、高频交易（HFT）alpha（持仓从纳秒到几秒）。"
+  },
+  {
+    "title": "video Getting_Started Alphas_by_Holding_Frequencies_and_Delays - 什么是前视偏差，有什么危害？",
+    "content": "Q: 什么是前视偏差，有什么危害？\nA: 前视偏差指在分析中使用当时未知或不可用的未来信息。危害是导致过度乐观的绩效预测，与实际不符，可能造成损失。"
+  },
+  {
+    "title": "video Getting_Started Alphas_by_Holding_Frequencies_and_Delays - 如何避免前视偏差？",
+    "content": "Q: 如何避免前视偏差？\nA: 量化分析师在回测中使用延迟数据来避免前视偏差，如延迟-1 alpha用昨日价格，延迟-0 alpha用当天截至选定时间价格。"
+  },
+  {
+    "title": "video Getting_Started Alphas_by_Holding_Frequencies_and_Delays - 理论上延迟-0 alpha和延迟-1 alpha的差异是什么？",
+    "content": "Q: 理论上延迟-0 alpha和延迟-1 alpha的差异是什么？\nA: 理论上延迟-0 alpha表现更好，但由于可交易时间短，交易容量更低。"
+  },
+  {
+    "title": "video Getting_Started Alphas_by_Holding_Frequencies_and_Delays - 示例中的延迟-0 alpha使用了哪些数据？",
+    "content": "Q: 示例中的延迟-0 alpha使用了哪些数据？\nA: 使用了四个月内到期的平价看涨期权的隐含波动率和帕金森波动率数据。"
+  },
+  {
+    "title": "video Getting_Started Alphas_by_Holding_Frequencies_and_Delays - 帕金森波动率是什么？",
+    "content": "Q: 帕金森波动率是什么？\nA: 帕金森波动率用日内高低价衡量已实现波动率，能捕捉日内大幅价格波动，即使前后两日收盘价变化小也能体现。"
+  },
+  {
+    "title": "video Getting_Started Alphas_by_Holding_Frequencies_and_Delays - 什么是平价隐含波动率？",
+    "content": "Q: 什么是平价隐含波动率？\nA: 平价隐含波动率汇总行权价等于股票当前价格、四个月内到期的看涨期权的隐含波动率，反映预期的未来股票波动。"
+  },
+  {
+    "title": "video Getting_Started Alphas_by_Holding_Frequencies_and_Delays - 示例中构建alpha的思路是什么？",
+    "content": "Q: 示例中构建alpha的思路是什么？\nA: 用四个月内到期的平价看涨期权的隐含波动率与过去四个月帕金森波动率的比值来捕捉看涨期权需求。比值高预期股票未来回报高，反之亦然。"
+  },
+  {
+    "title": "video Getting_Started Alphas_by_Holding_Frequencies_and_Delays - 如何在WorldQuant Brain平台实现该alpha？",
+    "content": "Q: 如何在WorldQuant Brain平台实现该alpha？\nA: 使用WorldQuant Brain平台的专有表达式语言，取平台上股票的平价看涨期权隐含波动率与帕金森波动率的比值，每日市场截止时间可获取延迟-0值用于生成持仓。"
+  },
+  {
+    "title": "video Getting_Started Alphas_by_Holding_Frequencies_and_Delays - 该alpha示例的结果如何？",
+    "content": "Q: 该alpha示例的结果如何？\nA: 结果显示夏普比率约为2，总回报14%，回报回撤比1.2%，换手率29%，在选定范围内有较好的覆盖。"
+  },
+  {
+    "title": "video Getting_Started What_is_an_Alpha - 要点",
+    "content": "- 阿尔法（Alpha）是预测金融工具表现的数学模型，开发旨在确保下行保护并维持良好回报。\n- 开发阿尔法需假设一个虚拟投资组合，决定资金在金融工具间的分配。\n- 采用股票多空市场中性投资策略，旨在最小化市场风险并从股票价差变化获利。\n- 做多股票即买入，期望其增值获利；做空股票是借入并卖出，期望其贬值后低价买回。\n- 股票多空市场中性投资策略主要被对冲基金使用，涉及等量的多头和空头头寸。\n- 该策略即使多头头寸价值下降也可能盈利，只要空头盈利高于多头亏损。\n- 开发阿尔法要先定义交易的金融工具范围，即“宇宙”，可基于流动性定义美股组合。\n- 阿尔法是“宇宙”中股票预测值的向量，每天可变化，有符号和大小两个属性。\n- 阿尔法值为正表示做多股票，为负表示做空股票，其大小决定资金分配比例。\n- 开发阿尔法首先要有想法，可简单或复杂，然后通过表达式或 Python 代码实现。\n- 表达式或代码在历史数据上运行输出阿尔法向量，每天每个股票有一个值。\n- 对原始阿尔法向量进行操作使其多空中性并提高预测性。\n- 系统提供统计数据解释想法的强弱和盈亏，可据此改进实现和信号预测性。\n- 重复上述过程，直到阿尔法准备好提交测试并用于实际市场。"
+  },
+  {
+    "title": "video Getting_Started What_is_an_Alpha - 什么是阿尔法（Alpha）？",
+    "content": "Q: 什么是阿尔法（Alpha）？\nA: 阿尔法是预测金融工具表现的数学模型，是“宇宙”中股票预测值的向量，有符号和大小两个属性，用于指导投资组合的资金分配。"
+  },
+  {
+    "title": "video Getting_Started What_is_an_Alpha - 开发阿尔法的目的是什么？",
+    "content": "Q: 开发阿尔法的目的是什么？\nA: 开发阿尔法旨在确保投资组合有下行保护，同时维持良好回报，通过股票多空市场中性投资策略实现。"
+  },
+  {
+    "title": "video Getting_Started What_is_an_Alpha - 股票多空市场中性投资策略是什么？",
+    "content": "Q: 股票多空市场中性投资策略是什么？\nA: 这是主要由对冲基金使用的策略，涉及等量的预期增值股票的多头头寸和预期贬值股票的空头头寸，旨在最小化市场风险，从股票价差变化获利。"
+  },
+  {
+    "title": "video Getting_Started What_is_an_Alpha - 做多和做空股票分别是什么意思？",
+    "content": "Q: 做多和做空股票分别是什么意思？\nA: 做多股票是指买入股票，期望其增值后获利；做空股票是指借入并卖出自己不持有的股票，期望其贬值后低价买回，归还借入股份获利。"
+  },
+  {
+    "title": "video Getting_Started What_is_an_Alpha - 开发阿尔法时如何定义“宇宙”？",
+    "content": "Q: 开发阿尔法时如何定义“宇宙”？\nA: “宇宙”是指开发阿尔法时要交易的金融工具范围，例如可基于流动性定义一组美股作为“宇宙”。"
+  },
+  {
+    "title": "video Getting_Started What_is_an_Alpha - 阿尔法向量的符号和大小有什么意义？",
+    "content": "Q: 阿尔法向量的符号和大小有什么意义？\nA: 阿尔法向量的符号表示投资方向，正值表示做多股票，负值表示做空股票；大小决定在投资组合中分配资金的比例。"
+  },
+  {
+    "title": "video Getting_Started What_is_an_Alpha - 如何实现开发阿尔法的想法？",
+    "content": "Q: 如何实现开发阿尔法的想法？\nA: 可通过两种方式实现：一是简单的表达式，二是 Python 代码。表达式或代码在历史数据上运行，输出每天每个股票有一个值的阿尔法向量。"
+  },
+  {
+    "title": "video Getting_Started What_is_an_Alpha - 对原始阿尔法向量要做什么操作？",
+    "content": "Q: 对原始阿尔法向量要做什么操作？\nA: 对原始阿尔法向量进行操作，使其达到多空中性，并提高其预测性，以便更好地指导投资。"
+  },
+  {
+    "title": "video Getting_Started What_is_an_Alpha - 开发阿尔法的过程中如何改进？",
+    "content": "Q: 开发阿尔法的过程中如何改进？\nA: 系统会提供统计数据，用于解释想法的强弱和盈亏情况，开发者可据此分析并对实现方式进行更改，提高信号的预测性。"
+  },
+  {
+    "title": "video Getting_Started What_is_an_Alpha - 开发阿尔法到什么程度可以提交测试？",
+    "content": "Q: 开发阿尔法到什么程度可以提交测试？\nA: 开发者不断重复分析统计数据、改进实现和信号预测性的过程，直到对阿尔法的表现满意，就可以提交测试并用于实际市场。"
+  },
+  {
+    "title": "video Introduction A_Beginners_Guide_to_Quantitative_Finance_Research_and_Alpha_Creation - 要点",
+    "content": "- 本视频系列旨在提供量化金融研究概述，分享经验，助学习者运用量化研究技术并解锁机会。\n- 主讲人 Nitish Maini 是 WorldQuant 首席战略官，该公司是全球量化资产管理公司，通过数学研究模型识别和部署投资策略。\n- 视频系列借助 WorldQuant Brain 模拟平台，从数据收集、构建预测模型到风险管理，详细介绍如何产生研究想法。\n- 股票市场是买卖上市公司股票的场所，每股代表公司的部分所有权。\n- 对冲基金是利用多种策略为投资者创造回报的投资工具，与其他投资公司的区别在于可能使用杠杆和卖空股票。\n- 量化对冲基金使用先进数学模型、算法和统计技术指导投资决策，截至 2023 年 12 月，美国约有 400 家量化公司，管理资产约 3700 亿美元。\n- 量化人员可通过模型同时分析多只证券和数据集，处理更大的交易量。\n- 视频将用 WorldQuant Brain 演示如何开发量化模型（即 alphas），alphas 是预测金融工具未来价格走势的数学模型。\n- WorldQuant Brain 是云模拟平台，超 10 万来自 180 个国家的新兴量化人员用其开发和测试想法。\n- 部分国家的全球人才可在 Brain 成为研究顾问，按想法质量获报酬，在量化生态系统中自由灵活工作。\n- 量化生态系统是创建、测试和实施量化信号的基础设施或流程，Brain 提供超 12 万个数据字段用于测试想法。\n- 量化金融研究有趣之处在于人们可用相同的 alpha 想法创造不同成果，如同厨师用相同食材做出不同菜肴。"
+  },
+  {
+    "title": "video Introduction A_Beginners_Guide_to_Quantitative_Finance_Research_and_Alpha_Creation - 本视频系列的目的是什么？",
+    "content": "Q: 本视频系列的目的是什么？\nA: 本视频系列旨在提供量化金融研究的概述，分享经验，帮助学习者运用量化研究技术，解锁自身机会，还会借助 WorldQuant Brain 平台介绍研究想法的产生过程。"
+  },
+  {
+    "title": "video Introduction A_Beginners_Guide_to_Quantitative_Finance_Research_and_Alpha_Creation - WorldQuant 公司是做什么的？",
+    "content": "Q: WorldQuant 公司是做什么的？\nA: WorldQuant 是全球量化资产管理公司，在全球设有办公室。它通过构建数学研究模型，在全球市场的各类资产中识别和部署投资策略。"
+  },
+  {
+    "title": "video Introduction A_Beginners_Guide_to_Quantitative_Finance_Research_and_Alpha_Creation - 股票市场的核心是什么？",
+    "content": "Q: 股票市场的核心是什么？\nA: 股票市场的核心是买卖上市公司股票的场所，每一股代表对公司的部分所有权，股票价格代表这部分所有权的价值。"
+  },
+  {
+    "title": "video Introduction A_Beginners_Guide_to_Quantitative_Finance_Research_and_Alpha_Creation - 对冲基金与其他投资公司有何不同？",
+    "content": "Q: 对冲基金与其他投资公司有何不同？\nA: 对冲基金与其他投资公司主要有两点不同：一是可能使用杠杆，即借钱来实施投资想法；二是可能卖空股票，投资者借入股票卖出，期望低价买回获利。"
+  },
+  {
+    "title": "video Introduction A_Beginners_Guide_to_Quantitative_Finance_Research_and_Alpha_Creation - 什么是量化对冲基金？",
+    "content": "Q: 什么是量化对冲基金？\nA: 量化对冲基金使用先进的数学模型、算法和统计技术来指导投资决策，构建一套可重复、自动化的投资方法。"
+  },
+  {
+    "title": "video Introduction A_Beginners_Guide_to_Quantitative_Finance_Research_and_Alpha_Creation - 截至 2023 年 12 月美国量化公司的情况如何？",
+    "content": "Q: 截至 2023 年 12 月美国量化公司的情况如何？\nA: 截至 2023 年 12 月，美国约有 400 家量化公司，管理的资产约为 3700 亿美元。"
+  },
+  {
+    "title": "video Introduction A_Beginners_Guide_to_Quantitative_Finance_Research_and_Alpha_Creation - 量化人员与人工分析在处理证券数量上有何差异？",
+    "content": "Q: 量化人员与人工分析在处理证券数量上有何差异？\nA: 人工分析因需详细分析，覆盖的证券数量较少；而量化人员通过模型可同时分析多只证券和数据集，能处理更大的交易量。"
+  },
+  {
+    "title": "video Introduction A_Beginners_Guide_to_Quantitative_Finance_Research_and_Alpha_Creation - 什么是 alphas？",
+    "content": "Q: 什么是 alphas？\nA: alphas 是数学模型，用于预测各种金融工具的未来价格走势，视频将用 WorldQuant Brain 演示如何开发 alphas。"
+  },
+  {
+    "title": "video Introduction A_Beginners_Guide_to_Quantitative_Finance_Research_and_Alpha_Creation - WorldQuant Brain 是什么？",
+    "content": "Q: WorldQuant Brain 是什么？\nA: WorldQuant Brain 是云模拟平台，超 10 万来自 180 个国家的新兴量化人员用其开发和测试想法。部分国家的人才还能成为研究顾问参与研究，按想法质量获报酬。"
+  },
+  {
+    "title": "video Introduction A_Beginners_Guide_to_Quantitative_Finance_Research_and_Alpha_Creation - 什么是量化生态系统？",
+    "content": "Q: 什么是量化生态系统？\nA: 量化生态系统是创建、测试和实施量化信号的基础设施或流程，例如 WorldQuant Brain 提供超 12 万个数据字段用于测试想法。"
+  },
+  {
+    "title": "video Introduction A_Beginners_Guide_to_Quantitative_Finance_Research_and_Alpha_Creation - 量化金融研究为何有趣？",
+    "content": "Q: 量化金融研究为何有趣？\nA: 量化金融研究有趣在于人们可以用相同的 alpha 想法创造不同成果，就像厨师用相同食材做出不同菜肴，每个人会将个人理解、技术和创造力融入数据。"
+  },
+  {
+    "title": "video Introduction Advanced_Research_Ideas - 要点",
+    "content": "- WorldQuant 的首席战略官介绍在 Brain 平台上的高级研究思路，Brain 是提供实时反馈的模拟平台。\n- WorldQuant 将 alpha 定义为预测各类金融工具未来价格走势的数学模型。\n- 技术进步、股票数量增加、全球股票市值增长、交易量上升和信息吸收速度加快，让量化研究人员可利用这些趋势在 Brain 上测试想法。\n- AlphaGo 和 AlphaZero 击败棋类大师，显示机器在复杂任务中超越人类的潜力。\n- 随着数据、计算能力和深度学习算法发展，机器在语音、图像、手写识别等任务上速度远超人类。\n- Brain 拥有约 120,000 个数据字段且数量在增加，是互联网上最大的免费量化数据图书馆之一。\n- 深度学习等技术使量化研究人员能用框架处理大数据集并预测未来数据，拓展数据池。\n- 高级统计、机器学习和深度学习模型可预测缺失的历史数据，增强原始数据覆盖范围，提高 alpha 容量和性能。\n- 模型可对低频数据集进行中间预测，如将季度销售指标提升到每周或每日频率，提高 alpha 周转率和性能。\n- 量化人员可通过预测未来一到五天的回报来构建新的 alpha，或改进使用历史信息的 alpha。\n- 可使用高级模型将多个数据字段组合成更少的预测特征，解决数据集高维问题，避免过拟合。\n- 量化人员可借助机器学习模型拓展量化金融研究思路，如循环神经网络、LSTM、自然语言处理、梯度提升回归和弹性网络回归等。\n- 也可使用 GPT - 4 等大语言模型进行文本分析。\n- GPU 计算、服务器能力和云平台的发展，使量化人员能进行更广泛的模拟和回测。\n- Brain 平台不仅有数据和工具，还有全球协作社区，能让量化人员相互竞争、提升技能。\n- 在 Brain 上可从复杂模拟工具、专家和同行处获得实时反馈。"
+  },
+  {
+    "title": "video Introduction Advanced_Research_Ideas - WorldQuant 对 alpha 的定义是什么？",
+    "content": "Q: WorldQuant 对 alpha 的定义是什么？\nA: WorldQuant 将 alpha 定义为一种数学模型，其目的是预测各类金融工具的未来价格走势。"
+  },
+  {
+    "title": "video Introduction Advanced_Research_Ideas - AlphaGo 和 AlphaZero 的胜利说明了什么？",
+    "content": "Q: AlphaGo 和 AlphaZero 的胜利说明了什么？\nA: AlphaGo 和 AlphaZero 击败棋类大师，这一胜利表明机器在复杂任务中具有超越人类的潜力，原本很多人认为这需要数十年才能实现。"
+  },
+  {
+    "title": "video Introduction Advanced_Research_Ideas - Brain 平台的数据情况如何？",
+    "content": "Q: Brain 平台的数据情况如何？\nA: Brain 平台拥有约 120,000 个数据字段，且数量在不断增加，是互联网上最大的免费量化数据图书馆之一。"
+  },
+  {
+    "title": "video Introduction Advanced_Research_Ideas - 高级模型在 Brain 平台上对数据有什么作用？",
+    "content": "Q: 高级模型在 Brain 平台上对数据有什么作用？\nA: 高级统计、机器学习和深度学习模型可预测缺失的历史数据，增强原始数据覆盖范围，提高 alpha 容量和性能；还能对低频数据集进行中间预测，提高 alpha 周转率和性能。"
+  },
+  {
+    "title": "video Introduction Advanced_Research_Ideas - 量化人员如何在 Brain 上构建或改进 alpha？",
+    "content": "Q: 量化人员如何在 Brain 上构建或改进 alpha？\nA: 量化人员可通过预测未来一到五天的回报构建新的 alpha，或使用 Brain 的统计工具预测收益公告，改进使用历史信息的 alpha。"
+  },
+  {
+    "title": "video Introduction Advanced_Research_Ideas - 如何解决数据集的高维问题？",
+    "content": "Q: 如何解决数据集的高维问题？\nA: 可使用高级模型将多个数据字段组合成更少的预测特征，这些特征包含所有相关数据的本质，能解决数据字段数量超过观测值导致的过拟合问题。"
+  },
+  {
+    "title": "video Introduction Advanced_Research_Ideas - 量化人员在 Brain 上可借助哪些模型拓展研究思路？",
+    "content": "Q: 量化人员在 Brain 上可借助哪些模型拓展研究思路？\nA: 可借助深度学习模型如循环神经网络和 LSTMs，自然语言处理优化数据字段搜索，机器学习模型如梯度 - 提升回归和弹性网络回归，还可用 GPT - 4 进行文本分析。"
+  },
+  {
+    "title": "video Introduction Advanced_Research_Ideas - 技术发展对量化研究有什么影响？",
+    "content": "Q: 技术发展对量化研究有什么影响？\nA: GPU 计算、服务器能力和云平台的发展，使量化人员比以往更有能力和力量进行广泛的模拟和回测。"
+  },
+  {
+    "title": "video Introduction Advanced_Research_Ideas - Brain 平台的独特之处是什么？",
+    "content": "Q: Brain 平台的独特之处是什么？\nA: Brain 平台不仅提供数据和工具，还有全球协作社区，量化人员的想法可在此竞争，还能从复杂模拟工具、专家和同行处获得实时反馈。"
+  },
+  {
+    "title": "video Introduction Alpha_expression_to_PnL_Chart - 要点",
+    "content": "- 本视频展示将 alpha 表达式转化为累计损益（PnL）图表的计算过程，需先观看“Brain 入门”课程视频 1、2、3。\n- 以“负收益率排名”为例，其假设是买入当日负收益或较低收益股票，卖出当日正收益或较高收益股票，是反转策略。\n- “rank”运算符对输入值排名，返回 0 到 1 均匀分布的值。\n- 点击“模拟”并输入设置后，Brain 模拟器为每个金融工具建仓并生成 PnL 图表，背后有 7 个步骤。\n- 通常 alpha 模拟中有 200 到 3000 只股票，示例假设模拟宇宙只有 8 只股票。\n- 模拟“负收益率排名”表达式，设置为市场中性、延迟 1、衰减 0。\n- 步骤 1：评估每只股票的 alpha 表达式，生成指定日期（如 2 月 2 日，因延迟 1 设置）的 alpha 向量。\n- 步骤 2：从向量每个值中减去组内向量值的平均值，使向量值总和为 0，即“中性化”。\n- 步骤 3：对结果值进行缩放或归一化，使 alpha 向量值的绝对和为 1，得到归一化权重向量。\n- 步骤 4：使用归一化权重，从 2000 万美元虚拟资金中为每只股票分配资金，构建投资组合。\n- 步骤 5：根据次日观察到的股票收益率计算 alpha 产生的每日 PnL。\n- 步骤 6：在数年历史跨度（样本内周期，IS 期）内重复步骤 1 到 5，计算每日 PnL。\n- 步骤 7：计算 IS 期内 alpha 的累计 PnL，得到累计 PnL 图表。\n- 2021 年 2 月到 2023 年 1 月为样本外（OS）期，提交 alpha 后会测试其在 OS 期的表现。\n- 若使用其他中性化设置，会对每组股票执行类似操作并汇总 PnL。\n- 若引入“衰减”设置，需额外步骤计算最终 alpha 向量，更多权重分配给最近值。\n- 衰减可降低交易成本或换手率，避免 alpha 过度反应。"
+  },
+  {
+    "title": "video Introduction Alpha_expression_to_PnL_Chart - 观看本视频前需要做什么？",
+    "content": "Q: 观看本视频前需要做什么？\nA: 本视频假设你已观看“Brain 入门”课程视频 1、2、3。若未观看，建议先回去观看这些视频。"
+  },
+  {
+    "title": "video Introduction Alpha_expression_to_PnL_Chart - “负收益率排名”表达式的假设是什么？",
+    "content": "Q: “负收益率排名”表达式的假设是什么？\nA: 该表达式假设买入当日负收益或较低收益的股票，卖出当日正收益或较高收益的股票，是一种反转策略。"
+  },
+  {
+    "title": "video Introduction Alpha_expression_to_PnL_Chart - “rank”运算符的作用是什么？",
+    "content": "Q: “rank”运算符的作用是什么？\nA: “rank”运算符对其内部的输入值进行排名，并返回 0 到 1 之间均匀分布的值。"
+  },
+  {
+    "title": "video Introduction Alpha_expression_to_PnL_Chart - 点击“模拟”后，Brain 模拟器生成 PnL 图表背后有哪些步骤？",
+    "content": "Q: 点击“模拟”后，Brain 模拟器生成 PnL 图表背后有哪些步骤？\nA: 背后有 7 个步骤，包括评估 alpha 表达式生成向量、中性化、缩放或归一化、分配资金构建组合、计算每日 PnL、在 IS 期重复计算、计算累计 PnL 图表。"
+  },
+  {
+    "title": "video Introduction Alpha_expression_to_PnL_Chart - 通常 alpha 模拟中的股票数量是多少？",
+    "content": "Q: 通常 alpha 模拟中的股票数量是多少？\nA: 通常在 alpha 模拟中，股票宇宙中的股票数量在 200 到 3000 只之间。"
+  },
+  {
+    "title": "video Introduction Alpha_expression_to_PnL_Chart - 示例中模拟“负收益率排名”表达式的设置有哪些？",
+    "content": "Q: 示例中模拟“负收益率排名”表达式的设置有哪些？\nA: 设置为市场中性、延迟 1、衰减 0。"
+  },
+  {
+    "title": "video Introduction Alpha_expression_to_PnL_Chart - 步骤 1 中如何生成 alpha 向量？",
+    "content": "Q: 步骤 1 中如何生成 alpha 向量？\nA: 由于设置了延迟 1，使用 T - 1 日期的数据为 T 日期创建 alpha 向量。对负收益率进行排名操作，得到对应每只股票的值向量。"
+  },
+  {
+    "title": "video Introduction Alpha_expression_to_PnL_Chart - 什么是“中性化”？",
+    "content": "Q: 什么是“中性化”？\nA: 从向量每个值中减去组内向量值的平均值，使向量中所有值的总和为 0。组可以是整个市场，也可以是股票的行业分组等。"
+  },
+  {
+    "title": "video Introduction Alpha_expression_to_PnL_Chart - 步骤 3 中缩放或归一化的目的是什么？",
+    "content": "Q: 步骤 3 中缩放或归一化的目的是什么？\nA: 使 alpha 向量值的绝对和为 1，得到的向量可称为归一化权重向量。"
+  },
+  {
+    "title": "video Introduction Alpha_expression_to_PnL_Chart - 步骤 4 中如何构建投资组合？",
+    "content": "Q: 步骤 4 中如何构建投资组合？\nA: 使用归一化权重，从 2000 万美元的虚拟资金中为每只股票分配资金，构建投资组合。"
+  },
+  {
+    "title": "video Introduction Alpha_expression_to_PnL_Chart - 如何计算每日 PnL？",
+    "content": "Q: 如何计算每日 PnL？\nA: 根据次日观察到的股票收益率，结合为每只股票分配的资金，计算每只股票产生的 PnL，再将所有股票的 PnL 相加得到当日总 PnL。"
+  },
+  {
+    "title": "video Introduction Alpha_expression_to_PnL_Chart - 什么是样本内周期（IS 期）和样本外周期（OS 期）？",
+    "content": "Q: 什么是样本内周期（IS 期）和样本外周期（OS 期）？\nA: IS 期是用于计算每日 PnL 的数年历史跨度。如示例中 2016 年 2 月到 2021 年 1 月。OS 期如 2021 年 2 月到 2023 年 1 月，在提交 alpha 后会测试其在该时期的表现。"
+  },
+  {
+    "title": "video Introduction Alpha_expression_to_PnL_Chart - 若使用其他中性化设置，如何计算 PnL？",
+    "content": "Q: 若使用其他中性化设置，如何计算 PnL？\nA: 若模拟宇宙中有多组股票，如 10 组，每组 8 只共 80 只股票，会对每组股票执行类似操作，最后将每组的 PnL 相加得到每日 PnL 并生成累计 PnL 图表。"
+  },
+  {
+    "title": "video Introduction Alpha_expression_to_PnL_Chart - 引入“衰减”设置后有什么不同？",
+    "content": "Q: 引入“衰减”设置后有什么不同？\nA: 引入“衰减”后需额外步骤计算最终 alpha 向量，会结合当日值和前一日衰减后的值，更多权重分配给最近值。"
+  },
+  {
+    "title": "video Introduction Alpha_expression_to_PnL_Chart - “衰减”设置有什么作用？",
+    "content": "Q: “衰减”设置有什么作用？\nA: “衰减”可降低交易成本或换手率，因为它包含了前几日的信息，防止 alpha 过度反应。"
+  },
+  {
+    "title": "video Introduction IQC_Scoring_Merged_Alpha_Performance_criteria - 要点",
+    "content": "- 国际量化锦标赛（IQC）评分基于团队的合并阿尔法表现，与世界量化挑战赛不同。\n- 合并损益（P&L）是将团队成员提交的所有单个阿尔法的表现合并后生成的 P&L 图表，合并阿尔法绩效得分由此计算得出。\n- 合并 P&L 图表假设所有提交的阿尔法权重相等。\n- 合并绩效得分主要取决于三个参数：合并绩效夏普比率、合并绩效回报 - 回撤比率、合并绩效换手率。\n- 应平衡合并阿尔法表现中的参数，如高换手率需有较高夏普比率补偿。\n- 每次在平台上模拟阿尔法时，可在“绩效比较”标签中查看合并绩效得分。\n- 提交对现有阿尔法池无价值的阿尔法会降低合并绩效得分。\n- 阶段 1 仅使用阿尔法的样本内合并绩效计算排行榜得分，阶段 2 还会考虑样本外（OS）绩效。\n- 样本内模型绩效基于构建阿尔法时可见的数据，样本外模型绩效展示阿尔法在不可见数据上的表现。\n- 阶段 1 中，样本内延迟 - 1 和延迟 - 0 绩效驱动得分，二者得分分开计算后得出最终分数。\n- 阶段 2 中，样本内和样本外得分都按比例缩放并对最终得分贡献相同。\n- 可通过提交独特多样的想法、探索新数据集、创建不同延迟和不同流动性宇宙的阿尔法等方式提升排名。\n- 建议价格 - 交易量数据集的换手率低于或接近 40%，并以较高夏普比率补偿。\n- 避免阿尔法对样本内绩效过拟合，以防降低样本外得分。"
+  },
+  {
+    "title": "video Introduction IQC_Scoring_Merged_Alpha_Performance_criteria - 国际量化锦标赛（IQC）的评分方式与世界量化挑战赛有何不同？",
+    "content": "Q: 国际量化锦标赛（IQC）的评分方式与世界量化挑战赛有何不同？\nA: 世界量化挑战赛对单个阿尔法进行评分，每天上限 2000 分；而 IQC 评分基于团队的合并阿尔法表现。"
+  },
+  {
+    "title": "video Introduction IQC_Scoring_Merged_Alpha_Performance_criteria - 什么是合并损益（P&L）？",
+    "content": "Q: 什么是合并损益（P&L）？\nA: 合并 P&L 是将团队成员在 IQC 中提交的所有单个阿尔法的表现合并后生成的 P&L 图表，合并阿尔法绩效得分由此计算。"
+  },
+  {
+    "title": "video Introduction IQC_Scoring_Merged_Alpha_Performance_criteria - 合并绩效得分主要取决于哪些参数？",
+    "content": "Q: 合并绩效得分主要取决于哪些参数？\nA: 主要取决于三个参数：合并绩效夏普比率（越高越好）、合并绩效回报 - 回撤比率（越大越好）、合并绩效换手率（越高得分越低）。"
+  },
+  {
+    "title": "video Introduction IQC_Scoring_Merged_Alpha_Performance_criteria - 如何在平台上查看合并绩效得分？",
+    "content": "Q: 如何在平台上查看合并绩效得分？\nA: 每次在平台上模拟阿尔法时，可在“绩效比较”标签中，相关性和样本内测试状态标签下方查看合并绩效得分。点击“刷新”可查看当前得分及模拟阿尔法提交后的影响。"
+  },
+  {
+    "title": "video Introduction IQC_Scoring_Merged_Alpha_Performance_criteria - 提交什么样的阿尔法会降低合并绩效得分？",
+    "content": "Q: 提交什么样的阿尔法会降低合并绩效得分？\nA: 提交对已有的阿尔法池无价值的阿尔法会降低得分，即该阿尔法不能改善合并阿尔法的整体绩效参数。"
+  },
+  {
+    "title": "video Introduction IQC_Scoring_Merged_Alpha_Performance_criteria - IQC 阶段 1 和阶段 2 在评分上有什么区别？",
+    "content": "Q: IQC 阶段 1 和阶段 2 在评分上有什么区别？\nA: 阶段 1 仅使用阿尔法的样本内合并绩效计算排行榜得分；阶段 2 除样本内绩效外，还会考虑样本外（OS）绩效来计算最终得分。"
+  },
+  {
+    "title": "video Introduction IQC_Scoring_Merged_Alpha_Performance_criteria - 什么是样本内和样本外模型绩效？",
+    "content": "Q: 什么是样本内和样本外模型绩效？\nA: 样本内模型绩效是阿尔法模拟完成后，基于构建阿尔法时可见数据得出的结果；样本外模型绩效展示阿尔法在不可见数据上的表现，可避免模型过拟合。"
+  },
+  {
+    "title": "video Introduction IQC_Scoring_Merged_Alpha_Performance_criteria - 阶段 1 中延迟 - 1 和延迟 - 0 阿尔法得分如何计算？",
+    "content": "Q: 阶段 1 中延迟 - 1 和延迟 - 0 阿尔法得分如何计算？\nA: 延迟 - 1 和延迟 - 0 阿尔法的合并绩效得分分开计算，最终得分按特定公式得出，需同时提交这两种阿尔法。"
+  },
+  {
+    "title": "video Introduction IQC_Scoring_Merged_Alpha_Performance_criteria - 阶段 2 中样本内和样本外得分如何影响最终得分？",
+    "content": "Q: 阶段 2 中样本内和样本外得分如何影响最终得分？\nA: 样本内和样本外得分都按比例缩放，对最终得分贡献相同，且阶段 2 评分会考虑自阶段 1 开始团队提交的所有阿尔法。"
+  },
+  {
+    "title": "video Introduction IQC_Scoring_Merged_Alpha_Performance_criteria - 如何提升在 IQC 排行榜上的排名？",
+    "content": "Q: 如何提升在 IQC 排行榜上的排名？\nA: 可提交独特多样的想法、探索新数据集、创建不同延迟和不同流动性宇宙的阿尔法、控制阿尔法换手率、避免过拟合等。"
+  },
+  {
+    "title": "video Introduction IQC_Scoring_Merged_Alpha_Performance_criteria - 对于价格 - 交易量数据集，换手率有什么建议？",
+    "content": "Q: 对于价格 - 交易量数据集，换手率有什么建议？\nA: 建议价格 - 交易量数据集的换手率低于或接近 40%，但需有较高夏普比率补偿。"
+  },
+  {
+    "title": "video Introduction IQC_Scoring_Merged_Alpha_Performance_criteria - 为什么要避免阿尔法对样本内绩效过拟合？",
+    "content": "Q: 为什么要避免阿尔法对样本内绩效过拟合？\nA: 过拟合可能导致样本外表现不佳，从而降低样本外（OS）得分。"
+  },
+  {
+    "title": "video Introduction IQC_Scoring_Merged_Alpha_Performance_criteria - 团队成员在创建阿尔法时如何分工？",
+    "content": "Q: 团队成员在创建阿尔法时如何分工？\nA: 团队成员可分别处理不同数据集来创建阿尔法，一段时间后可交换数据集，以增加阿尔法池的多样性，提升团队整体得分。"
+  },
+  {
+    "title": "video Introduction IQC_Scoring_Merged_Alpha_Performance_criteria - 如何有效管理阿尔法列表？",
+    "content": "Q: 如何有效管理阿尔法列表？\nA: 利用 Brain 平台的功能，为阿尔法命名、上色和分配标签，以便在比赛过程中高效管理和回顾。"
+  },
+  {
+    "title": "video Introduction IQC_Scoring_Merged_Alpha_Performance_criteria - 有哪些途径可以获取更多关于 IQC 的学习资源？",
+    "content": "Q: 有哪些途径可以获取更多关于 IQC 的学习资源？\nA: 可观看 Learn 部分的视频、阅读文档，通过平台主页的公告了解更新和学习资源，参与社区论坛交流，查看 Brain Tips 系列，参加网络研讨会和问答会。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 要点",
+    "content": "- 2026年国际量化锦标赛（IQC）是聚焦量化金融研究与建模的全球多阶段竞赛，在WorldQuant Brain模拟平台进行。\n- WorldQuant将alphas定义为预测金融工具未来价格走势的数学模型。\n- 2024年IQC有超37000人注册，来自超5300所大学、超111个国家，13支队伍（26人）进入新加坡决赛，赛后为第3阶段决赛选手提供12个就业机会。\n- 2026年IQC注册免费，团队由1 - 4名同一大学的学生、校友或教职工组成。\n- 注册期为3月18日至5月14日，之后团队锁定。\n- 第1阶段资格赛从3月18日至5月19日，通过提交模型得分。\n- 第2阶段国家或地区赛5月27日开始至7月中旬，先线上资格赛，排名靠前队伍进入决赛展示模型。\n- 第3阶段全球决赛7月下旬至9月中旬在新加坡举行，有惊喜问题需解决并展示。\n- 参与者可获免费学习资料，包括Learn to Quant视频和量化金融研究建模文档。\n- 免费研究网络研讨会每周四晚9 - 10点（GMT + 8）英语举行，3月20日开始，还有中文、韩语、越南语场次。\n- 总奖池100000美元，国家/地区赛一等奖3000美元等，全球赛一等奖20000美元等。\n- 有机会成为WorldQuant Brain研究顾问，所有参与者有机会9月在新加坡全球决赛代表国家和大学。\n- 参赛流程为在WorldQuant Brain平台注册或登录、组队、学习资料、提交alphas模型得分。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 2026年国际量化锦标赛（IQC）是什么？",
+    "content": "Q: 2026年国际量化锦标赛（IQC）是什么？\nA: IQC是全球多阶段竞赛，聚焦量化金融研究与建模。参与者在WorldQuant Brain平台开发和回测alphas模型，展示量化技能。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - WorldQuant对alphas的定义是什么？",
+    "content": "Q: WorldQuant对alphas的定义是什么？\nA: WorldQuant将alphas定义为数学模型，旨在预测各种金融工具的未来价格走势，是金融市场分析的关键部分。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 2024年IQC有多少人参加？",
+    "content": "Q: 2024年IQC有多少人参加？\nA: 2024年IQC有超37000人注册，来自超5300所大学、超111个国家，最终13支队伍（26人）进入新加坡决赛。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 2026年IQC的团队组成有什么要求？",
+    "content": "Q: 2026年IQC的团队组成有什么要求？\nA: 团队可由1 - 4名成员组成，所有成员必须来自同一所大学，成员可以是学生、校友或教职工，专业和学位不限。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 2026年IQC的注册时间是什么时候？",
+    "content": "Q: 2026年IQC的注册时间是什么时候？\nA: 注册期从3月18日开始，至5月14日结束。5月14日后团队锁定，不可再更改团队结构。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 2026年IQC各阶段的时间是怎样安排的？",
+    "content": "Q: 2026年IQC各阶段的时间是怎样安排的？\nA: 第1阶段资格赛3月18日 - 5月19日；第2阶段国家或地区赛5月27日开始至7月中旬，先线上资格赛，后决赛；第3阶段全球决赛7月下旬至9月中旬在新加坡举行。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 2026年IQC参与者能获得哪些免费资源？",
+    "content": "Q: 2026年IQC参与者能获得哪些免费资源？\nA: 参与者可获得免费学习资料，如Learn to Quant视频和量化金融研究建模文档，还有免费研究网络研讨会，每周四晚9 - 10点（GMT + 8）英语举行，3月20日开始，也有中文、韩语、越南语场次。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 2026年IQC的奖池有多少？",
+    "content": "Q: 2026年IQC的奖池有多少？\nA: 总奖池为100000美元，其中国家/地区赛每个赛区一等奖3000美元、二等奖2000美元、三等奖1000美元；全球赛一等奖20000美元、二等奖12000美元、三等奖8000美元。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 参加2026年IQC有什么职业机会？",
+    "content": "Q: 参加2026年IQC有什么职业机会？\nA: 有机会成为WorldQuant Brain研究顾问（部分地区），2024年赛后为第3阶段决赛选手提供了12个就业机会（实习或全职）。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 如何参加2026年IQC？",
+    "content": "Q: 如何参加2026年IQC？\nA: 先在WorldQuant Brain平台注册或登录已有账号，然后选择个人参赛或组2 - 4人的团队（成员需来自同一大学），接着学习平台提供的免费资料，最后在平台提交alphas模型得分参赛。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 2026年IQC网络研讨会的内容有哪些？",
+    "content": "Q: 2026年IQC网络研讨会的内容有哪些？\nA: 内容包括WorldQuant Brain和IQC 2026介绍、基础数据、价量数据、构建可提交alphas的技巧、零延迟alphas、期权和向量数据字段等。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 2026年IQC团队奖如何分配？",
+    "content": "Q: 2026年IQC团队奖如何分配？\nA: 所有团队奖品以美元形式平均分配给团队成员，具体资格需遵循Brain平台的官方指南。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 2026年IQC第2阶段国家或地区赛的流程是怎样的？",
+    "content": "Q: 2026年IQC第2阶段国家或地区赛的流程是怎样的？\nA: 先进行线上资格赛，各团队继续提交alphas并积累积分，排名靠前的团队进入国家或地区决赛，在决赛中展示和解释模型。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 2026年IQC第3阶段全球决赛有什么特别之处？",
+    "content": "Q: 2026年IQC第3阶段全球决赛有什么特别之处？\nA: 全球决赛有一个惊喜问题陈述，参赛团队必须解决该问题并在决赛中进行展示。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 2026年IQC网络研讨会有哪些语言版本？",
+    "content": "Q: 2026年IQC网络研讨会有哪些语言版本？\nA: 除英语外，还有普通话、韩语和越南语版本，可在Brain平台的活动页面查找并报名。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 2026年IQC注册有费用吗？",
+    "content": "Q: 2026年IQC注册有费用吗？\nA: 没有，2026年IQC的注册完全免费，旨在消除经济障碍，让更多人参与量化金融竞赛。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 2026年IQC期间可以更换团队吗？",
+    "content": "Q: 2026年IQC期间可以更换团队吗？\nA: 在3月18日 - 5月14日注册期内可以创建新团队、加入现有团队或更换团队，但同一时间只能属于一个团队，5月14日后团队锁定，不可更改。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 2026年IQC参与者能获得什么全球认可？",
+    "content": "Q: 2026年IQC参与者能获得什么全球认可？\nA: 所有参与者有机会在9月新加坡的全球决赛中代表自己的国家和大学，获得一定的全球曝光和认可。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 2026年IQC的模拟平台是什么？",
+    "content": "Q: 2026年IQC的模拟平台是什么？\nA: 是WorldQuant Brain平台，参与者在该平台开发和回测alphas模型，通过提交模型获得比赛分数。"
+  },
+  {
+    "title": "video Introduction Introduction_about_the_International_Quant_Championship_2026 - 2026年IQC网络研讨会如何报名？",
+    "content": "Q: 2026年IQC网络研讨会如何报名？\nA: 英语场次可扫描提供的QR码报名，普通话、韩语、越南语场次可在Brain平台的活动页面查找并注册。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - 要点",
+    "content": "- BRAIN 是 WorldQuant 开发的基于网络的模拟器，可免费注册使用，提供大量数据字段，用于创建预测股票价格的金融模型“alphas”，并能进行回测。\n- BRAIN 平台允许用户轻松完成构建金融模型的收集数据、回测和检查回测稳健性三个步骤，且仅支持以股票为标的工具。\n- Brain Research Consultant Program 为 18 岁以上、居住在符合条件地区的个人提供灵活远程机会，通过构建和提交 alpha 想法参与研究，可获基于绩效的报酬。\n- 成为 Brain Consultant 的要求是年满 18 岁、居住在 BRAIN 运营的国家，无需金融知识和编码经验。\n- 作为 Research Consultant 可获得报酬（每日最高 120 美元，每季度最高 25000 美元）、学习机会和人脉资源。\n- 用户自动加入 WorldQuant Challenge，需获得 10000 积分才有资格获得咨询邀请，积分与提交 alpha 的天数相关，每天最高 2000 分。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - 什么是 BRAIN 平台？",
+    "content": "Q: 什么是 BRAIN 平台？\nA: BRAIN 是 WorldQuant 开发的基于网络的模拟器，可在全球任何地方通过注册访问。它提供大量数据字段，用于创建预测股票价格的金融模型“alphas”，还能对模型进行回测。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - BRAIN 平台能做什么？",
+    "content": "Q: BRAIN 平台能做什么？\nA: BRAIN 平台提供数据字段用于构建金融模型，可对模型进行回测，还能计算夏普比率、拟合度和回撤等指标，帮助评估模型。但仅支持以股票为标的工具。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - 什么是 Brain Research Consultant Program？",
+    "content": "Q: 什么是 Brain Research Consultant Program？\nA: 这是一个为 18 岁以上、居住在符合条件地区的个人提供的灵活远程机会，参与者使用 Brain 模拟平台，构建并提交 alpha 想法参与研究，可获基于绩效的报酬。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - 成为 Brain Consultant 需要满足什么条件？",
+    "content": "Q: 成为 Brain Consultant 需要满足什么条件？\nA: 需年满 18 岁，居住在 BRAIN 运营的国家。无需金融知识和编码经验，但有定量分析能力、熟悉数学和数据处理更佳。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - 成为 Brain Consultant 有什么好处？",
+    "content": "Q: 成为 Brain Consultant 有什么好处？\nA: 主要有三方面好处：一是可根据提交的 alphas 获得报酬，每日最高 120 美元，每季度最高 25000 美元；二是能获得 WorldQuant 经验丰富的量化分析师的培训和指导；三是有机会获得实习和全职岗位，还能与人脉网络交流。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - 如何成为 BRAIN Research Consultant？",
+    "content": "Q: 如何成为 BRAIN Research Consultant？\nA: 先在平台注册成为用户，自动加入 WorldQuant Challenge。通过提交符合阈值的 alphas 获得积分，每天最高 2000 分，达到 10000 分后有资格获得咨询邀请。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - 在 BRAIN 平台上构建金融模型有哪些步骤？",
+    "content": "Q: 在 BRAIN 平台上构建金融模型有哪些步骤？\nA: 大致有五步：收集数据、提出想法或假设、将想法写成机器可读的数学表达式、在历史数据上进行回测、检查回测的稳健性。BRAIN 平台可轻松完成第一步、第四步和第五步。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - 什么是回测？",
+    "content": "Q: 什么是回测？\nA: 回测是指在历史数据上运行模拟，将构建的规则应用于股票市场，以查看其在历史时期可能产生的回报。在 BRAIN 平台上，点击模拟按钮即可进行回测。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - 如何在 BRAIN 平台上提交 alpha？",
+    "content": "Q: 如何在 BRAIN 平台上提交 alpha？\nA: 先在模拟窗口写出金融模型，点击模拟按钮进行回测。若模拟的 alpha 满足平台设置的统计阈值，提交按钮会变绿，即可提交。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - 在 WorldQuant Challenge 中如何获得积分？",
+    "content": "Q: 在 WorldQuant Challenge 中如何获得积分？\nA: 每天提交符合阈值的 alpha 可获得积分，积分与提交天数相关，每天最高 2000 分。达到 10000 分有资格获得咨询邀请。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - 没有金融知识可以成为 Brain Consultant 吗？",
+    "content": "Q: 没有金融知识可以成为 Brain Consultant 吗？\nA: 可以。成为 Brain Consultant 无需金融知识，在参与过程中可获得 WorldQuant 经验丰富的量化分析师的培训和指导。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - 没有编码经验可以使用 BRAIN 平台吗？",
+    "content": "Q: 没有编码经验可以使用 BRAIN 平台吗？\nA: 可以。BRAIN 平台使用 Fast Expression 语言，容易掌握，虽有编码经验是加分项，但不是必需条件。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - BRAIN 平台支持哪些标的工具？",
+    "content": "Q: BRAIN 平台支持哪些标的工具？\nA: BRAIN 平台仅支持以股票为标的工具，不支持债券、货币、商品或期权。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - Research Consultant 的报酬是如何计算的？",
+    "content": "Q: Research Consultant 的报酬是如何计算的？\nA: 报酬有每日和季度两个组成部分。每日最高可累积 120 美元，每个日历季度最高可赚取 25000 美元。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - 如何查看 BRAIN 运营的国家列表？",
+    "content": "Q: 如何查看 BRAIN 运营的国家列表？\nA: 可查看视频中引用的常见问题解答（FAQs），里面有当前 BRAIN 运营的国家列表。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - 在 WorldQuant Challenge 中，提交多少个 alpha 能达到 10000 分？",
+    "content": "Q: 在 WorldQuant Challenge 中，提交多少个 alpha 能达到 10000 分？\nA: 大致需要在至少五天内提交 5 - 10 个 alpha。因为积分与提交天数相关，每天最高 2000 分。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - 新用户如何获取 alpha 想法？",
+    "content": "Q: 新用户如何获取 alpha 想法？\nA: 新用户可观看 BRAIN 平台学习部分的所有视频，并阅读相关文档，从中获取 5 - 10 个 alpha 想法。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - BRAIN 平台的愿景是什么？",
+    "content": "Q: BRAIN 平台的愿景是什么？\nA: WorldQuant Brain 是一个精英全球研究社区，为其想法的力量提供奖励。它是一个虚拟生态系统，让任何人在任何地方都能参与，为对量化金融感兴趣的人提供学习和合作机会。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - 成为 Brain Consultant 后能获得哪些人脉资源？",
+    "content": "Q: 成为 Brain Consultant 后能获得哪些人脉资源？\nA: 顾问可以获得 WorldQuant 的实习和全职岗位机会，还能与其他有定量分析能力的人建立人脉，这些人都是这个精英群体的一部分。"
+  },
+  {
+    "title": "video Introduction Introduction_to_BRAIN_and_the_Research_consultant_program - 在 BRAIN 平台上进行回测后会得到哪些信息？",
+    "content": "Q: 在 BRAIN 平台上进行回测后会得到哪些信息？\nA: 回测后会得到一个损益（PnL）图表，显示在该时间段内持续应用模型买卖股票可能发生的情况。图表下方还有一些统计数据，可作为评估回测效果的客观标准。"
+  },
+  {
+    "title": "video Introduction Learn2Quant_and_BRAIN - 要点",
+    "content": "- WorldQuant Brain 是一个专注于培养量化技能和研究发展的平台，为全球量化研究顾问社区提供支持。\n- 量化金融研究始于好奇心、创造力、数据科学和市场洞察力，成为顶级量化研究员还需竞争社区的支持和前沿工具。\n- WorldQuant Brain 秉持通过竞争促进发展的理念，这是创始人 Igor Tulchinsky 的哲学。\n- 用户可在 Brain 平台将分析和创造技能结合，学习和实践量化工具与技术，获得专家和同行的实时反馈。\n- Brain 平台具有游戏化特点，易于在线访问，既是测试想法的实验室，也是想法竞争的战场。\n- 每月有来自 150 多个国家的超 10 万有志量化研究员登录 WorldQuant Brain 进行研究和测试。\n- 全年会举办大学级别的 AlphaThons 和国际量化锦标赛等竞赛。\n- 去年有 3 万名参与者参加国际量化锦标赛，部分优秀者可能获邀申请成为 Brain 研究顾问。\n- Brain 研究顾问有机会接受 WorldQuant 研究顾问的指导，继续参与竞赛完善阿尔法策略，还可能因想法质量获得报酬。\n- 很多顾问从社区中受益，与全球量化研究员网络合作，分享想法，推动彼此大胆思考和创新。\n- WorldQuant 不断改进 Brain 平台，提供新功能、工具和数据字段。"
+  },
+  {
+    "title": "video Introduction Learn2Quant_and_BRAIN - WorldQuant Brain 是什么？",
+    "content": "Q: WorldQuant Brain 是什么？\nA: WorldQuant Brain 是一个专注于培养量化技能和研究发展的平台，为全球量化研究顾问社区提供支持，具有游戏化特点，易于在线访问。"
+  },
+  {
+    "title": "video Introduction Learn2Quant_and_BRAIN - 成为顶级量化研究员需要什么？",
+    "content": "Q: 成为顶级量化研究员需要什么？\nA: 量化金融研究始于好奇心、创造力、数据科学和市场洞察力，成为顶级量化研究员还需要竞争社区的支持和前沿工具。"
+  },
+  {
+    "title": "video Introduction Learn2Quant_and_BRAIN - WorldQuant Brain 的理念是什么？",
+    "content": "Q: WorldQuant Brain 的理念是什么？\nA: WorldQuant Brain 秉持通过竞争促进发展的理念，这是创始人 Igor Tulchinsky 的哲学。"
+  },
+  {
+    "title": "video Introduction Learn2Quant_and_BRAIN - 用户能在 WorldQuant Brain 平台做什么？",
+    "content": "Q: 用户能在 WorldQuant Brain 平台做什么？\nA: 用户可将分析和创造技能结合，学习和实践量化工具与技术，获得专家和同行的实时反馈，还能测试想法和参与竞争。"
+  },
+  {
+    "title": "video Introduction Learn2Quant_and_BRAIN - 每月有多少人登录 WorldQuant Brain 平台？",
+    "content": "Q: 每月有多少人登录 WorldQuant Brain 平台？\nA: 每月有来自 150 多个国家的超过 10 万有志量化研究员登录 WorldQuant Brain 平台进行研究和测试。"
+  },
+  {
+    "title": "video Introduction Learn2Quant_and_BRAIN - WorldQuant Brain 会举办哪些竞赛？",
+    "content": "Q: WorldQuant Brain 会举办哪些竞赛？\nA: 全年会举办大学级别的 AlphaThons 和国际量化锦标赛等竞赛。"
+  },
+  {
+    "title": "video Introduction Learn2Quant_and_BRAIN - 去年国际量化锦标赛有多少参与者？",
+    "content": "Q: 去年国际量化锦标赛有多少参与者？\nA: 去年有 3 万名参与者参加国际量化锦标赛。"
+  },
+  {
+    "title": "video Introduction Learn2Quant_and_BRAIN - 参加国际量化锦标赛有什么好处？",
+    "content": "Q: 参加国际量化锦标赛有什么好处？\nA: 部分优秀参与者可能获邀申请成为 Brain 研究顾问，有机会接受指导、继续参赛和获得报酬。"
+  },
+  {
+    "title": "video Introduction Learn2Quant_and_BRAIN - Brain 研究顾问能获得什么？",
+    "content": "Q: Brain 研究顾问能获得什么？\nA: Brain 研究顾问可接受 WorldQuant 研究顾问的指导，继续参与竞赛完善阿尔法策略，还可能因想法质量获得报酬，也能从社区中受益。"
+  },
+  {
+    "title": "video Introduction Learn2Quant_and_BRAIN - WorldQuant 如何改进 Brain 平台？",
+    "content": "Q: WorldQuant 如何改进 Brain 平台？\nA: WorldQuant 不断为 Brain 平台提供新功能、新工具和新数据字段，以激励研究人员。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulating_an_Alpha - 要点",
+    "content": "- 视频展示设置模拟参数后平台的运行情况及生成的分析结果\n- “Aggregate Results table”在 2:16 有新布局，去掉了回撤、盈亏和持仓规模列\n- 按年统计的盈亏现在可在信息汇总上方的图表中查看\n- 视频 02:42 开始的四个图形结果仅咨询顾问可在 BRAIN 平台查看\n- 模拟阿尔法需先构思想法，可简单可复杂\n- 选择实现想法所需的运算符和数据集\n- 为想法设置合适的模拟参数\n- 输入包含数据、运算符和常量的阿尔法表达式\n- 平台为每个工具评估输入代码以构建虚拟投资组合\n- 平台按表达式值的比例为每只股票分配一天的投资\n- 若指定中性化，会计算最终值，负值代表空头，正值代表多头\n- 平台根据每日持仓计算并显示模拟盈亏\n- 模拟完成后，平台提供汇总绩效参数和详细分析结果\n- 汇总绩效参数包括夏普比率、回报率、换手率和回撤\n- 详细分析结果包含资本分布、覆盖率、夏普比率和不同市值或行业股票的盈亏等图形结果\n- 绩效来源在行业、板块和市值上越分散，阿尔法越稳健"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulating_an_Alpha - 模拟阿尔法的步骤有哪些？",
+    "content": "Q: 模拟阿尔法的步骤有哪些？\nA: 首先构思阿尔法想法，可简单可复杂；接着选择所需运算符和数据集；然后设置合适模拟参数；再输入包含数据、运算符和常量的阿尔法表达式；平台评估代码构建组合、分配投资；若指定中性化会计算最终值；最后根据持仓计算并显示盈亏。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulating_an_Alpha - “Aggregate Results table”有什么新变化？",
+    "content": "Q: “Aggregate Results table”有什么新变化？\nA: 在 2:16 有新布局，去掉了回撤、盈亏和持仓规模列。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulating_an_Alpha - 按年统计的盈亏在哪里查看？",
+    "content": "Q: 按年统计的盈亏在哪里查看？\nA: 按年统计的盈亏现在可在信息汇总（IS Summary）上方的图表中查看。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulating_an_Alpha - 视频中 02:42 开始的图形结果哪些人能看？",
+    "content": "Q: 视频中 02:42 开始的图形结果哪些人能看？\nA: 视频中 02:42 开始的四个图形结果（Alpha Coverage、Capital Distribution、PnL by Capitalization 和 Sharpe by Sector）仅咨询顾问可在 BRAIN 平台查看。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulating_an_Alpha - 平台如何构建投资组合？",
+    "content": "Q: 平台如何构建投资组合？\nA: 平台为每个工具评估输入代码，按表达式值的比例为每只股票分配一天的投资，此过程每天重复。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulating_an_Alpha - 中性化计算后正负值代表什么？",
+    "content": "Q: 中性化计算后正负值代表什么？\nA: 若指定中性化，计算出的最终值中，负值代表空头，正值代表多头。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulating_an_Alpha - 模拟完成后平台提供哪些结果？",
+    "content": "Q: 模拟完成后平台提供哪些结果？\nA: 平台提供两种结果，一是汇总绩效参数，如夏普比率、回报率、换手率和回撤；二是详细分析结果，包含资本分布等图形结果。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulating_an_Alpha - 怎样判断阿尔法是否稳健？",
+    "content": "Q: 怎样判断阿尔法是否稳健？\nA: 绩效来源在行业、板块和市值上越分散，阿尔法就越稳健。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulating_an_Alpha - NaN 代表什么？",
+    "content": "Q: NaN 代表什么？\nA: NaN 表示无持仓，因此也没有盈亏。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulating_an_Alpha - 如何根据模拟结果判断是否改进信号？",
+    "content": "Q: 如何根据模拟结果判断是否改进信号？\nA: 分析汇总绩效参数，如夏普比率、回报率、换手率和回撤等，若结果不满意，就需进一步改进信号。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulation_Settings - 要点",
+    "content": "- 本视频展示平台模拟设置的使用方法及其对 Alpha 结果的影响，现模拟设置更简单，“Lookback days”自动填充，“Max stock weight” 更名为 “Truncation”。\n- 为 Alpha 设置模拟环境，首先要确定交易金融工具的区域和范围。\n- 交易股票的流动性是关键因素，高流动性范围如 top 500 或 top 200 虽有挑战但因交易成本低更有价值。\n- Alpha 所用数据的时间设置即 “Delay”，可设为使用昨日价格（Delay - 1）或截至当日所选时间的今日价格（Delay - 0）。\n- “Decay” 是对过去指定天数的 Alpha 值进行加权求和，有助于消除重大波动或异常值。\n- 开发多空中性 Alpha 时，“Neutralization” 很重要，可在选定组（如市场交易所或行业）内进行中性化。\n- “Truncation” 可确保不过多资金分配到少数股票，使 Alpha 多元化，建议设置值为 0.1 或更低。\n- 模拟持续时间用于选择回测 Alpha 想法的时长，建议至少使用五年窗口。\n- “Lookback days” 需设置为大于或等于 Alpha 回溯的天数。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulation_Settings - 平台上模拟设置有哪些更新？",
+    "content": "Q: 平台上模拟设置有哪些更新？\nA: 现在模拟设置比以往更简单，平台会自动处理 “Lookback days” 指标并自动填充值，“Max stock weight” 已更名为 “Truncation”。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulation_Settings - 为 Alpha 设置模拟环境的第一步是什么？",
+    "content": "Q: 为 Alpha 设置模拟环境的第一步是什么？\nA: 第一步是确定要交易的金融工具的区域和范围，例如决定交易美国股票后，再选择交易多少只流动性最强的股票。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulation_Settings - 交易股票的流动性有什么影响？",
+    "content": "Q: 交易股票的流动性有什么影响？\nA: 流动性是关键因素，高流动性范围如 top 500 或 top 200 较难开发 Alpha，因为信息吸收快，但此类 Alpha 因交易成本低更有价值。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulation_Settings - 模拟设置中的 “Delay” 是什么？",
+    "content": "Q: 模拟设置中的 “Delay” 是什么？\nA: “Delay” 指 Alpha 所用数据的时间设置，“Delay - 1” 使用昨日价格，“Delay - 0” 使用截至当日所选时间的今日价格。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulation_Settings - “Decay” 设置有什么作用？",
+    "content": "Q: “Decay” 设置有什么作用？\nA: “Decay” 对过去指定天数的 Alpha 值进行加权求和，能帮助消除 Alpha 值的重大波动或异常值，可降低 Alpha 换手率。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulation_Settings - 开发多空中性 Alpha 时 “Neutralization” 如何使用？",
+    "content": "Q: 开发多空中性 Alpha 时 “Neutralization” 如何使用？\nA: 开发多空中性 Alpha 时，需在模拟设置中选择要对 Alpha 进行中性化的组，如市场交易所或行业，也可在表达式框中用 “IndNeut” 运算符自定义组。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulation_Settings - “Truncation” 设置的作用和建议值是多少？",
+    "content": "Q: “Truncation” 设置的作用和建议值是多少？\nA: “Truncation” 可确保不过多资金分配到少数股票，使 Alpha 多元化，建议设置值为 0.1 或更低，即控制单只股票的风险敞口在 10% 以内。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulation_Settings - 模拟持续时间有什么建议？",
+    "content": "Q: 模拟持续时间有什么建议？\nA: 模拟持续时间用于回测 Alpha 想法，建议使用至少五年的窗口进行模拟。"
+  },
+  {
+    "title": "video Introduction Making_an_Alpha_Simulation_Settings - “Lookback days” 如何设置？",
+    "content": "Q: “Lookback days” 如何设置？\nA: “Lookback days” 必须设置为大于或等于 Alpha 回溯的天数，因为 Alpha 通常需用过去信息生成当前持仓。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 要点",
+    "content": "- 平台对 Alpha 进行样本外（OS）测试评估其潜在效用，模拟设置“Max stock weight”更名为“Truncation”。\n- Alpha 进入生产交易前需经历不同阶段，平台对其进行的测试分为基础测试和性能测试。\n- 基础测试有 8 个，在 OSTEST - PENDING 阶段进行，OSTEST - FAIL 表示至少一项基础测试失败。\n- 性能测试有 2 个，在 OSTEST2 - PENDING 阶段进行，通常更难通过。\n- 检查权重测试确保资本不过度集中于少数股票，提交前应用，单股最大权重小于 10% 可通过，模拟设置中“Truncation”小于 0.1 可通过。\n- 子宇宙测试确保 Alpha 性能并非源于所选宇宙中少量工具，子宇宙夏普比率大于特定公式计算值可通过，公式因 Delay - 1 和 Delay - 0 Alpha 而异。\n- 超宇宙测试中，Alpha 在次大标准宇宙的夏普比率大于自身夏普比率的 0.7 倍可通过。\n- 排名夏普测试中，应用特定算子后 Alpha 的夏普比率为正，且排名夏普与原始夏普比率大于等于 0.5 或排名夏普大于 0.15 可通过。\n- 偏差测试检测 Alpha 中的前向偏差，表达式 Alpha 不失败，Python Alpha 需在代码中按需写 'di - delay'。\n- 相关测试是唯一性测试，与外部 WebSim Alpha 的 PnL 相关性小于 0.7、PnL 位置或交易相关性小于 0.4 或夏普比率高 10% 可通过。\n- CheckCorrAll 测试至少需三个周末运行，期间 OSTEST 状态页显示结果待处理。\n- IS 夏普测试旨在剔除随机噪声，使 Alpha 多年表现稳定并最大化夏普比率可通过。\n- OS 夏普测试目的与 IS 夏普测试相同，Alpha 满足不同区间夏普要求，纳入逻辑参数、减少过度拟合可通过。\n- 新高测试中，提交的 Alpha 在平台累积 PnL 曲线达到新高可通过。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 平台对 Alpha 进行的测试分为哪几类？",
+    "content": "Q: 平台对 Alpha 进行的测试分为哪几类？\nA: 平台对 Alpha 进行的测试分为基础测试和性能测试两类。基础测试有 8 个，在 OSTEST - PENDING 阶段进行；性能测试有 2 个，在 OSTEST2 - PENDING 阶段进行。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 检查权重测试的通过条件是什么？",
+    "content": "Q: 检查权重测试的通过条件是什么？\nA: 检查权重测试确保资本不过度集中于少数股票。单股最大权重小于 10% 可通过该测试，若在模拟设置中将“Truncation”设为小于 0.1，Alpha 也能通过此测试。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 子宇宙测试如何确保 Alpha 性能？",
+    "content": "Q: 子宇宙测试如何确保 Alpha 性能？\nA: 子宇宙测试确保 Alpha 性能并非源于所选宇宙中少量工具。Alpha 的子宇宙夏普比率需大于特定公式计算值才能通过，公式因 Delay - 1 和 Delay - 0 Alpha 而异。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 超宇宙测试的通过标准是什么？",
+    "content": "Q: 超宇宙测试的通过标准是什么？\nA: 超宇宙测试中，当 Alpha 在次大标准宇宙的夏普比率大于其自身夏普比率的 0.7 倍时，Alpha 可通过该测试。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 排名夏普测试的通过规则是怎样的？",
+    "content": "Q: 排名夏普测试的通过规则是怎样的？\nA: 应用特定算子后 Alpha 的夏普比率为正，且排名夏普与原始夏普比率大于等于 0.5 ，或者排名夏普大于 0.15 ，Alpha 可通过排名夏普测试。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 偏差测试针对不同类型 Alpha 有何要求？",
+    "content": "Q: 偏差测试针对不同类型 Alpha 有何要求？\nA: 偏差测试检测 Alpha 中的前向偏差。表达式 Alpha 不会失败该测试，而 Python Alpha 需要在代码中按需写入 'di - delay'。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 相关测试的通过条件有哪些？",
+    "content": "Q: 相关测试的通过条件有哪些？\nA: 相关测试是唯一性测试。若 Alpha 与外部 WebSim Alpha 的 PnL 相关性小于 0.7、PnL 位置或交易相关性小于 0.4，或者 Alpha 比同组中 PnL 位置或交易相关性超 0.7 阈值的 Alpha 夏普比率高 10%，则可通过测试。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - CheckCorrAll 测试需要多长时间？",
+    "content": "Q: CheckCorrAll 测试需要多长时间？\nA: CheckCorrAll 测试至少需要三个周末来运行，在测试期间，OSTEST 状态页面会将测试结果描述为待处理。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 如何让 Alpha 通过 IS 夏普测试？",
+    "content": "Q: 如何让 Alpha 通过 IS 夏普测试？\nA: IS 夏普测试旨在剔除随机噪声。要让 Alpha 通过该测试，需使 Alpha 在多年间有稳定的表现，并最大化其夏普比率。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - OS 夏普测试的目的和通过方法是什么？",
+    "content": "Q: OS 夏普测试的目的和通过方法是什么？\nA: OS 夏普测试目的与 IS 夏普测试相同，都是分离随机噪声和真实 Alpha。Alpha 需满足不同区间的夏普要求，纳入逻辑参数、减少过度拟合可提高通过概率。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 新高测试的通过标准是什么？",
+    "content": "Q: 新高测试的通过标准是什么？\nA: 新高测试中，当提交的 Alpha 在平台上可见的累积 PnL 曲线达到新的高点时，该 Alpha 可通过此测试。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 基础测试失败会有什么状态显示？",
+    "content": "Q: 基础测试失败会有什么状态显示？\nA: 若 Alpha 在基础测试中至少有一项失败，其状态会显示为 OSTEST - FAIL。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 性能测试通常比基础测试更难通过吗？",
+    "content": "Q: 性能测试通常比基础测试更难通过吗？\nA: 是的，性能测试通常需要更长时间才能通过，相比基础测试难度更大，它在 OSTEST2 - PENDING 阶段进行。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 检查权重测试在什么时候应用？",
+    "content": "Q: 检查权重测试在什么时候应用？\nA: 检查权重测试在提交 Alpha 之前应用，用于确保 Alpha 资本不过度集中于少数股票，保证其多元化。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 子宇宙测试中公式与 Alpha 类型有什么关系？",
+    "content": "Q: 子宇宙测试中公式与 Alpha 类型有什么关系？\nA: 子宇宙测试中，公式因 Delay - 1 和 Delay - 0 Alpha 类型不同而不同，Alpha 的子宇宙夏普比率需大于对应公式计算值才能通过测试。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 如何提高 Alpha 通过相关测试的概率？",
+    "content": "Q: 如何提高 Alpha 通过相关测试的概率？\nA: 要使 Alpha 通过相关测试，可尝试新的想法、不同的算子、不同类别的数据集，以及对想法进行不同的实现方式。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 排名夏普测试中算子是如何应用的？",
+    "content": "Q: 排名夏普测试中算子是如何应用的？\nA: 排名夏普测试中，分别对 Alpha 的多头和空头应用“rank”算子和指数为 3 的幂运算，之后再将每侧重新缩放至原始大小。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 偏差测试对 Python Alpha 的要求有什么作用？",
+    "content": "Q: 偏差测试对 Python Alpha 的要求有什么作用？\nA: 偏差测试要求 Python Alpha 在代码中按需写入 'di - delay'，其作用是避免在回测时使用比模拟日期更新的数据，防止前向偏差。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - 新高测试能体现 Alpha 的什么特点？",
+    "content": "Q: 新高测试能体现 Alpha 的什么特点？\nA: 新高测试中，若 Alpha 能通过，说明它在累积 PnL 曲线上达到新的高点，通常表明该 Alpha 表现良好。"
+  },
+  {
+    "title": "video Introduction OSTests_in_an_Alpha - IS 夏普测试和 OS 夏普测试有什么相同点？",
+    "content": "Q: IS 夏普测试和 OS 夏普测试有什么相同点？\nA: IS 夏普测试和 OS 夏普测试的目的相同，都是为了将随机噪声从真实 Alpha 中分离出来。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 要点",
+    "content": "- 开发阿尔法策略时需考虑因子风险和特质信号两种风险，应最小化因子风险以稳定表现。\n- 因子风险源于学术金融模型，如 CAPM 和套利定价理论。\n- 常见因子风险包括贝塔风险、动量、规模、价值、成长、残差波动率、杠杆和流动性。\n- 因子风险会增加不同投资策略间的相关性，引发清算效应并放大损失。\n- 建议维持独特的阿尔法池，减少常见因子暴露以稳定表现，如动量因子曾在 60 年内突然损失 10% - 30%。\n- 量化研究人员可创建风险中性阿尔法，通过使阿尔法持仓对目标因子风险中性化，强化特质成分。\n- 在 Brain 模拟平台上，风险中性化后的阿尔法通常夏普比率更高、回撤更低，但换手率略有增加。\n- 设计研究思路时应管理因子风险暴露。\n- 量化研究需复杂方法识别和实施研究思路，同时注重风险管理。\n- 通过阅读研究论文并在 Brain 上测试不同阿尔法，可加深对量化研究的理解。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 什么是因子风险？",
+    "content": "Q: 什么是因子风险？\nA: 因子风险指对广泛市场或风格因子的暴露，如规模、价值、动量和波动率等，源于学术金融模型，如 CAPM 和套利定价理论。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 常见的因子风险有哪些？",
+    "content": "Q: 常见的因子风险有哪些？\nA: 常见因子风险包括贝塔风险（投资组合对市场方向的暴露）、动量（对近期涨跌趋势股票的暴露）、规模（大盘股和小盘股的回报差异）、价值（含盈利收益率、股息收益率和市净率）、成长（基于销售或长期预测盈利增长区分股票）、残差波动率、杠杆和流动性。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 为什么要消除因子风险暴露？",
+    "content": "Q: 为什么要消除因子风险暴露？\nA: 因子风险会增加不同投资策略间的相关性，若某投资风格因因子出现回撤，可能波及其他有相同因子暴露的风格。还存在清算效应，会放大损失，因此要消除暴露以稳定表现。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 如何创建风险中性阿尔法？",
+    "content": "Q: 如何创建风险中性阿尔法？\nA: 过程与创建普通阿尔法类似，从想法开始，实施、回测并改进。不同的是，要使阿尔法产生的持仓对目标因子风险中性化，专注构建更强的特质成分。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 风险中性化后的阿尔法有什么特点？",
+    "content": "Q: 风险中性化后的阿尔法有什么特点？\nA: 通常具有更高的夏普比率和更低的回撤，但会以换手率的小幅增加为代价。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 量化研究中风险管理的重要性是什么？",
+    "content": "Q: 量化研究中风险管理的重要性是什么？\nA: 量化研究不仅需要复杂方法识别和实施研究思路，还需严格注重风险管理，以应对因子风险带来的相关性增加和清算效应等问题。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 怎样加深对量化研究的理解？",
+    "content": "Q: 怎样加深对量化研究的理解？\nA: 可通过阅读研究论文，将相关想法应用到不同的阿尔法上，并在 Brain 模拟平台进行测试，从而加深理解。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 动量因子的风险情况如何？",
+    "content": "Q: 动量因子的风险情况如何？\nA: 动量因子容易出现崩溃情况，在过去 60 年中曾经历 10% - 30%的突然损失。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 阿尔法的定义是什么？",
+    "content": "Q: 阿尔法的定义是什么？\nA: WorldQuant 将阿尔法定义为一个数学模型，用于预测各种金融工具的未来价格走势。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 贝塔风险是如何衡量的？",
+    "content": "Q: 贝塔风险是如何衡量的？\nA: 贝塔风险通过股票收益率与市场收益率的时间序列回归来衡量，反映投资组合对市场方向的暴露程度。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 价值因子包含哪些成分？",
+    "content": "Q: 价值因子包含哪些成分？\nA: 价值因子包含三个成分，分别是盈利收益率、股息收益率和市净率，它们分别基于公司的盈利、股息支付和最新报告的账面价值来捕捉回报差异。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 成长因子如何区分股票？",
+    "content": "Q: 成长因子如何区分股票？\nA: 成长因子根据股票的销售前景或长期预测盈利增长来区分不同的股票。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 因子风险会带来哪些影响？",
+    "content": "Q: 因子风险会带来哪些影响？\nA: 因子风险会增加不同投资策略间的相关性，导致一个投资风格的回撤波及其他有相同因子暴露的风格。还会产生清算效应，将负面冲击传递到研究的其他无关领域，放大损失。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 维持独特阿尔法池有什么作用？",
+    "content": "Q: 维持独特阿尔法池有什么作用？\nA: 可以减少常见因子暴露，有助于稳定阿尔法池的表现，降低因子风险带来的不利影响。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 风险中性阿尔法的创建周期是怎样的？",
+    "content": "Q: 风险中性阿尔法的创建周期是怎样的？\nA: 与创建普通阿尔法类似，从提出想法开始，接着进行实施、回测，最后改进。但要使持仓对目标因子风险中性化，强化特质成分。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 在 Brain 平台上进行风险中性化测试有什么效果？",
+    "content": "Q: 在 Brain 平台上进行风险中性化测试有什么效果？\nA: 通常能看到阿尔法的夏普比率提高，回撤降低，但会伴随换手率的小幅上升。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 量化研究需要具备哪些能力？",
+    "content": "Q: 量化研究需要具备哪些能力？\nA: 需要有复杂的方法来识别和实施研究思路，同时要严格注重风险管理，还需通过阅读研究和实践积累专业知识和直觉。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 规模因子是如何体现的？",
+    "content": "Q: 规模因子是如何体现的？\nA: 规模因子体现为大盘股和小盘股之间的回报差异。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 为什么量化研究要注重风险管理？",
+    "content": "Q: 为什么量化研究要注重风险管理？\nA: 因为在开发阿尔法策略时存在因子风险等多种风险，注重风险管理可避免因子风险带来的相关性增加、清算效应和损失放大等问题。"
+  },
+  {
+    "title": "video Introduction Risk_Management - 怎样在量化研究中应用所学知识？",
+    "content": "Q: 怎样在量化研究中应用所学知识？\nA: 阅读研究论文，将其中想法应用到不同阿尔法上，并在 Brain 平台测试，不断加深对量化研究的理解和应用能力。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 要点",
+    "content": "- 可通过平台上的数学运算符组合不同的 Alpha 想法，结合两个有逻辑关联想法的最佳方式是使用 scale 运算符\n- 之前学习了反转和成交量比率两个 Alpha 想法，反转指今日涨则明日跌、今日跌则明日涨，成交量比率指当前成交量相对过去几天均值越高市场越看好\n- scale 运算符可使 Alpha 组合的账本规模为 1，即所有工具上 Alpha 绝对值之和为 1，若要调整账本规模可使用 `scale(x)` 乘以目标值\n- 回测模拟运行前五年，每天生成一个 Alpha 向量，负值股票做空，正值股票做多\n- 模拟环境使用流动性排名前 3000 的美国股票，单只股票最大持仓资本为 10%\n- 使用 Delay - 1 数据防止前瞻偏差，Alpha 在子行业层面进行中性化\n- 结合负收益率之和与衰减成交量比率的 Alpha 组合，夏普比率为 2.2，收益回撤比约为 4，换手率约 40%\n- 该组合在全市场覆盖良好，平均交易约 2800 只工具，不同市值股票有多元化的 PnL 流，资本在各行业分布均匀\n- 中和运算符通过从同组所有股票的平均值中减去某只股票的 Alpha 值来实现，正值做多，负值做空\n- 使用子行业作为分组对基本 Alpha 进行中和，可结合 group mean 运算符并对表达式取排名来优化结果\n- group mean 运算符输入为值 X、中和组和权重，返回每个工具组的均值，权重参数可计算加权均值\n- 中和操作的回测模拟同样运行前五年，使用流动性前 3000 只美国股票，单只股票最大持仓 10%，用 delay zero 防止前瞻偏差\n- 中和操作后的 Alpha 组合夏普比率为 2.4，收益回撤比约为 4，换手率约 40%，市场覆盖、不同市值 PnL、行业资本分布和各行业夏普表现良好"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 如何结合不同的 Alpha 想法？",
+    "content": "Q: 如何结合不同的 Alpha 想法？\nA: 若两个 Alpha 想法有逻辑关联，最佳方式是使用 scale 运算符。该运算符可使 Alpha 账本规模为 1，若要调整账本规模，可使用 `scale(x)` 乘以目标值。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 之前学过哪些 Alpha 想法？",
+    "content": "Q: 之前学过哪些 Alpha 想法？\nA: 之前学习了两个 Alpha 想法。一是反转，即今日涨明日跌、今日跌明日涨，对价格以负收益率实现；二是成交量比率，当前成交量相对过去几天均值越高，市场对该股票越看好。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - scale 运算符的作用是什么？",
+    "content": "Q: scale 运算符的作用是什么？\nA: scale 运算符可将 Alpha 调整到账本规模为 1，也就是所有工具上 Alpha 绝对值之和为 1。若要调整到不同账本规模，如 1000，可使用 `scale(x)` 乘以 1000。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 回测模拟的设置是怎样的？",
+    "content": "Q: 回测模拟的设置是怎样的？\nA: 回测模拟运行前五年，每天生成一个 Alpha 向量。使用流动性排名前 3000 的美国股票，单只股票最大持仓资本为 10%。使用 Delay - 1 或 delay zero 数据防止前瞻偏差。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 结合负收益率之和与衰减成交量比率的 Alpha 组合表现如何？",
+    "content": "Q: 结合负收益率之和与衰减成交量比率的 Alpha 组合表现如何？\nA: 该组合夏普比率为 2.2，收益回撤比约为 4，换手率约 40%。在全市场覆盖良好，平均交易约 2800 只工具，不同市值股票有多元化 PnL 流，资本在各行业分布均匀。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 中和运算符的工作原理是什么？",
+    "content": "Q: 中和运算符的工作原理是什么？\nA: 进行中和操作时，选择要中和 Alpha 的组，将同组所有股票的平均值减去某只股票的 Alpha 值。若结果为正，模拟器做多该股票；若为负，则做空。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 如何使用 group mean 运算符进行中和操作？",
+    "content": "Q: 如何使用 group mean 运算符进行中和操作？\nA: group mean 运算符输入为值 X、中和组和权重，返回每个工具组的均值。可使用子行业等作为分组，对基本 Alpha 进行中和，并对表达式取排名优化结果。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 中和操作后的 Alpha 组合表现怎样？",
+    "content": "Q: 中和操作后的 Alpha 组合表现怎样？\nA: 中和操作后的 Alpha 组合夏普比率为 2.4，收益回撤比约为 4，换手率约 40%。市场覆盖、不同市值 PnL、行业资本分布和各行业夏普表现良好。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 为什么要使用 Delay - 1 或 delay zero 数据？",
+    "content": "Q: 为什么要使用 Delay - 1 或 delay zero 数据？\nA: 使用 Delay - 1 或 delay zero 数据是为了防止前瞻偏差，即使用特定时间戳之前的数据开始交易，避免使用未来信息影响策略表现。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 单只股票的最大持仓资本是多少？",
+    "content": "Q: 单只股票的最大持仓资本是多少？\nA: 在模拟环境中，单只股票最大持仓资本为 10%，以控制风险和保证投资组合的分散性。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 如何判断模拟器对股票是做多还是做空？",
+    "content": "Q: 如何判断模拟器对股票是做多还是做空？\nA: 在回测模拟中，若股票的 Alpha 值为负，模拟器做空该股票；若为正，则做多。中和操作后，最终值为正做多，为负做空。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 中和操作可以选择哪些分组？",
+    "content": "Q: 中和操作可以选择哪些分组？\nA: 中和操作可选择的分组包括子行业、行业、部门或常数等矩阵，可根据具体需求和策略选择合适的分组。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - group mean 运算符的权重参数有什么作用？",
+    "content": "Q: group mean 运算符的权重参数有什么作用？\nA: group mean 运算符的权重参数可用于计算加权均值，通过设置不同的权重，可对不同工具组的均值计算产生不同影响。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 如何优化最终的 Alpha 结果？",
+    "content": "Q: 如何优化最终的 Alpha 结果？\nA: 可对中和操作后的表达式取排名来优化最终 Alpha 结果，还可通过合理选择组合的 Alpha 想法、调整账本规模等方式提升策略表现。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 不同 Alpha 组合的市场覆盖情况如何？",
+    "content": "Q: 不同 Alpha 组合的市场覆盖情况如何？\nA: 在选择交易流动性前 3000 只美国股票的情况下，结合负收益率之和与衰减成交量比率的组合平均交易约 2800 只工具，中和操作后的组合市场覆盖也较好。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 不同 Alpha 组合在各行业的资本分布情况怎样？",
+    "content": "Q: 不同 Alpha 组合在各行业的资本分布情况怎样？\nA: 两种 Alpha 组合的资本在各行业均分布较为均匀，有助于分散风险，避免过度集中在某些行业。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 不同 Alpha 组合在不同市值股票上的 PnL 表现如何？",
+    "content": "Q: 不同 Alpha 组合在不同市值股票上的 PnL 表现如何？\nA: 两种 Alpha 组合在不同市值股票上都有多元化的 PnL 流，说明策略在不同市值股票上都有一定的盈利能力和适应性。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 不同 Alpha 组合在各行业的夏普比率表现如何？",
+    "content": "Q: 不同 Alpha 组合在各行业的夏普比率表现如何？\nA: 两种 Alpha 组合在各行业的夏普比率表现都不错，表明策略在不同行业都有较好的风险调整后收益。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 回测模拟生成的 Alpha 向量有什么作用？",
+    "content": "Q: 回测模拟生成的 Alpha 向量有什么作用？\nA: 回测模拟运行前五年，每天生成的 Alpha 向量用于判断股票的买卖方向，负值股票做空，正值股票做多。"
+  },
+  {
+    "title": "video Introduction Scale_GroupMean_operators - 如何防止回测模拟中的前瞻偏差？",
+    "content": "Q: 如何防止回测模拟中的前瞻偏差？\nA: 可使用 Delay - 1 数据，即使用特定时间戳之前的数据开始交易；也可在模拟设置中使用 delay zero 来防止前瞻偏差。"
+  },
+  {
+    "title": "video Introduction Simulation_Results - 要点",
+    "content": "- 模拟完成后，平台提供的结果有两种形式：综合性能参数和综合性能参数的详细分析。\n- 综合性能参数包括回报、盈亏（PnL）、信息比率（夏普比率）、换手率和回撤。\n- 回报是每年每日回报的平均值，每日回报 =（今日收盘价 - 昨日收盘价）/ 昨日收盘价。\n- 盈亏（PnL）是 Alpha 想法产生的利润和损失，通过对交易范围内每只股票的持仓和每日回报的乘积求和计算。\n- 信息比率（夏普比率）提供风险调整后的回报，是模型预测能力的关键指标，计算方式为每日 PnL 的均值除以每日 PnL 的波动率（标准差），夏普比率是年化的信息比率，等于信息比率乘以 $\\sqrt{252}$，252 是一年估计的交易日数量。\n- 换手率代表交易信号的成本，等于交易价值与持仓价值的比率，开发 Alpha 时应将换手率控制在 40% 以下。\n- 回撤表示回测中任何一年发生的最大损失的百分比，回报 - 回撤比率应大于 1。\n- 平台会提供综合性能参数的深入分析，包括资本分布、覆盖率、夏普比率和不同行业、板块、市值的股票组合产生的 PnL 的图形结果。\n- 量化 Alpha 中，性能来源在行业、板块和市值上越分散，Alpha 越稳健，可防止集中风险。"
+  },
+  {
+    "title": "video Introduction Simulation_Results - 模拟完成后平台提供的结果有哪些形式？",
+    "content": "Q: 模拟完成后平台提供的结果有哪些形式？\nA: 模拟完成后，平台提供的结果有两种形式，分别是综合性能参数和综合性能参数的详细分析。"
+  },
+  {
+    "title": "video Introduction Simulation_Results - 综合性能参数包含什么？",
+    "content": "Q: 综合性能参数包含什么？\nA: 综合性能参数包括回报、盈亏（PnL）、信息比率（夏普比率）、换手率和回撤。"
+  },
+  {
+    "title": "video Introduction Simulation_Results - 回报是如何计算的？",
+    "content": "Q: 回报是如何计算的？\nA: 回报是每年每日回报的平均值，每日回报的计算公式为（今日收盘价 - 昨日收盘价）/ 昨日收盘价。"
+  },
+  {
+    "title": "video Introduction Simulation_Results - 如何计算盈亏（PnL）？",
+    "content": "Q: 如何计算盈亏（PnL）？\nA: 盈亏（PnL）是 Alpha 想法产生的利润和损失，通过对交易范围内每只股票的持仓和每日回报的乘积求和来计算。"
+  },
+  {
+    "title": "video Introduction Simulation_Results - 信息比率和夏普比率有什么关系？",
+    "content": "Q: 信息比率和夏普比率有什么关系？\nA: 信息比率提供风险调整后的回报，夏普比率是年化的信息比率。夏普比率等于信息比率乘以 $\\sqrt{252}$，252 是一年估计的交易日数量。"
+  },
+  {
+    "title": "video Introduction Simulation_Results - 信息比率（夏普比率）有什么作用？",
+    "content": "Q: 信息比率（夏普比率）有什么作用？\nA: 信息比率（夏普比率）是模型预测能力的关键指标，比率越高，Alpha 越好。多年回测中该比率更稳定，表明信号表现更一致。"
+  },
+  {
+    "title": "video Introduction Simulation_Results - 换手率代表什么，有什么要求？",
+    "content": "Q: 换手率代表什么，有什么要求？\nA: 换手率代表交易信号的成本，等于交易价值与持仓价值的比率。开发 Alpha 时，应将换手率控制在 40% 以下。"
+  },
+  {
+    "title": "video Introduction Simulation_Results - 回撤的含义是什么，有什么标准？",
+    "content": "Q: 回撤的含义是什么，有什么标准？\nA: 回撤表示回测中任何一年发生的最大损失的百分比，作为实践，回报 - 回撤比率应大于 1，回撤越低越好。"
+  },
+  {
+    "title": "video Introduction Simulation_Results - 平台对综合性能参数的详细分析包括什么？",
+    "content": "Q: 平台对综合性能参数的详细分析包括什么？\nA: 平台会提供综合性能参数的深入分析，包括资本分布、覆盖率、夏普比率和不同行业、板块、市值的股票组合产生的 PnL 的图形结果。"
+  },
+  {
+    "title": "video Introduction Simulation_Results - 在量化 Alpha 中，为什么要注重性能来源的分散性？",
+    "content": "Q: 在量化 Alpha 中，为什么要注重性能来源的分散性？\nA: 在量化 Alpha 中，交易的是大量股票。性能来源在行业、板块和市值上越分散，表明 Alpha 在不同类型股票中都有效，可防止对给定板块、行业或其他标准组的集中风险。"
+  },
+  {
+    "title": "video Introduction The_Power_of_Diversity - 要点",
+    "content": "- 本视频聚焦量化研究中阿尔法因子组合的多样性，通过实例展示创建多样化阿尔法因子及组合方法，强调多样性对提升策略表现的重要性。\n- WorldQuant首席策略官Nitish Maini介绍该系列课程可提升量化金融研究技能并在Brain平台应用。\n- 单一阿尔法因子通常不够强，量化人员常组合信号形成更强信号。\n- WorldQuant将阿尔法定义为预测金融工具未来价格走势的数学模型。\n- 多年来开发了多种金融模型，如资本资产定价模型等，多样性是量化研究的基石。\n- 风险和回报图展示了有效前沿，y轴为预期回报，x轴为风险（标准差）。\n- 组合低相关性（小于0.5）的阿尔法因子可降低投资组合波动性，提高夏普比率。\n- 低相关性还能降低换手率，提高扣除交易成本后的绩效。\n- 可通过使用不同基础数据、创建多样化阿尔法因子和采用不同组合方式实现多样性。\n- 不同数据类别（如情绪、分析师、期权、模型数据等）可用于创建阿尔法因子。\n- 阿尔法因子多样化维度包括交易想法、使用的函数（时间序列和横截面函数）。\n- 时间序列函数处理单个公司一段时间的数据，横截面函数分析多个公司某一时刻的数据。\n- 可通过不同持有期、换手率区间（低<5%、中5%-15%、高>15%）或不同作者创建的阿尔法因子池实现多样化。\n- 组合技术包括等权重组合、风险平价技术、相关性加权组合和均值 - 方差优化。\n- 在Brain平台筛选中换手率和低相关性的250个阿尔法因子，用等权重策略组合成超级阿尔法因子，夏普比率显著提高。\n- 回报 - 回撤比率高于1被认为良好，该超级阿尔法因子比率达13。"
+  },
+  {
+    "title": "video Introduction The_Power_of_Diversity - WorldQuant对阿尔法的定义是什么？",
+    "content": "Q: WorldQuant对阿尔法的定义是什么？\nA: WorldQuant将阿尔法定义为一个数学模型，该模型旨在预测各种金融工具的未来价格走势。"
+  },
+  {
+    "title": "video Introduction The_Power_of_Diversity - 为什么多样性是量化研究的基石？",
+    "content": "Q: 为什么多样性是量化研究的基石？\nA: 因为组合的阿尔法信号越多样，策略的风险调整后回报（夏普比率）可能越好。低相关性（小于0.5）的阿尔法组合可降低波动性，还能降低换手率，提高扣除交易成本后的绩效。"
+  },
+  {
+    "title": "video Introduction The_Power_of_Diversity - 什么是有效前沿？",
+    "content": "Q: 什么是有效前沿？\nA: 有效前沿是风险和回报关系图中的一条抛物线。y轴代表预期回报，x轴表示风险（标准差），图上每个点代表不同比例组合证券的投资组合，连接这些点的抛物线就是有效前沿，其上风险最低的是最小方差组合。"
+  },
+  {
+    "title": "video Introduction The_Power_of_Diversity - 如何实现阿尔法因子的多样性？",
+    "content": "Q: 如何实现阿尔法因子的多样性？\nA: 可通过使用不同的底层数据，如情绪、分析师、期权、模型数据等；在交易想法、使用的函数（时间序列和横截面函数）、持有期、换手率区间等维度进行多样化；还可采用不同的组合技术，如等权重组合、风险平价技术等。"
+  },
+  {
+    "title": "video Introduction The_Power_of_Diversity - 时间序列函数和横截面函数有什么区别？",
+    "content": "Q: 时间序列函数和横截面函数有什么区别？\nA: 时间序列函数处理单个公司一段时间内的数据，例如计算某公司过去五年的平均收入；横截面函数分析多个公司在特定时间点的数据，如计算当前月份医疗行业公司的平均收入。"
+  },
+  {
+    "title": "video Introduction The_Power_of_Diversity - 常见的阿尔法因子组合技术有哪些？",
+    "content": "Q: 常见的阿尔法因子组合技术有哪些？\nA: 常见的组合技术包括等权重组合（每天平均阿尔法头寸）、风险平价技术（使每个阿尔法在投资组合中承担相同风险）、相关性加权组合（给池中低相关性的新颖阿尔法更高权重）和均值 - 方差优化（青睐近期风险调整表现更好的阿尔法）。"
+  },
+  {
+    "title": "video Introduction The_Power_of_Diversity - 如何在Brain平台展示阿尔法因子组合的效果？",
+    "content": "Q: 如何在Brain平台展示阿尔法因子组合的效果？\nA: 在Brain平台筛选出中换手率和低相关性的250个阿尔法因子，使用等权重策略将它们组合成一个超级阿尔法因子，该超级阿尔法因子的夏普比率和回报 - 回撤比率都显著提高。"
+  },
+  {
+    "title": "video Introduction The_Power_of_Diversity - 回报 - 回撤比率达到多少算好？",
+    "content": "Q: 回报 - 回撤比率达到多少算好？\nA: 回报 - 回撤比率高于1被认为是良好的表现。如在示例中，组合250个成分形成的超级阿尔法因子该比率达到13。"
+  },
+  {
+    "title": "video Introduction What_is_the_BRAIN_Genius_program - 要点",
+    "content": "- BRAIN Genius 计划是 WorldQuant BRAIN 顾问的分级系统，根据表现和活动水平提供更多数据、工具和机会访问权限。\n- 该计划有四个级别：黄金级（新 BRAIN 顾问默认级别）、专家级、大师级和特级大师级。\n- 这四个级别是对用户已熟悉的初始级别（青铜级、白银级和黄金级）的扩展。\n- 成为黄金级需构建稳定的信号，之后可能收到成为 BRAIN 研究顾问的申请邀请。\n- 被 BRAIN 顾问计划录取后，可解锁高级功能、独家数据集，并加入全球社区。\n- 通过创建高质量信号并在每个季度达到设定标准中的顶级表现，可逐级晋升。\n- 只有前 2% 的顾问能达到特级大师级，成为精英。\n- 需持续努力以维持当前级别。\n- 晋升和维持级别可获得更多数据集、功能，增加盈利潜力，还有实习和全职工作机会。\n- 可在 BRAIN Genius 之旅上开始模拟信号以发掘潜力。"
+  },
+  {
+    "title": "video Introduction What_is_the_BRAIN_Genius_program - BRAIN Genius 计划是什么？",
+    "content": "Q: BRAIN Genius 计划是什么？\nA: BRAIN Genius 计划是 WorldQuant BRAIN 顾问的分级系统，依据表现和活动水平，提供更多数据、工具和机会的访问权限。"
+  },
+  {
+    "title": "video Introduction What_is_the_BRAIN_Genius_program - BRAIN Genius 计划有哪些级别？",
+    "content": "Q: BRAIN Genius 计划有哪些级别？\nA: 有四个级别，分别是黄金级（新顾问默认级别）、专家级、大师级和特级大师级，是初始青铜、白银、黄金级别的扩展。"
+  },
+  {
+    "title": "video Introduction What_is_the_BRAIN_Genius_program - 如何成为 BRAIN 研究顾问？",
+    "content": "Q: 如何成为 BRAIN 研究顾问？\nA: 先在平台上构建稳定的信号达到黄金级，之后可能收到成为 BRAIN 研究顾问的申请邀请，申请通过即可成为顾问。"
+  },
+  {
+    "title": "video Introduction What_is_the_BRAIN_Genius_program - 成为 BRAIN 研究顾问有什么好处？",
+    "content": "Q: 成为 BRAIN 研究顾问有什么好处？\nA: 可解锁高级功能和独家数据集，还能加入全球社区。"
+  },
+  {
+    "title": "video Introduction What_is_the_BRAIN_Genius_program - 怎样在 BRAIN Genius 计划中晋升级别？",
+    "content": "Q: 怎样在 BRAIN Genius 计划中晋升级别？\nA: 在每个季度创建高质量信号，并在设定标准中达到顶级表现，就有机会从黄金级依次晋升到专家级、大师级和特级大师级。"
+  },
+  {
+    "title": "video Introduction What_is_the_BRAIN_Genius_program - 达到特级大师级的比例是多少？",
+    "content": "Q: 达到特级大师级的比例是多少？\nA: 只有前 2% 的顾问能达到特级大师级。"
+  },
+  {
+    "title": "video Introduction What_is_the_BRAIN_Genius_program - 达到高级别后需要做什么？",
+    "content": "Q: 达到高级别后需要做什么？\nA: 需要持续努力维持当前的级别，否则可能无法继续享受该级别对应的福利。"
+  },
+  {
+    "title": "video Introduction What_is_the_BRAIN_Genius_program - 在 BRAIN Genius 计划中晋升和维持级别有什么作用？",
+    "content": "Q: 在 BRAIN Genius 计划中晋升和维持级别有什么作用？\nA: 可以获得更多数据集、功能，增加盈利潜力，还有机会获得实习和全职工作。"
+  },
+  {
+    "title": "video Introduction What_is_the_BRAIN_Genius_program - 如何开启 BRAIN Genius 之旅？",
+    "content": "Q: 如何开启 BRAIN Genius 之旅？\nA: 可以在平台上开始模拟信号，以此开启 BRAIN Genius 之旅，发掘自身潜力。"
+  },
+  {
+    "title": "video Introduction WorldQuant_BRAIN_Sign_Up_Today - 要点",
+    "content": "- WorldQuant Brain是一个多元化的全球社区，并非适合所有人。\n- 该社区看重有成长渴望、能助力发展且愿与精英团队竞争的人。\n- 社区不局限于工作经验或头衔，只关注想法。\n- 社区提供平台、工具和数据集，帮助构建算法以寻找未被发现的机会。\n- 社区不设限制。"
+  },
+  {
+    "title": "video Introduction WorldQuant_BRAIN_Sign_Up_Today - WorldQuant Brain是一个怎样的社区？",
+    "content": "Q: WorldQuant Brain是一个怎样的社区？\nA: WorldQuant Brain是一个多元化的全球社区，并非适合所有人，它看重想法，不局限工作经验或头衔。"
+  },
+  {
+    "title": "video Introduction WorldQuant_BRAIN_Sign_Up_Today - WorldQuant Brain对成员有什么要求？",
+    "content": "Q: WorldQuant Brain对成员有什么要求？\nA: 成员需有成长的渴望、能助力社区发展的技能，以及愿意与数学家、科学家和工程师组成的精英团队竞争。"
+  },
+  {
+    "title": "video Introduction WorldQuant_BRAIN_Sign_Up_Today - WorldQuant Brain能提供什么？",
+    "content": "Q: WorldQuant Brain能提供什么？\nA: 它提供平台、工具和数据集，帮助成员构建算法来寻找未被发现的机会，且不设限制。"
+  },
+  {
+    "title": "video Introduction WorldQuant_BRAIN_Sign_Up_Today - WorldQuant Brain最看重成员的什么？",
+    "content": "Q: WorldQuant Brain最看重成员的什么？\nA: 社区只看重成员的想法，不看重工作经验或头衔。"
+  },
+  {
+    "title": "video My_Alphas Creating_a_Quant_Alpha - 要点",
+    "content": "- 本课程系列旨在提升对量化金融研究的掌握，并帮助在 WorldQuant Brain 上实践所学内容。\n- WorldQuant 将 alpha 定义为预测各类金融工具未来价格走势的数学模型。\n- 创建 alpha 从捕捉市场无效性的想法开始，应用于选定的股票组（alpha 宇宙），决定买卖和资金分配。\n- 用代码实现想法并进行回测（如过去五年），设置标准评估质量并优化执行，包括稳健性测试。\n- 价格反转是一种 alpha 想法，即买入近期价格下跌的股票，卖空上周价格上涨的股票。\n- alpha 是股票预测值的向量，有方向和大小两个属性，方向决定多空，大小决定资金分配比例。\n- 为平衡预期回报和下行保护，创建股票多空市场中性 alpha。\n- 多头是买入股票，价格上涨获利；空头是借入股票卖出，期望价格下跌后低价买回归还。\n- 许多对冲基金采用股票多空市场中性策略，即对预期上涨和下跌的股票分别建立等量多空仓位。\n- 确定想法和股票组后，识别数据类型，用 C++、Python、R 等语言编写代码并使用历史数据模拟测试。\n- 可在 WorldQuant Brain 上用表达式语言实现价格反转想法，如 `TS_delta_5` 计算五日价格变化。"
+  },
+  {
+    "title": "video My_Alphas Creating_a_Quant_Alpha - WorldQuant 对 alpha 的定义是什么？",
+    "content": "Q: WorldQuant 对 alpha 的定义是什么？\nA: WorldQuant 将 alpha 定义为数学模型，用于预测各类金融工具的未来价格走势。"
+  },
+  {
+    "title": "video My_Alphas Creating_a_Quant_Alpha - 创建 alpha 的步骤有哪些？",
+    "content": "Q: 创建 alpha 的步骤有哪些？\nA: 首先有捕捉市场无效性的想法，应用于 alpha 宇宙，决定买卖和资金分配；接着用代码实现想法并进行回测，设置标准评估和优化。"
+  },
+  {
+    "title": "video My_Alphas Creating_a_Quant_Alpha - 什么是价格反转？",
+    "content": "Q: 什么是价格反转？\nA: 价格反转是一种 alpha 想法，买入近期价格下跌的股票，期望价格回归历史平均；卖空上周价格上涨的股票，期望价格下跌。"
+  },
+  {
+    "title": "video My_Alphas Creating_a_Quant_Alpha - alpha 有哪些属性？",
+    "content": "Q: alpha 有哪些属性？\nA: alpha 有方向和大小两个属性。方向决定对金融工具是做多还是做空；大小决定分配给宇宙中各工具的资金比例。"
+  },
+  {
+    "title": "video My_Alphas Creating_a_Quant_Alpha - 什么是股票多空市场中性策略？",
+    "content": "Q: 什么是股票多空市场中性策略？\nA: 该策略指对预期上涨和下跌的股票分别建立等量的多头和空头仓位，期望即使多头仓位价值下跌，空头获利仍能弥补损失。"
+  },
+  {
+    "title": "video My_Alphas Creating_a_Quant_Alpha - 如何在 WorldQuant Brain 上实现 alpha 想法？",
+    "content": "Q: 如何在 WorldQuant Brain 上实现 alpha 想法？\nA: 先识别数据类型，然后用 C++、Python、R 等语言编写代码，使用历史数据进行模拟测试。例如，实现价格反转可用 `TS_delta_5` 计算五日价格变化。"
+  },
+  {
+    "title": "video My_Alphas Creating_a_Quant_Alpha - 多头和空头的定义是什么？",
+    "content": "Q: 多头和空头的定义是什么？\nA: 多头是买入股票，当股票价值增加时获利；空头是借入股票卖出，期望股票价格下跌，再以低价买回归还，赚取差价。"
+  },
+  {
+    "title": "video My_Alphas Creating_a_Quant_Alpha - 回测的作用是什么？",
+    "content": "Q: 回测的作用是什么？\nA: 回测是用代码实现想法后，测试其在市场中的潜在表现，如过去五年。回测时设置评估标准，优化想法的执行，包括进行稳健性测试。"
+  },
+  {
+    "title": "video My_Alphas How_Good_is_Your_Alpha_A_Metrics Based_Approach - 要点",
+    "content": "- 本课程指导在 WorldQuant Brain 平台测试量化策略，介绍评估 alpha 质量的方法。\n- WorldQuant 将 alpha 定义为预测金融工具未来价格走势的数学模型。\n- 量化研究者通过回溯测试，用历史金融数据生成 alpha 理论过往表现，评估其潜在收益、风险等。\n- 回溯测试要避免前瞻偏差，该偏差会影响历史数据分析，导致预测结果虚高。\n- 评估 alpha 质量的指标包括性能、新颖性、多样性等方面。\n- WorldQuant Brain 上与性能相关的六个指标：夏普比率衡量风险调整后收益，值越高越好；换手率指每日交易资本的百分比，高换手率可能带来高交易成本；回撤是回溯测试中年度最大损失百分比，应使收益 - 回撤比大于 1；相关性要求与其他 alpha 的相关性低，除非性能远高于相关 alpha；权重测试确保 alpha 权重均匀分布；子宇宙测试检查 alpha 在较小可交易股票集的表现是否超阈值。\n- 回溯测试和性能检查应重复进行，直到对策略实施和表现满意。"
+  },
+  {
+    "title": "video My_Alphas How_Good_is_Your_Alpha_A_Metrics Based_Approach - 什么是 WorldQuant 定义的 alpha？",
+    "content": "Q: 什么是 WorldQuant 定义的 alpha？\nA: WorldQuant 将 alpha 定义为一种数学模型，其目的是预测各种金融工具的未来价格走势。"
+  },
+  {
+    "title": "video My_Alphas How_Good_is_Your_Alpha_A_Metrics Based_Approach - 回溯测试能帮助我们了解什么？",
+    "content": "Q: 回溯测试能帮助我们了解什么？\nA: 回溯测试可让量化研究者将特定 alpha 置于历史金融数据中，了解该方法可能带来的收益或损失、潜在风险敞口、最大回撤、产生的回报以及涉及的成本。"
+  },
+  {
+    "title": "video My_Alphas How_Good_is_Your_Alpha_A_Metrics Based_Approach - 什么是前瞻偏差，有什么危害？",
+    "content": "Q: 什么是前瞻偏差，有什么危害？\nA: 前瞻偏差是回溯测试中常见的问题，指未来信息意外影响历史数据分析。它会使性能预测虚高、期望偏差，可能导致损失。"
+  },
+  {
+    "title": "video My_Alphas How_Good_is_Your_Alpha_A_Metrics Based_Approach - 评估 alpha 质量有哪些相关指标？",
+    "content": "Q: 评估 alpha 质量有哪些相关指标？\nA: 评估指标可涉及性能、新颖性、多样性等。在 WorldQuant Brain 上有六个与性能相关的指标，如夏普比率、换手率、回撤、相关性、权重测试、子宇宙测试。"
+  },
+  {
+    "title": "video My_Alphas How_Good_is_Your_Alpha_A_Metrics Based_Approach - 夏普比率的含义和要求是什么？",
+    "content": "Q: 夏普比率的含义和要求是什么？\nA: 夏普比率是衡量 alpha 风险调整后收益的指标，该指标值越高越好。"
+  },
+  {
+    "title": "video My_Alphas How_Good_is_Your_Alpha_A_Metrics Based_Approach - 换手率高意味着什么？",
+    "content": "Q: 换手率高意味着什么？\nA: 换手率指 alpha 每日交易资本的百分比，换手率高可能意味着在交易过程中会产生较高的交易成本。"
+  },
+  {
+    "title": "video My_Alphas How_Good_is_Your_Alpha_A_Metrics Based_Approach - 对回撤有什么要求？",
+    "content": "Q: 对回撤有什么要求？\nA: 回撤是回溯测试中年度最大损失的百分比，实践中应使收益 - 回撤比大于 1，该比值越高对 alpha 越有利。"
+  },
+  {
+    "title": "video My_Alphas How_Good_is_Your_Alpha_A_Metrics Based_Approach - 对 alpha 相关性有什么要求？",
+    "content": "Q: 对 alpha 相关性有什么要求？\nA: 通常要求 alpha 与池中其他 alpha 的相关性要低，除非该 alpha 性能远高于相关的其他 alpha。"
+  },
+  {
+    "title": "video My_Alphas How_Good_is_Your_Alpha_A_Metrics Based_Approach - 权重测试的目的是什么？",
+    "content": "Q: 权重测试的目的是什么？\nA: 权重测试是一种稳健性检查，目的是确保 alpha 权重均匀分布在各股票上，而不是集中在少数股票。"
+  },
+  {
+    "title": "video My_Alphas How_Good_is_Your_Alpha_A_Metrics Based_Approach - 子宇宙测试的内容是什么？",
+    "content": "Q: 子宇宙测试的内容是什么？\nA: 子宇宙测试是检查 alpha 在一个较小的可交易股票子集（子宇宙）中的表现是否超过所需阈值。"
+  },
+  {
+    "title": "video My_Alphas How_Good_is_Your_Alpha_A_Metrics Based_Approach - 回溯测试和性能检查要进行到什么时候？",
+    "content": "Q: 回溯测试和性能检查要进行到什么时候？\nA: 回溯测试和性能检查应重复进行，直到对策略的实施和表现感到满意，并且认为该信号足以用于实际市场。"
+  },
+  {
+    "title": "video Operators Correlation_Rank_Operators - 要点",
+    "content": "- 视频展示利用价量数据的 Alpha 想法及平台上相关和排名运算符的实现方式。\n- ASI 区域和 MINVOL1M 股票池仅顾问可见，视频 5:44 起的四个图形结果仅顾问可在 BRAIN 平台查看，“Max stock weight” 模拟设置已重命名为 “Truncation”。\n- Alpha 想法：给定交易股票池，若实际成交量与过去 20 天平均成交量之比相对池内其他股票增加，预期价格反转；若该比值下降，预期股票延续趋势。\n- 相关运算符计算输入向量 `X` 和 `Y` 过去 `N` 天的相关性，`N` 必须小于 512。\n- 排名运算符对输入 `X` 在所有工具中的值进行排名，返回 0 到 1 均匀分布的浮点数。\n- 该想法回测期为过去五年，每天生成 Alpha 向量，值为负则卖空股票，值为正则做多股票。\n- 模拟环境中，单只股票最大资金投入小于 10%，中性化为子行业。\n- 四种情景：收盘价和成交量比均比池内其他股票增加，相关性为正，市场吸收价格信息，价格反转，卖空股票；收盘价和成交量比均下降，相关性为正，市场未吸收信息，股票延续价格趋势，卖空股票；收盘价增加、成交量比下降，相关性为负，价格趋势可能延续，做多股票；收盘价下降、成交量比增加，相关性为负，价格趋势可能反转，做多股票。\n- 结果：夏普比率约为 2，换手率约 40%，收益回撤比大于 1，所选交易股票池覆盖良好，不同市值组 PnL 不错，资金跨行业分布，各板块夏普显示该想法有一定预测价值。\n- 改进思路：可比较两个量的短期相关性和长期相关性，看短期相关性是否趋向长期相关性。"
+  },
+  {
+    "title": "video Operators Correlation_Rank_Operators - 视频中提到的 Alpha 想法是什么？",
+    "content": "Q: 视频中提到的 Alpha 想法是什么？\nA: 对于给定交易的股票池，若实际成交量与过去 20 天平均成交量之比相对池内其他股票增加，假设市场反应并吸收价格信息，预期价格反转；若该比值下降，因市场未吸收价格信息，预期股票延续趋势。"
+  },
+  {
+    "title": "video Operators Correlation_Rank_Operators - 平台上相关运算符的作用和参数要求是什么？",
+    "content": "Q: 平台上相关运算符的作用和参数要求是什么？\nA: 相关运算符计算输入向量 `X` 和 `Y` 过去 `N` 天的相关性，参数 `N` 必须小于 512。"
+  },
+  {
+    "title": "video Operators Correlation_Rank_Operators - 平台上排名运算符的作用和返回值是怎样的？",
+    "content": "Q: 平台上排名运算符的作用和返回值是怎样的？\nA: 排名运算符对输入 `X` 在所有工具中的值进行排名，返回值是 0 到 1 均匀分布的浮点数。股票 `X` 值最大为 1，最小为 0，其余按排名在 0 到 1 之间。"
+  },
+  {
+    "title": "video Operators Correlation_Rank_Operators - 该 Alpha 想法的回测期和操作规则是什么？",
+    "content": "Q: 该 Alpha 想法的回测期和操作规则是什么？\nA: 回测期为过去五年，每天生成 Alpha 向量。若股票对应值为负，模拟器卖空该股票；若值为正，模拟器做多该股票。"
+  },
+  {
+    "title": "video Operators Correlation_Rank_Operators - 模拟环境的设置有哪些？",
+    "content": "Q: 模拟环境的设置有哪些？\nA: 单只股票最大资金投入小于 10%，中性化为子行业。"
+  },
+  {
+    "title": "video Operators Correlation_Rank_Operators - 当收盘价和成交量比均比其他股票增加时如何操作？",
+    "content": "Q: 当收盘价和成交量比均比其他股票增加时如何操作？\nA: 此时相关性为正，意味着市场通过增加成交量比吸收了价格信息，价格会反转，所以要卖空股票，在表达式前加负号实现。"
+  },
+  {
+    "title": "video Operators Correlation_Rank_Operators - 当收盘价和成交量比均下降时如何操作？",
+    "content": "Q: 当收盘价和成交量比均下降时如何操作？\nA: 相关性为正，市场未吸收价格信息，股票将延续价格下跌趋势，要卖空股票，在表达式前加负号。"
+  },
+  {
+    "title": "video Operators Correlation_Rank_Operators - 当收盘价增加、成交量比下降时如何操作？",
+    "content": "Q: 当收盘价增加、成交量比下降时如何操作？\nA: 相关性为负，市场反应不强，价格趋势可能延续，要做多股票。表达式前的负号会使结果为正以实现做多。"
+  },
+  {
+    "title": "video Operators Correlation_Rank_Operators - 当收盘价下降、成交量比增加时如何操作？",
+    "content": "Q: 当收盘价下降、成交量比增加时如何操作？\nA: 相关性为负，市场反应强烈，价格趋势可能反转，要做多股票。表达式前负号使表达式为正来实现做多。"
+  },
+  {
+    "title": "video Operators Correlation_Rank_Operators - 该 Alpha 想法的回测结果指标如何？",
+    "content": "Q: 该 Alpha 想法的回测结果指标如何？\nA: 夏普比率约为 2，换手率约 40%，收益回撤比大于 1。所选交易股票池覆盖良好，不同市值组 PnL 不错，资金跨行业分布，各板块夏普显示有一定预测价值。"
+  },
+  {
+    "title": "video Operators Correlation_Rank_Operators - 该 Alpha 想法有什么改进思路？",
+    "content": "Q: 该 Alpha 想法有什么改进思路？\nA: 可以比较两个量的短期相关性和长期相关性，尝试理解短期相关性是否会趋向这两个实体之间的长期相关性。"
+  },
+  {
+    "title": "video Operators Correlation_Rank_Operators - 视频中哪些内容仅顾问可见？",
+    "content": "Q: 视频中哪些内容仅顾问可见？\nA: ASI 区域和 MINVOL1M 股票池仅顾问可见，视频 5:44 起的四个图形结果（Alpha Coverage、Capital Distribution、PnL by Capitalization 和 Sharpe by Sector）仅顾问可在 BRAIN 平台查看。"
+  },
+  {
+    "title": "video Operators Correlation_Rank_Operators - 模拟设置 “Max stock weight” 有什么变化？",
+    "content": "Q: 模拟设置 “Max stock weight” 有什么变化？\nA: “Max stock weight” 模拟设置已重命名为 “Truncation”。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 要点",
+    "content": "- 每股收益（EPS）信息丰富，可用于开发不同类型的阿尔法因子，结合当前成交量数据可强化阿尔法信号。\n- 若某股票收益增幅高于其他股票，应做多该股票，因收益增加会在市场产生积极情绪。\n- 短期反转信号显示价格上涨，会进一步增强对做多信号的信心。\n- 较高的当前成交量也表明对股票的积极情绪，可与每股收益信息结合强化信号。\n- 简单实现使用最后不同值运算符和条件运算符。\n- 最后不同值运算符返回历史上最后一个不同的值，对基本面数据特别有用。\n- 条件运算符即“if else”运算符，条件为真时，阿尔法等于表达式1；否则等于表达式2。\n- 回测模拟运行前五年，为每天生成一个阿尔法向量。\n- 模拟环境使用流动性排名前3000的美国股票。\n- 任何股票的最大资本占比为10%，数据延迟1期以防止前瞻偏差。\n- 阿尔法在子行业层面进行中性化处理。\n- 条件运算符的条件为：股票当前每股收益与上一次每股收益的比率排名大于0.7，或今日成交量大于昨日成交量。\n- 条件为真时，股票的阿尔法由反转信号强度得出，即过去五天收盘价差值的负排名。\n- 条件为假时，阿尔法等于 -1，意味着应做空该股票。\n- 策略的夏普比率为2，收益回撤比大于4，换手率约45%。\n- 策略在模拟设定的交易范围内有良好覆盖，不同市值股票都对业绩有贡献。\n- 资本在各行业均匀分布，无特定行业集中风险，各板块有良好可预测性。\n- 可通过使条件运算符的条件更具预测性或改变条件为真时分配的阿尔法信号来改进策略。\n- 条件运算符可作为嵌套运算符使用，以应用多个“if else”条件。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 如何利用每股收益生成阿尔法因子？",
+    "content": "Q: 如何利用每股收益生成阿尔法因子？\nA: 若某股票收益增幅高于其他股票，可做多该股票。还可结合短期反转信号和当前成交量数据强化信号。使用最后不同值运算符和条件运算符实现，回测模拟前五年生成阿尔法向量。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 最后不同值运算符有什么作用？",
+    "content": "Q: 最后不同值运算符有什么作用？\nA: 最后不同值运算符返回历史上最后一个不同的值，对基本面数据特别有用，因为基本面数据的值不常变化。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 条件运算符的规则是什么？",
+    "content": "Q: 条件运算符的规则是什么？\nA: 条件运算符即“if else”运算符。若条件为真，阿尔法等于表达式1；若条件为假，阿尔法等于表达式2。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 模拟环境使用哪些股票？",
+    "content": "Q: 模拟环境使用哪些股票？\nA: 模拟环境使用基于流动性排名的前3000只美国股票。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 模拟中股票的最大资本占比是多少？",
+    "content": "Q: 模拟中股票的最大资本占比是多少？\nA: 任何股票在模拟中能占用的最大资本占比为10%。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 如何防止数据的前瞻偏差？",
+    "content": "Q: 如何防止数据的前瞻偏差？\nA: 使用数据时延迟1期，可防止前瞻偏差。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 条件运算符的条件何时为真？",
+    "content": "Q: 条件运算符的条件何时为真？\nA: 当股票当前每股收益与上一次每股收益的比率排名大于0.7，或者今日成交量大于昨日成交量时，条件为真。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 条件为真时，股票的阿尔法如何确定？",
+    "content": "Q: 条件为真时，股票的阿尔法如何确定？\nA: 条件为真时，股票的阿尔法由反转信号强度得出，即过去五天收盘价差值的负排名。应多配置当前价格低于五天前价格的股票。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 条件为假时，应如何操作？",
+    "content": "Q: 条件为假时，应如何操作？\nA: 条件为假时，阿尔法等于 -1，意味着应做空该股票。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 该策略的夏普比率和收益回撤比是多少？",
+    "content": "Q: 该策略的夏普比率和收益回撤比是多少？\nA: 该策略的夏普比率为2，收益回撤比大于4。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 该策略的换手率是多少？",
+    "content": "Q: 该策略的换手率是多少？\nA: 该策略的换手率约为45%。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 该策略在不同市值股票上的表现如何？",
+    "content": "Q: 该策略在不同市值股票上的表现如何？\nA: 策略在模拟设定的交易范围内有良好覆盖，不同市值的股票都对业绩有贡献。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 该策略的资本在行业上是如何分布的？",
+    "content": "Q: 该策略的资本在行业上是如何分布的？\nA: 资本在各行业均匀分布，不存在特定行业的集中风险。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 如何改进该策略？",
+    "content": "Q: 如何改进该策略？\nA: 可通过使条件运算符的条件更能预测多空行为，或者改变条件为真时分配的阿尔法信号来改进策略。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 条件运算符可以嵌套使用吗？",
+    "content": "Q: 条件运算符可以嵌套使用吗？\nA: 可以，条件运算符可作为嵌套运算符使用，能在运算符内多次调用以应用多个“if else”条件。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 阿尔法因子为什么要在子行业层面进行中性化处理？",
+    "content": "Q: 阿尔法因子为什么要在子行业层面进行中性化处理？\nA: 在子行业层面进行中性化处理，可减少子行业因素对阿尔法因子的影响，使因子更能反映股票自身的特性，提高策略的有效性和稳定性。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 短期反转信号对策略有什么作用？",
+    "content": "Q: 短期反转信号对策略有什么作用？\nA: 短期反转信号显示价格将上涨时，会进一步增强对做多信号的信心，与每股收益信息结合可强化策略信号。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 成交量数据在策略中起到什么作用？",
+    "content": "Q: 成交量数据在策略中起到什么作用？\nA: 较高的当前成交量表明对股票的积极情绪，可与每股收益信息结合，用于强化阿尔法信号。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 回测模拟的时间范围是多久？",
+    "content": "Q: 回测模拟的时间范围是多久？\nA: 回测模拟运行前五年，为每天生成一个阿尔法向量。"
+  },
+  {
+    "title": "video Operators Last_Diff_Value_Conditional_Operator - 策略在各板块的可预测性如何体现？",
+    "content": "Q: 策略在各板块的可预测性如何体现？\nA: 策略在各板块的可预测性通过各板块的夏普比率体现，各板块有良好的夏普比率说明策略在各板块有较好的可预测性。"
+  },
+  {
+    "title": "video Operators Max_Min_Operators - 要点",
+    "content": "- 视频介绍利用价格范围变化捕捉反转水平的均值回归方法开发 Alpha 的两种思路，分别使用最大最小运算符和时间序列最大最小运算符。\n- 第一种思路假设：若今日收盘价与今日和昨日收盘价之间最低价的差值，相较于同一股票今日收盘价与昨日收盘价之间的最大价格变化范围较高，则股票反转概率更高。\n- 第一种思路实现使用 `max` 运算符和 `min` 运算符，`max` 运算符取两个向量为参数返回单个向量，给出输入向量的并行最大值；`min` 运算符同理返回并行最小值。\n- 第一种思路回测模拟运行前五年，为每天生成 Alpha 向量，模拟环境使用按流动性排名前 3000 的美国股票，单只股票最大资本占比 10%，使用延迟零防止前视偏差。\n- 第一种思路公式中分子计算收盘价与当日或前一日收盘价中最低价差值的五天平均值，分母计算当日与前一日收盘价之间最小价格范围的平均值，表达式前负号表示比值高时反转强，比值低时反转弱。\n- 第一种思路结果：夏普比率 2.2，收益回撤比约 4，换手率约 35%，对前 3000 只股票覆盖良好，不同市值股票均产生 PnL，资本在不同行业分布良好，不同板块夏普比率不错。\n- 第二种思路假设：若今日收盘价与过去五天最高价的差值大，则股票反转概率更高，过去五天价格变化最大范围高的股票反转相对较弱。\n- 第二种思路实现使用时间序列 `max` 运算符和时间序列 `min` 运算符，`Ts_max` 计算过去 N 天数量 X 的最大值，`Ts_min` 计算最小值。\n- 第二种思路模拟环境同样使用按流动性排名前 3000 的美国股票，单只股票最大资本占比 10%，使用延迟 1 防止前视偏差。\n- 第二种思路公式中分子计算当前收盘价与前五天最高价的差值，分母计算过去五天的最大价格变化，比值高表明反转强，最后应用排名运算符平滑输出并给出 0 到 1 之间的数。\n- 第二种思路结果：夏普比率 2，收益回撤比约 4，换手率约 40%，对交易的前 3000 只股票覆盖良好，不同市值股票产生 PnL，资本在不同行业分布良好，不同板块夏普比率不错。\n- 两种思路的改进方法：尝试组合不同时长的价格变化使结果更稳健、减少参数敏感性；根据股票波动性尝试不同时间段；小市值股票趋势长，大市值股票反转可能更强。"
+  },
+  {
+    "title": "video Operators Max_Min_Operators - 视频中开发 Alpha 的两种思路分别基于什么假设？",
+    "content": "Q: 视频中开发 Alpha 的两种思路分别基于什么假设？\nA: 第一种思路假设若今日收盘价与今日和昨日收盘价间最低价差值，相较于同一股票今日与昨日收盘价间最大价格变化范围高，股票反转概率更高。第二种思路假设今日收盘价与过去五天最高价差值大时，股票反转概率更高，过去五天价格变化最大范围高的股票反转相对弱。"
+  },
+  {
+    "title": "video Operators Max_Min_Operators - 第一种思路实现中使用的 `max` 和 `min` 运算符有什么作用？",
+    "content": "Q: 第一种思路实现中使用的 `max` 和 `min` 运算符有什么作用？\nA: `max` 运算符取两个向量为参数，返回一个给出输入向量并行最大值的单个向量。`min` 运算符同理，返回输入向量的并行最小值。"
+  },
+  {
+    "title": "video Operators Max_Min_Operators - 两种思路的模拟环境是怎样的？",
+    "content": "Q: 两种思路的模拟环境是怎样的？\nA: 两种思路的模拟环境均使用按流动性排名前 3000 的美国股票，单只股票最大资本占比为 10%。第一种用延迟零，第二种用延迟 1 防止前视偏差。"
+  },
+  {
+    "title": "video Operators Max_Min_Operators - 第一种思路中公式的分子和分母分别计算什么？",
+    "content": "Q: 第一种思路中公式的分子和分母分别计算什么？\nA: 分子计算收盘价与当日或前一日收盘价中最低价差值的五天平均值，分母计算当日与前一日收盘价之间最小价格范围的平均值。"
+  },
+  {
+    "title": "video Operators Max_Min_Operators - 第一种思路结果的各项指标是多少？",
+    "content": "Q: 第一种思路结果的各项指标是多少？\nA: 第一种思路结果的夏普比率为 2.2，收益回撤比约 4，换手率约 35%。"
+  },
+  {
+    "title": "video Operators Max_Min_Operators - 第二种思路中时间序列 `max` 和 `min` 运算符的作用是什么？",
+    "content": "Q: 第二种思路中时间序列 `max` 和 `min` 运算符的作用是什么？\nA: `Ts_max` 运算符计算过去 N 天数量 X 的最大值，`Ts_min` 运算符计算过去 N 天数量 X 的最小值。"
+  },
+  {
+    "title": "video Operators Max_Min_Operators - 第二种思路公式的分子和分母计算内容是什么？",
+    "content": "Q: 第二种思路公式的分子和分母计算内容是什么？\nA: 分子计算当前收盘价与前五天最高价的差值，分母计算过去五天的最大价格变化。"
+  },
+  {
+    "title": "video Operators Max_Min_Operators - 第二种思路结果的各项指标是多少？",
+    "content": "Q: 第二种思路结果的各项指标是多少？\nA: 第二种思路结果的夏普比率为 2，收益回撤比约 4，换手率约 40%。"
+  },
+  {
+    "title": "video Operators Max_Min_Operators - 如何改进这两种开发 Alpha 的思路？",
+    "content": "Q: 如何改进这两种开发 Alpha 的思路？\nA: 可以尝试组合不同时长的价格变化，让结果更稳健、减少参数敏感性；根据股票波动性尝试不同时间段；考虑小市值股票趋势长、大市值股票反转可能更强的特点。"
+  },
+  {
+    "title": "video Operators Pasteurize_Log_Covariance_StdDev_Operators - 要点",
+    "content": "- 量化 Alpha 需进行检查以确保正常工作，可使用对数协方差和标准差等技术。\n- 模拟设置“Max stock weight”已更名为“Truncation”。\n- 量化交易通常涉及大量股票，对 Alpha 应用检查很重要。\n- 使用 Python 框架时需进行两项检查：确保交易的股票集符合定义的投资范围；检查表达式值是否趋于无穷。\n- `Pasteurize` 运算符可将无限信号或不在投资范围内的工具信号设为 `NaN`。\n- `log` 运算符输出输入表达式值的自然对数。\n- 回测模拟运行前五年，每天生成一个 Alpha 向量。\n- 股票值为负时，模拟器做空该股票；值为正时，做多该股票。\n- 模拟环境使用流动性排名前 3000 的美国股票，单只股票最大资本占比为 10%。\n- 使用 `Delay-one` 数据可防止前视偏差，Alpha 按子行业中性化。\n- 一个简单 Alpha 策略（vwap 除以收盘价）的夏普比率为 2，收益回撤比约为 3，换手率约为 40%。\n- 一个使用协方差和标准差运算符的 Alpha 策略：若过去一个月收益率波动率与收盘价和成交量加权平均价的差值的协方差高，则做多该股票，反之做空。\n- `covariance` 运算符输入两个向量 `x` 和 `y` 以及时间周期，输出协方差，时间周期须小于 512 天。\n- `standard deviation` 运算符输入向量 `X` 和时间周期，输出标准差，时间周期须小于 512 天。\n- 使用 `Delay-zero` 可防止前视偏差，该策略夏普比率为 2，收益回撤比大于 5，换手率约为 25%。\n- 开发量化 Alpha 时应处理好极端情况，避免实现中的潜在偏差或错误。\n- 有多种统计技术可通过不同方式实现同一想法。"
+  },
+  {
+    "title": "video Operators Pasteurize_Log_Covariance_StdDev_Operators - 量化 Alpha 为什么需要进行检查？",
+    "content": "Q: 量化 Alpha 为什么需要进行检查？\nA: 量化通常交易大量股票，对 Alpha 进行检查能确保其正常工作，避免出现问题。"
+  },
+  {
+    "title": "video Operators Pasteurize_Log_Covariance_StdDev_Operators - 模拟设置“Max stock weight”现在叫什么？",
+    "content": "Q: 模拟设置“Max stock weight”现在叫什么？\nA: “Max stock weight”已更名为“Truncation”。"
+  },
+  {
+    "title": "video Operators Pasteurize_Log_Covariance_StdDev_Operators - 使用 Python 框架时对 Alpha 要进行哪两项检查？",
+    "content": "Q: 使用 Python 框架时对 Alpha 要进行哪两项检查？\nA: 一是确保交易的股票集符合定义的投资范围；二是检查表达式中的值是否趋于无穷。"
+  },
+  {
+    "title": "video Operators Pasteurize_Log_Covariance_StdDev_Operators - `Pasteurize` 运算符有什么作用？",
+    "content": "Q: `Pasteurize` 运算符有什么作用？\nA: `Pasteurize` 可将无限信号或不在投资范围内的工具信号设为 `NaN`。"
+  },
+  {
+    "title": "video Operators Pasteurize_Log_Covariance_StdDev_Operators - `log` 运算符的功能是什么？",
+    "content": "Q: `log` 运算符的功能是什么？\nA: `log` 运算符输出输入表达式值的自然对数。"
+  },
+  {
+    "title": "video Operators Pasteurize_Log_Covariance_StdDev_Operators - 回测模拟的时间范围是多久？",
+    "content": "Q: 回测模拟的时间范围是多久？\nA: 回测模拟运行前五年，每天生成一个 Alpha 向量。"
+  },
+  {
+    "title": "video Operators Pasteurize_Log_Covariance_StdDev_Operators - 模拟器如何根据股票值进行操作？",
+    "content": "Q: 模拟器如何根据股票值进行操作？\nA: 若股票值为负，模拟器做空该股票；若值为正，则做多该股票。"
+  },
+  {
+    "title": "video Operators Pasteurize_Log_Covariance_StdDev_Operators - 模拟环境使用哪些股票？",
+    "content": "Q: 模拟环境使用哪些股票？\nA: 模拟环境使用流动性排名前 3000 的美国股票。"
+  },
+  {
+    "title": "video Operators Pasteurize_Log_Covariance_StdDev_Operators - 单只股票在模拟环境中的最大资本占比是多少？",
+    "content": "Q: 单只股票在模拟环境中的最大资本占比是多少？\nA: 单只股票最大资本占比为 10%。"
+  },
+  {
+    "title": "video Operators Pasteurize_Log_Covariance_StdDev_Operators - 如何防止前视偏差？",
+    "content": "Q: 如何防止前视偏差？\nA: 可使用 `Delay-one` 数据或 `Delay-zero` 数据来防止前视偏差。"
+  },
+  {
+    "title": "video Operators Pasteurize_Log_Covariance_StdDev_Operators - 简单 Alpha 策略（vwap 除以收盘价）的绩效指标如何？",
+    "content": "Q: 简单 Alpha 策略（vwap 除以收盘价）的绩效指标如何？\nA: 该策略夏普比率为 2，收益回撤比约为 3，换手率约为 40%。"
+  },
+  {
+    "title": "video Operators Pasteurize_Log_Covariance_StdDev_Operators - 基于协方差和标准差的 Alpha 策略是怎样的？",
+    "content": "Q: 基于协方差和标准差的 Alpha 策略是怎样的？\nA: 若过去一个月收益率波动率与收盘价和成交量加权平均价的差值的协方差高，则做多该股票，反之做空。"
+  },
+  {
+    "title": "video Operators Pasteurize_Log_Covariance_StdDev_Operators - `covariance` 运算符的输入和输出是什么？",
+    "content": "Q: `covariance` 运算符的输入和输出是什么？\nA: `covariance` 运算符输入两个向量 `x` 和 `y` 以及时间周期，输出协方差，时间周期须小于 512 天。"
+  },
+  {
+    "title": "video Operators Pasteurize_Log_Covariance_StdDev_Operators - `standard deviation` 运算符的输入和输出是什么？",
+    "content": "Q: `standard deviation` 运算符的输入和输出是什么？\nA: `standard deviation` 运算符输入向量 `X` 和时间周期，输出标准差，时间周期须小于 512 天。"
+  },
+  {
+    "title": "video Operators Pasteurize_Log_Covariance_StdDev_Operators - 基于协方差和标准差的 Alpha 策略绩效指标如何？",
+    "content": "Q: 基于协方差和标准差的 Alpha 策略绩效指标如何？\nA: 该策略夏普比率为 2，收益回撤比大于 5，换手率约为 25%。"
+  },
+  {
+    "title": "video Operators Pasteurize_Log_Covariance_StdDev_Operators - 开发量化 Alpha 时需要注意什么？",
+    "content": "Q: 开发量化 Alpha 时需要注意什么？\nA: 开发时应处理好极端情况，避免实现中的潜在偏差或错误，同时可利用多种统计技术以不同方式实现同一想法。"
+  },
+  {
+    "title": "video Operators Product_Rank_Signed_Power_Operators - 要点",
+    "content": "- 本视频介绍基于均值回归思想生成的 Alpha 因子在平台上用不同算子的实现方法。\n- 均值回归假设为：若今日某指标上升，明日则下降；若今日下降，明日则上升，该指标可以是价格、成交量、相关性等。\n- 回测在过去五年进行，每天生成一个 Alpha 向量，股票值为负时模拟器做空，为正时做多。\n- 基本的均值回归实现是今日价格与昨日价格差值的相反数。\n- 产品算子输出向量 X 过去 N 天值的乘积，排名算子对输入 X 在所有工具中排名，返回 0 到 1 之间均匀分布的浮点数。\n- 模拟环境使用流动性排名前 3000 的美国股票，单只股票最大资本占比 10%，使用延迟 1 天的数据防止前瞻偏差。\n- 使用产品和排名算子的实现中，用过去五天价格相乘再取 0.2 次幂得到一个价格，与今日价格相减前先排名，使价格范围在 0 到 1 之间。\n- 使用产品和排名算子实现的结果：夏普比率为 2，收益回撤比大于 3，换手率约 40%。\n- 详细性能参数显示，该 Alpha 因子覆盖大量股票，不同市值股票都有贡献 PnL，资本在各行业均匀分布，各行业都有夏普比率。\n- SignedPower 算子输入表达式和要应用的幂次，输出与输入值符号相同，对输入表达式绝对值应用幂次。\n- SignedPower 算子实现结果：夏普比率为 2，收益回撤比大于 3，换手率约 40%，详细性能参数与产品和排名算子实现类似。\n- 可能的改进方法是结合不同时长的价格变化，或尝试用其他算子进行替代实现。"
+  },
+  {
+    "title": "video Operators Product_Rank_Signed_Power_Operators - 视频中均值回归的假设是什么？",
+    "content": "Q: 视频中均值回归的假设是什么？\nA: 假设若今日某指标（如价格、成交量、相关性等）上升，明日则下降；若今日下降，明日则上升。"
+  },
+  {
+    "title": "video Operators Product_Rank_Signed_Power_Operators - 回测是如何进行的？",
+    "content": "Q: 回测是如何进行的？\nA: 回测在过去五年进行，每天生成一个 Alpha 向量。若股票值为负，模拟器做空该股票；若为正，则做多。"
+  },
+  {
+    "title": "video Operators Product_Rank_Signed_Power_Operators - 基本的均值回归实现表达式是什么？",
+    "content": "Q: 基本的均值回归实现表达式是什么？\nA: 是今日价格与昨日价格差值的相反数，若今日价格大于昨日价格，表达式为负，应做空；反之做多。"
+  },
+  {
+    "title": "video Operators Product_Rank_Signed_Power_Operators - 产品算子和排名算子的作用分别是什么？",
+    "content": "Q: 产品算子和排名算子的作用分别是什么？\nA: 产品算子输出向量 X 过去 N 天值的乘积；排名算子对输入 X 在所有工具中排名，返回 0 到 1 之间均匀分布的浮点数。"
+  },
+  {
+    "title": "video Operators Product_Rank_Signed_Power_Operators - 模拟环境的设置有哪些？",
+    "content": "Q: 模拟环境的设置有哪些？\nA: 使用流动性排名前 3000 的美国股票，单只股票最大资本占比 10%，使用延迟 1 天的数据防止前瞻偏差。"
+  },
+  {
+    "title": "video Operators Product_Rank_Signed_Power_Operators - 使用产品和排名算子实现时如何处理价格？",
+    "content": "Q: 使用产品和排名算子实现时如何处理价格？\nA: 将过去五天价格相乘，取 0.2 次幂得到一个价格，与今日价格相减前先排名，使价格范围在 0 到 1 之间。"
+  },
+  {
+    "title": "video Operators Product_Rank_Signed_Power_Operators - 使用产品和排名算子实现的结果指标如何？",
+    "content": "Q: 使用产品和排名算子实现的结果指标如何？\nA: 夏普比率为 2，收益回撤比大于 3，换手率约 40%。"
+  },
+  {
+    "title": "video Operators Product_Rank_Signed_Power_Operators - 详细性能参数分析包括哪些方面？",
+    "content": "Q: 详细性能参数分析包括哪些方面？\nA: 包括 Alpha 因子的覆盖股票情况、不同市值股票的 PnL 贡献、资本在各行业的分布情况、各行业的夏普比率。"
+  },
+  {
+    "title": "video Operators Product_Rank_Signed_Power_Operators - SignedPower 算子的作用是什么？",
+    "content": "Q: SignedPower 算子的作用是什么？\nA: 该算子输入表达式和要应用的幂次，输出与输入值符号相同，对输入表达式绝对值应用幂次。"
+  },
+  {
+    "title": "video Operators Product_Rank_Signed_Power_Operators - 使用 SignedPower 算子实现的结果指标如何？",
+    "content": "Q: 使用 SignedPower 算子实现的结果指标如何？\nA: 夏普比率为 2，收益回撤比大于 3，换手率约 40%，详细性能参数与产品和排名算子实现类似。"
+  },
+  {
+    "title": "video Operators Product_Rank_Signed_Power_Operators - 如何对实现结果进行改进？",
+    "content": "Q: 如何对实现结果进行改进？\nA: 可以结合不同时长的价格变化，使结果更稳健、对参数更不敏感；也可尝试用其他算子进行替代实现。"
+  },
+  {
+    "title": "video Operators Step_sum_IndNeutralize_operators - 要点",
+    "content": "- 本视频展示利用当前成交量数据创建因子，及用多种算子和中性化方法改进因子。\n- 模拟设置“Max stock weight”重命名为“Truncation”，“IndNeutralize”算子重命名为“group_neutralize”。\n- 假设当前成交量较过去一个月或季度平均成交量大，意味着股票有看涨情绪，交易者可做多。\n- 实现该想法用了`sum`和`indneutralize`两个算子。\n- `sum`算子对向量`X`过去`n`天的值求和，`n`须小于 512，常用于求给定数量的平均值。\n- `indneutralize`算子输入为因子`x`和分组，可对指定分组（如子行业、行业、板块等）进行中性化，也可用自定义分组。\n- 回测模拟运行过去五年，每天生成因子向量，因子值为负则做空，为正则做多。\n- 模拟环境使用流动性前 3000 只美国股票，单只股票最大资金占比 10%，使用延迟 1 天的数据防前瞻偏差。\n- 计算当前成交量与过去季度平均成交量的比值，值越高，模拟器越倾向做多。\n- 初始模拟结果：夏普比率为 2，收益回撤比约 2.5，换手率约 40%。\n- 改进后使用`step`算子，`step`为每个工具创建向量，当天值为`n`，前一天为`n - 1` 。\n- 用`step(20)`与成交量比值相乘，计算前 20 天该比值的加权平均，当前比值权重最高为 20。\n- `step`函数可平滑比值大幅变化的影响，防止仓位突然变动，控制交易成本和换手率。\n- 改进后模拟结果：夏普比率 2.1，收益回撤比约 5，换手率约 40%。\n- 可结合成交量与价格、情绪、基本面等数据，及改变`step`算子时长来进一步改进因子。"
+  },
+  {
+    "title": "video Operators Step_sum_IndNeutralize_operators - 模拟设置中“Max stock weight”有什么变化？",
+    "content": "Q: 模拟设置中“Max stock weight”有什么变化？\nA: “Max stock weight”已重命名为“Truncation”，在模拟环境中，单只股票最大资金占比为 10%，由模拟设置中的`max stock fraction`参数控制。"
+  },
+  {
+    "title": "video Operators Step_sum_IndNeutralize_operators - “IndNeutralize”算子有什么改变？",
+    "content": "Q: “IndNeutralize”算子有什么改变？\nA: “IndNeutralize”算子已重命名为“group_neutralize”，它以因子`x`和分组为输入，可对指定分组进行中性化。"
+  },
+  {
+    "title": "video Operators Step_sum_IndNeutralize_operators - `sum`算子的作用和参数要求是什么？",
+    "content": "Q: `sum`算子的作用和参数要求是什么？\nA: `sum`算子对向量`X`过去`n`天的值求和，输入参数`n`必须小于 512，常用于求给定数量的平均值。"
+  },
+  {
+    "title": "video Operators Step_sum_IndNeutralize_operators - `indneutralize`算子如何使用？",
+    "content": "Q: `indneutralize`算子如何使用？\nA: `indneutralize`算子输入为因子`x`和分组，可对指定的分组进行中性化，分组可以是子行业、行业、板块等矩阵，也能使用自定义分组。"
+  },
+  {
+    "title": "video Operators Step_sum_IndNeutralize_operators - 回测模拟的时间范围和规则是怎样的？",
+    "content": "Q: 回测模拟的时间范围和规则是怎样的？\nA: 回测模拟运行过去五年，每天生成一个因子向量。若股票因子值为负，模拟器会做空；若为正，则做多。"
+  },
+  {
+    "title": "video Operators Step_sum_IndNeutralize_operators - 模拟环境使用哪些股票数据？",
+    "content": "Q: 模拟环境使用哪些股票数据？\nA: 模拟环境使用基于流动性排名前 3000 只美国股票的数据，同时使用延迟 1 天的数据，以防止前瞻偏差。"
+  },
+  {
+    "title": "video Operators Step_sum_IndNeutralize_operators - 最初计算的成交量比值与投资决策有什么关系？",
+    "content": "Q: 最初计算的成交量比值与投资决策有什么关系？\nA: 计算当前成交量与过去季度平均成交量的比值，该比值越高，模拟器越倾向于做多对应股票。"
+  },
+  {
+    "title": "video Operators Step_sum_IndNeutralize_operators - 最初模拟的绩效指标如何？",
+    "content": "Q: 最初模拟的绩效指标如何？\nA: 最初模拟的夏普比率为 2，收益回撤比约为 2.5，换手率约为 40%，对前 3000 只股票有不错的覆盖度。"
+  },
+  {
+    "title": "video Operators Step_sum_IndNeutralize_operators - `step`算子的作用是什么？",
+    "content": "Q: `step`算子的作用是什么？\nA: `step`算子为每个工具创建向量，当天值为`n`，前一天为`n - 1`等。与成交量比值相乘可计算加权平均，平滑比值变化，控制交易成本和换手率。"
+  },
+  {
+    "title": "video Operators Step_sum_IndNeutralize_operators - 改进后模拟的绩效指标有哪些变化？",
+    "content": "Q: 改进后模拟的绩效指标有哪些变化？\nA: 改进后夏普比率提升到 2.1，收益回撤比约为 5，换手率约 40%，对各板块仍有较好的预测性。"
+  },
+  {
+    "title": "video Operators Step_sum_IndNeutralize_operators - 如何进一步改进该因子想法？",
+    "content": "Q: 如何进一步改进该因子想法？\nA: 可将成交量信息与价格、情绪、基本面等其他数据相结合，还可通过改变`step`算子的时长来结合股票的波动率特征。"
+  },
+  {
+    "title": "video Operators TS_Regression_Operator - 要点",
+    "content": "- 视频讨论使用线性回归和均值回归模型创建 Alpha，均值回归模型指价格随时间回归均值。\n- 构建 Alpha 的第一步是有想法，均值回归假设为今日上涨明日下跌，今日下跌明日上涨。\n- 用价格测试该想法的基本实现是取负收益率，收益率 =（今日价格 - 昨日价格）/ 昨日价格。\n- 回测模拟运行前五年，为每天生成 Alpha 向量，负值股票做空，正值股票做多。\n- 回归算子输入五个变量：因变量、自变量、回归时间窗口、自变量滞后、输出算子。\n- 模拟环境使用流动性排名前 3000 的美国股票，单只股票最大资本占比 10%，数据延迟 1 天防前瞻偏差。\n- 用回归方程预测价格和实际价格，时间序列排名判断当前比率与过去 60 个交易日正常水平的高低。\n- 输出值在 0 - 1 之间，0 代表比率低值，1 代表高值。\n- 为增强信号性能，加入成交量数据，计算当前成交量与平均成交量的比率。\n- 若收益率和成交量比率都高，可能表示市场有重要事件，导致趋势和较弱的回归。\n- 实现中使用 1 - 成交量比率排名和负预测收益率，构建长 - 短市场中性 Alpha 并在子行业内中性化。\n- 该 Alpha 的夏普比率为 2.4，收益率为 7.5%，收益 - 回撤比大于 1，换手率不高。\n- 夏普比率在样本内各年越一致，对该想法的信心越高；收益 - 回撤比越高、换手率越低，Alpha 越好。\n- 详细结果显示，交易范围内覆盖率良好，不同市值股票的 PnL 良好，资本在各行业分布良好，各板块夏普比率预测良好。"
+  },
+  {
+    "title": "video Operators TS_Regression_Operator - 如何用价格实现均值回归想法？",
+    "content": "Q: 如何用价格实现均值回归想法？\nA: 基本实现是取负收益率，收益率计算公式为（今日价格 - 昨日价格）/ 昨日价格。若今日价格大于昨日价格，按假设明日价格下跌，应做空；反之则做多。"
+  },
+  {
+    "title": "video Operators TS_Regression_Operator - 回归算子的输入变量有哪些？",
+    "content": "Q: 回归算子的输入变量有哪些？\nA: 回归算子输入五个变量，分别是要预测的因变量、自变量、回归时间窗口、用于预测因变量的自变量滞后、所需的输出算子（如误差项、回归方程常数、贝塔系数、因变量估计值）。"
+  },
+  {
+    "title": "video Operators TS_Regression_Operator - 模拟环境使用哪些股票，有什么限制？",
+    "content": "Q: 模拟环境使用哪些股票，有什么限制？\nA: 使用流动性排名前 3000 的美国股票，单只股票最大资本占比为 10%，且使用延迟 1 天的数据以防止前瞻偏差。"
+  },
+  {
+    "title": "video Operators TS_Regression_Operator - 时间序列排名有什么作用？",
+    "content": "Q: 时间序列排名有什么作用？\nA: 时间序列排名可帮助判断当前比率与过去 60 个交易日正常水平的高低，输出值在 0 - 1 之间，0 代表比率低值，1 代表高值。"
+  },
+  {
+    "title": "video Operators TS_Regression_Operator - 为什么要加入成交量数据？",
+    "content": "Q: 为什么要加入成交量数据？\nA: 加入成交量数据可增强信号性能。若收益率和成交量比率都高，可能表示市场有重要事件，导致趋势和较弱的回归，实现中会结合处理。"
+  },
+  {
+    "title": "video Operators TS_Regression_Operator - 该 Alpha 的性能参数如何？",
+    "content": "Q: 该 Alpha 的性能参数如何？\nA: 该 Alpha 的夏普比率为 2.4，收益率为 7.5%，收益 - 回撤比大于 1，换手率不高。夏普比率越一致、收益 - 回撤比越高、换手率越低，Alpha 越好。"
+  },
+  {
+    "title": "video Operators TS_Regression_Operator - 详细结果能反映什么？",
+    "content": "Q: 详细结果能反映什么？\nA: 详细结果显示，交易范围内覆盖率良好，不同市值股票的 PnL 良好，说明在不同市值组有可预测性；资本在各行业分布良好，各板块夏普比率预测良好。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - 要点",
+    "content": "- 开发识别对市场有重大且持久影响事件的指标可生成优质 Alpha。\n- 基于此理念使用 `TradeWhen` 和 `ArgMax` 或 `ArgMin` 算子实现两个 Alpha 策略。\n- 回测模拟运行前五年，为每天生成 Alpha 向量，负值股票做空，正值股票做多。\n- 模拟环境使用流动性排名前 3000 的美国股票，单只股票最大资金占比 10%。\n- 使用延迟一天的数据防止前瞻偏差，Alpha 在子行业层面中性化。\n- `ArgMax` 算子返回时间序列 `X` 过去 `N` 天最大值的相对索引，当前天为最大值返回 0，前一天为最大值返回 1，全为 `NaN` 返回 0。\n- `TradeWhen` 算子输入包括 `triggerTradeExpression`、`AlphaExpression` 和 `triggerExitExpression`。\n- 第一个策略中，当前日成交量为过去五天最高且大于等于前五天平均成交量时，Alpha 为过去两天收盘价差排名的负值。\n- 第一个策略退出条件为 -1，持仓至触发条件再次成立，夏普比率 2.2，收益回撤比约 4，换手率约 33%。\n- `ArgMin` 算子返回时间序列 `X` 过去 `N` 天最小值的相对索引，规则同 `ArgMax`。\n- 第二个策略中，过去五天最小成交量在五天前或当前日成交量大于等于过去五天平均成交量时，按特定公式确定 Alpha。\n- 第二个策略退出条件为 -1，持仓至触发条件再次成立，夏普比率 2.6，收益回撤比约 3，换手率约 40%。\n- 可对信号进行衰减优化，尝试确定好的退出条件以获利或止损。\n- `TradeWhen` 算子可降低交易换手率和成本，有助于预测动量。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - 如何通过开发指标生成 Alpha？",
+    "content": "Q: 如何通过开发指标生成 Alpha？\nA: 开发识别对市场有重大且持久影响事件的指标，识别事件后反向操作并持有 `N` 天，直到认为事件影响消失，可生成 Alpha。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - 回测模拟的时间范围和股票范围是怎样的？",
+    "content": "Q: 回测模拟的时间范围和股票范围是怎样的？\nA: 回测模拟运行前五年，使用流动性排名前 3000 的美国股票。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - `ArgMax` 算子的作用是什么？",
+    "content": "Q: `ArgMax` 算子的作用是什么？\nA: `ArgMax` 算子返回时间序列 `X` 过去 `N` 天最大值的相对索引。若当前天为最大值返回 0，前一天为最大值返回 1，全为 `NaN` 返回 0。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - `TradeWhen` 算子的输入有哪些？",
+    "content": "Q: `TradeWhen` 算子的输入有哪些？\nA: `TradeWhen` 算子输入包括 `triggerTradeExpression`（定义触发交易条件）、`AlphaExpression`（条件为真时的 Alpha 值）和 `triggerExitExpression`（定义退出持仓条件）。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - 第一个策略的触发条件和 Alpha 计算方法是什么？",
+    "content": "Q: 第一个策略的触发条件和 Alpha 计算方法是什么？\nA: 触发条件是当前日成交量为过去五天最高且大于等于前五天平均成交量。Alpha 为过去两天收盘价差排名的负值。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - 第一个策略的绩效指标如何？",
+    "content": "Q: 第一个策略的绩效指标如何？\nA: 夏普比率 2.2，收益回撤比约 4，换手率约 33%，有较好的覆盖度、不同市值组的盈亏表现和行业资金分布。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - `ArgMin` 算子的作用是什么？",
+    "content": "Q: `ArgMin` 算子的作用是什么？\nA: `ArgMin` 算子返回时间序列 `X` 过去 `N` 天最小值的相对索引，规则与 `ArgMax` 类似。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - 第二个策略的触发条件和 Alpha 计算方法是什么？",
+    "content": "Q: 第二个策略的触发条件和 Alpha 计算方法是什么？\nA: 触发条件是过去五天最小成交量在五天前或当前日成交量大于等于过去五天平均成交量，Alpha 按特定屏幕显示公式确定。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - 第二个策略的绩效指标如何？",
+    "content": "Q: 第二个策略的绩效指标如何？\nA: 夏普比率 2.6，收益回撤比约 3，换手率约 40%，有较好的覆盖度、不同市值组盈亏和行业资金分布。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - 如何优化这两个策略？",
+    "content": "Q: 如何优化这两个策略？\nA: 可对信号进行衰减优化，尝试确定好的退出条件，如获利或止损。获利即达到预期表现时停止持仓，止损即达到回撤限制时停止持仓。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - `TradeWhen` 算子有什么好处？",
+    "content": "Q: `TradeWhen` 算子有什么好处？\nA: `TradeWhen` 算子可降低交易换手率和成本，因为它有助于持仓，同时也有助于预测动量。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - 单只股票在模拟中的最大资金占比是多少？",
+    "content": "Q: 单只股票在模拟中的最大资金占比是多少？\nA: 单只股票在模拟中的最大资金占比是 10%。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - 如何防止回测中的前瞻偏差？",
+    "content": "Q: 如何防止回测中的前瞻偏差？\nA: 使用延迟一天的数据进行回测，可防止前瞻偏差。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - Alpha 在什么层面进行中性化？",
+    "content": "Q: Alpha 在什么层面进行中性化？\nA: Alpha 在子行业层面进行中性化。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - 两个策略的退出条件有什么特点？",
+    "content": "Q: 两个策略的退出条件有什么特点？\nA: 两个策略的退出条件均为 -1，意味着该条件永远不会大于 1，持仓将一直保持到触发条件再次成立。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - 第一个策略的持仓逻辑是什么？",
+    "content": "Q: 第一个策略的持仓逻辑是什么？\nA: 当触发条件满足时，对过去两天价格差高的股票做空，对价格变化低的股票做多，持仓至触发条件再次成立。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - 第二个策略的持仓逻辑是什么？",
+    "content": "Q: 第二个策略的持仓逻辑是什么？\nA: 当触发条件满足时，对平均高低价与收盘价差值足够高的股票做多，持仓至触发条件再次成立。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - 两个策略的换手率分别是多少？",
+    "content": "Q: 两个策略的换手率分别是多少？\nA: 第一个策略换手率约 33%，第二个策略换手率约 40%。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - 两个策略的夏普比率分别是多少？",
+    "content": "Q: 两个策略的夏普比率分别是多少？\nA: 第一个策略夏普比率 2.2，第二个策略夏普比率 2.6。"
+  },
+  {
+    "title": "video Operators TradeWhen_ArgMax_ArgMin_Operators - 两个策略的收益回撤比分别是多少？",
+    "content": "Q: 两个策略的收益回撤比分别是多少？\nA: 第一个策略收益回撤比约 4，第二个策略收益回撤比约 3。"
   }
 ]
